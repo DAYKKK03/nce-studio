@@ -1,29 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a84ff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>NCE - 单词默写稿</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F7F6F2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCE Studio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/studio-192.png">
+    <link rel="icon" href="/studio.svg">
+    <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light' } catch {}</script>
+    <title>NCE Studio · 单词默写稿</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/printable.css" />
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/practice.css">
+    <script type="module" src="/js/practice.js"></script>
   </head>
   <body>
     <header class="hero no-print">
-      <div class="hero-nav">
-        <a href="index.html" class="hero-brand">
-          <span class="hero-logo">📚</span>
-          <span class="hero-name">NCE</span>
-        </a>
-        <nav class="hero-menu">
-          <a href="index.html" class="hero-link">课程</a>
-          <a href="vocabulary.html" class="hero-link active">单词练习</a>
-          <a href="guide.html" class="hero-link">学习指导</a>
-          <a href="downloads.html" class="hero-link">资源下载</a>
-          <a href="https://wxaiway.com/ipa/" class="hero-link" target='_blank'>国际音标</a>
-        </nav>
-      </div>
+
       <h1>单词默写稿</h1>
       <p id="headerSubtitle">请先复习这些单词，熟悉后再进行默写练习</p>
     </header>
@@ -186,8 +183,6 @@
       </div>
     </div>
 
-    <!-- jsPDF 库 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script type="module" src="/js/vocabulary/printable.js"></script>
   </body>
 </html>

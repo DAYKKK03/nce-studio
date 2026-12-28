@@ -1,29 +1,26 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a84ff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>NCE - 单词练习</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F7F6F2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCE Studio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/studio-192.png">
+    <link rel="icon" href="/studio.svg">
+    <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light' } catch {}</script>
+    <title>NCE Studio · 单词练习</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/vocabulary.css" />
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/practice.css">
+    <script type="module" src="/js/practice.js"></script>
   </head>
   <body>
     <header class="hero">
-      <div class="hero-nav">
-        <a href="index.html" class="hero-brand">
-          <span class="hero-logo">📚</span>
-          <span class="hero-name">NCE</span>
-        </a>
-        <nav class="hero-menu">
-          <a href="index.html" class="hero-link">课程</a>
-          <a href="vocabulary.html" class="hero-link active">单词练习</a>
-          <a href="guide.html" class="hero-link">学习指导</a>
-          <a href="downloads.html" class="hero-link">资源下载</a>
-          <a href="https://wxaiway.com/ipa/" class="hero-link" target='_blank'>国际音标</a>
-        </nav>
-      </div>
+
       <h1>单词练习</h1>
       <p>选择学习内容和方式</p>
     </header>
@@ -34,7 +31,7 @@
         <!-- 左侧：通用配置区 -->
         <aside class="vocab-config">
           <div class="card">
-            <h3>📚 选择学习内容</h3>
+            <h3>选择学习内容</h3>
 
             <!-- 册数选择 -->
             <div class="form-group">
@@ -120,7 +117,7 @@
 
             <!-- 统计预览 -->
             <div class="config-preview">
-              <div class="preview-icon">📊</div>
+              <div class="preview-icon"><i data-icon="Layers"></i></div>
               <div class="preview-text">
                 已选择 <strong id="selectedCount">0</strong> 个单词
               </div>
@@ -134,7 +131,7 @@
           <!-- 在线学习 -->
           <div class="card function-card">
             <div class="function-header">
-              <div class="function-icon">📖</div>
+              <div class="function-icon"><i data-icon="BookOpen"></i></div>
               <div class="function-info">
                 <h3>在线学习</h3>
                 <p class="function-desc">使用翻转卡片进行单词记忆练习</p>
@@ -142,11 +139,11 @@
             </div>
             <div class="function-actions">
               <button class="btn btn-primary" id="startLearningBtn">
-                <span class="btn-icon">🎯</span>
+                <span class="btn-icon"><i data-icon="Play"></i></span>
                 开始学习
               </button>
               <button class="btn" id="startBrowseBtn">
-                <span class="btn-icon">👀</span>
+                <span class="btn-icon"><i data-icon="Eye"></i></span>
                 浏览模式
               </button>
             </div>
@@ -155,7 +152,7 @@
           <!-- 默写稿生成 -->
           <div class="card function-card">
             <div class="function-header">
-              <div class="function-icon">📝</div>
+              <div class="function-icon"><i data-icon="BookText"></i></div>
               <div class="function-info">
                 <h3>默写稿</h3>
                 <p class="function-desc">生成可打印的单词默写练习稿</p>
@@ -177,7 +174,7 @@
 
             <div class="function-actions">
               <button class="btn btn-primary" id="generatePrintableBtn">
-                <span class="btn-icon">✨</span>
+                <span class="btn-icon"><i data-icon="BookText"></i></span>
                 生成默写稿
               </button>
             </div>
@@ -186,7 +183,7 @@
           <!-- 听写练习 -->
           <div class="card function-card">
             <div class="function-header">
-              <div class="function-icon">🎧</div>
+              <div class="function-icon"><i data-icon="Headphones"></i></div>
               <div class="function-info">
                 <h3>听写练习</h3>
                 <p class="function-desc">自动播放单词发音，进行听写练习</p>
@@ -204,7 +201,7 @@
                   </label>
                   <label class="radio-label">
                     <input type="radio" name="dictationMode" value="offline" />
-                    <span>📝 线下手写</span>
+                    <span>线下手写</span>
                   </label>
                 </div>
               </div>
@@ -262,7 +259,7 @@
 
             <div class="function-actions">
               <button class="btn btn-primary" id="startDictationBtn">
-                <span class="btn-icon">🎯</span>
+                <span class="btn-icon"><i data-icon="Play"></i></span>
                 开始听写
               </button>
             </div>
@@ -274,7 +271,7 @@
       <!-- 历史记录区域 -->
       <section class="history-section">
         <div class="history-header">
-          <h3>📚 练习记录</h3>
+          <h3>练习记录</h3>
           <div class="history-actions">
             <div class="history-filters">
               <button class="filter-btn active" data-filter="all">全部</button>

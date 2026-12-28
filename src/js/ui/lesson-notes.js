@@ -17,15 +17,9 @@ export class LessonNotes {
     const notesContent = document.getElementById('notesContent');
 
     try {
-      // 先尝试加载课程专属的 Markdown 文件
-      let mdUrl = `${this.lessonKey}.md`;
-      let response = await fetch(mdUrl);
-
-      // 如果不存在，加载默认的 default.md
-      if (!response.ok && response.status === 404) {
-        mdUrl = 'default.md';
-        response = await fetch(mdUrl);
-      }
+      const file = this.lessonKey + '.md';
+      // eslint-disable-next-line no-undef
+      const response = await fetch(__NOTES__.includes(file) ? file : 'default.md');
 
       if (!response.ok) {
         throw new Error('加载失败');

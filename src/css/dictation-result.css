@@ -49,7 +49,7 @@ body {
 }
 
 .stat-card.stat-correct {
-  border-color: #34c759;
+  border-color: var(--success);
   background: rgba(52, 199, 89, 0.05);
 }
 
@@ -60,7 +60,7 @@ body {
 
 .stat-card.stat-accuracy {
   border-color: var(--accent);
-  background: rgba(10, 132, 255, 0.05);
+  background: var(--accent-soft);
 }
 
 .stat-label {
@@ -75,7 +75,7 @@ body {
 }
 
 .stat-correct .stat-value {
-  color: #34c759;
+  color: var(--success);
 }
 
 .stat-wrong .stat-value {
@@ -165,7 +165,7 @@ body {
 }
 
 .result-item.correct {
-  border-left: 4px solid #34c759;
+  border-left: 4px solid var(--success);
   background: rgba(52, 199, 89, 0.02);
 }
 
@@ -244,7 +244,7 @@ body {
 }
 
 .result-item-answer-value.correct {
-  color: #34c759;
+  color: var(--success);
 }
 
 .result-item-answer-value.wrong {
@@ -258,7 +258,7 @@ body {
   background: rgba(52, 199, 89, 0.1);
   border-radius: var(--radius);
   font-size: 14px;
-  color: #34c759;
+  color: var(--success);
 }
 
 /* 打印样式 */

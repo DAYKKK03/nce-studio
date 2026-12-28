@@ -1,3 +1,4 @@
+import hasAudio from 'virtual:word-audio';
 import { Logger } from '../utils/logger.js';
 import { globalWakeLock } from '../utils/global-wake-lock.js';
 import { historyManager } from '../utils/history.js';
@@ -18,7 +19,6 @@ class FlashcardApp {
     };
     this.wordRatings = []; // 记录每个单词的评价
     this.startTime = Date.now();
-    this.audioCache = new Map(); // 缓存音频可用性检测结果
     this.currentAudio = null; // 当前播放的音频对象
     this.init();
   }
@@ -51,10 +51,7 @@ class FlashcardApp {
     // 绑定事件
     this.bindEvents();
 
-    // 预加载所有音频检查
-    await this.preloadAudioChecks();
-
-    // 预加载完成后启用常亮（如果用户开启了设置）
+    // 启用常亮（如果用户开启了设置）
     if (globalWakeLock.getManager().getUserEnabled()) {
       await globalWakeLock.getManager().enable();
       globalWakeLock.updateIcon();
@@ -86,33 +83,6 @@ class FlashcardApp {
         [this.words[i], this.words[j]] = [this.words[j], this.words[i]];
       }
     }
-  }
-
-  /**
-   * 预加载所有音频检查
-   */
-  async preloadAudioChecks() {
-    const book = this.result.config.book.toLowerCase();
-    const baseUrl = import.meta.env.BASE_URL;
-
-    Logger.info('开始预加载音频检查...');
-
-    // 批量检查所有单词的音频
-    const checkPromises = this.words.map(async (word) => {
-      const usAudioUrl = `${baseUrl}words/${book}/${word.word}_a.mp3`;
-      const ukAudioUrl = `${baseUrl}words/${book}/${word.word}_e.mp3`;
-
-      // 并行检查美音和英音
-      await Promise.all([
-        this.checkAudioExists(usAudioUrl),
-        this.checkAudioExists(ukAudioUrl)
-      ]);
-    });
-
-    // 等待所有检查完成
-    await Promise.all(checkPromises);
-
-    Logger.info('音频检查预加载完成，共检查', this.words.length, '个单词');
   }
 
   /**
@@ -240,33 +210,13 @@ class FlashcardApp {
 
     // 检查美音
     const usAudioUrl = `${baseUrl}words/${book}/${word.word}_a.mp3`;
-    const hasUsAudio = await this.checkAudioExists(usAudioUrl);
+    const hasUsAudio = hasAudio(usAudioUrl);
     playUsBtn.style.display = hasUsAudio ? 'inline-flex' : 'none';
 
     // 检查英音
     const ukAudioUrl = `${baseUrl}words/${book}/${word.word}_e.mp3`;
-    const hasUkAudio = await this.checkAudioExists(ukAudioUrl);
+    const hasUkAudio = hasAudio(ukAudioUrl);
     playUkBtn.style.display = hasUkAudio ? 'inline-flex' : 'none';
-  }
-
-  /**
-   * 检查音频文件是否存在
-   */
-  async checkAudioExists(url) {
-    // 检查缓存
-    if (this.audioCache.has(url)) {
-      return this.audioCache.get(url);
-    }
-
-    try {
-      const response = await fetch(url, { method: 'HEAD' });
-      const exists = response.ok;
-      this.audioCache.set(url, exists);
-      return exists;
-    } catch (error) {
-      this.audioCache.set(url, false);
-      return false;
-    }
   }
 
   /**

@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a84ff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>NCE - 学习结果</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F7F6F2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCE Studio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/studio-192.png">
+    <link rel="icon" href="/studio.svg">
+    <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light' } catch {}</script>
+    <title>NCE Studio · 学习结果</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/flashcard-result.css" />
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/practice.css">
+    <script type="module" src="/js/practice.js"></script>
   </head>
   <body>
     <!-- 页面头部 -->
@@ -22,7 +31,7 @@
     <div class="result-container">
       <!-- 总体统计 -->
       <section class="summary-section">
-        <div class="summary-icon">🎉</div>
+        <div class="summary-icon"><i data-icon="CircleCheck"></i></div>
         <h2>学习完成！</h2>
 
         <div class="summary-stats">
@@ -41,9 +50,9 @@
         </div>
 
         <div class="summary-info">
-          <span>📊 总计: <strong id="totalCount">0</strong> 个单词</span>
-          <span>⭐ 掌握率: <strong id="accuracy">0%</strong></span>
-          <span>⏱️ 用时: <strong id="duration">0分0秒</strong></span>
+          <span>总计: <strong id="totalCount">0</strong> 个单词</span>
+          <span>✓ 掌握率: <strong id="accuracy">0%</strong></span>
+          <span>用时: <strong id="duration">0分0秒</strong></span>
         </div>
 
         <div class="summary-actions">
@@ -57,7 +66,7 @@
 
       <!-- 详细结果 -->
       <section class="detail-section">
-        <h3>📝 详细结果</h3>
+        <h3>详细结果</h3>
 
         <!-- 筛选选项 -->
         <div class="filter-tabs">

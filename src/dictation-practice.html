@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a84ff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>NCE - 在线听写</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F7F6F2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCE Studio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/studio-192.png">
+    <link rel="icon" href="/studio.svg">
+    <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light' } catch {}</script>
+    <title>NCE Studio · 在线听写</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/dictation-practice.css" />
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/practice.css">
+    <script type="module" src="/js/practice.js"></script>
   </head>
   <body>
     <!-- 页面头部 -->
@@ -22,11 +31,11 @@
     <!-- 开始听写覆盖层 -->
     <div class="start-overlay" id="startOverlay">
       <div class="start-content">
-        <div class="start-icon">🎧</div>
+        <div class="start-icon"><i data-icon="Headphones"></i></div>
         <h2>准备开始听写</h2>
         <p class="start-hint">点击下方按钮开始听写练习</p>
         <button class="btn-start" id="startBtn">
-          <span class="btn-start-icon">▶️</span>
+          <span class="btn-start-icon"><i data-icon="Play"></i></span>
           <span>开始听写</span>
         </button>
       </div>
@@ -44,25 +53,25 @@
             <span>✓ <strong id="correctCount">0</strong></span>
             <span>✗ <strong id="wrongCount">0</strong></span>
             <span><strong id="progressText">0/0</strong></span>
-            <span>⏱️ <strong id="elapsedTime">0分0秒</strong></span>
+            <span><strong id="elapsedTime">0分0秒</strong></span>
           </div>
         </div>
 
         <!-- 播放状态和控制按钮 -->
         <div class="play-controls">
           <div class="play-status-inline">
-            <span class="status-icon-small">🔊</span>
+            <span class="status-icon-small"><i data-icon="Volume2"></i></span>
             <span class="status-text-small" id="statusText">准备播放...</span>
           </div>
           <div class="control-buttons-inline">
             <button class="control-btn-small" id="pauseBtn" title="暂停/继续">
-              <span id="pauseIcon">⏸️</span>
+              <span id="pauseIcon"><i data-icon="Pause"></i></span>
             </button>
             <button class="control-btn-small" id="replayBtn" title="重播 (Space)">
-              🔁
+              <i data-icon="Repeat"></i>
             </button>
             <button class="control-btn-small" id="nextBtn" title="下一个 (Enter)">
-              ⏭️
+              <i data-icon="SkipForward"></i>
             </button>
           </div>
         </div>
@@ -79,7 +88,7 @@
     <!-- 完成界面 -->
     <div class="completion-screen" id="completionScreen" style="display: none;">
       <div class="completion-content">
-        <div class="completion-icon">🎉</div>
+        <div class="completion-icon"><i data-icon="CircleCheck"></i></div>
         <h2>听写完成！</h2>
 
         <div class="completion-stats">
@@ -94,7 +103,7 @@
             <div class="stat-label">错误</div>
           </div>
           <div class="stat-card stat-accuracy">
-            <div class="stat-icon">📊</div>
+            <div class="stat-icon"><i data-icon="Layers"></i></div>
             <div class="stat-value" id="finalAccuracy">0%</div>
             <div class="stat-label">正确率</div>
           </div>

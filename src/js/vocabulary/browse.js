@@ -1,3 +1,5 @@
+import { icon } from '../ui/studio.js';
+import hasAudio from 'virtual:word-audio';
 import { Logger } from '../utils/logger.js';
 import { globalWakeLock } from '../utils/global-wake-lock.js';
 
@@ -9,7 +11,6 @@ class BrowseApp {
     this.result = null;
     this.allWords = [];
     this.filteredWords = [];
-    this.audioCache = new Map(); // 缓存音频可用性检测结果
     this.currentAudio = null; // 当前播放的音频对象
     this.init();
   }
@@ -96,11 +97,11 @@ class BrowseApp {
             ${word.pos ? `<div class="word-card-pos">${this.escapeHtml(word.pos)}</div>` : ''}
             <div class="word-card-audio" data-word-index="${index}">
               <button class="audio-btn-small" data-accent="a" title="美音" style="display: none;">
-                <span class="audio-icon">🔊</span>
+                <span class="audio-icon">${icon('Volume2',15)}</span>
                 <span class="audio-label">美</span>
               </button>
               <button class="audio-btn-small" data-accent="e" title="英音" style="display: none;">
-                <span class="audio-icon">🔊</span>
+                <span class="audio-icon">${icon('Volume2',15)}</span>
                 <span class="audio-label">英</span>
               </button>
             </div>
@@ -230,33 +231,13 @@ class BrowseApp {
 
       // 检查美音
       const usAudioUrl = `${baseUrl}words/${book}/${word.word}_a.mp3`;
-      const hasUsAudio = await this.checkAudioExists(usAudioUrl);
+      const hasUsAudio = hasAudio(usAudioUrl);
       if (usBtn) usBtn.style.display = hasUsAudio ? 'inline-flex' : 'none';
 
       // 检查英音
       const ukAudioUrl = `${baseUrl}words/${book}/${word.word}_e.mp3`;
-      const hasUkAudio = await this.checkAudioExists(ukAudioUrl);
+      const hasUkAudio = hasAudio(ukAudioUrl);
       if (ukBtn) ukBtn.style.display = hasUkAudio ? 'inline-flex' : 'none';
-    }
-  }
-
-  /**
-   * 检查音频文件是否存在
-   */
-  async checkAudioExists(url) {
-    // 检查缓存
-    if (this.audioCache.has(url)) {
-      return this.audioCache.get(url);
-    }
-
-    try {
-      const response = await fetch(url, { method: 'HEAD' });
-      const exists = response.ok;
-      this.audioCache.set(url, exists);
-      return exists;
-    } catch (error) {
-      this.audioCache.set(url, false);
-      return false;
     }
   }
 

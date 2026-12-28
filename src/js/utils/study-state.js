@@ -1,0 +1,245 @@
+import { Storage } from './storage.js';
+
+import { migrateQueue, validReview, validLine, schedule, rated } from './review.js';
+import { keyOf } from '../data/catalog.js';
+const KEY = 'nce.studio.v1';
+const defaults = { theme: 'light', languageMode: 'both', speed: 1, playMode: 'normal' };
+const now = () => new Date().toISOString();
+const deviceId =
+  Storage.get('nce.device') || crypto.randomUUID?.() || Math.random().toString(36).slice(2);
+Storage.set('nce.device', deviceId);
+const deviceLabel =
+  navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows|Linux/)?.[0] || '浏览器';
+
+function blank() {
+  return {
+    version: 1,
+    updated_at: '',
+    last_session: null,
+    completed_lessons: {},
+    saved_sentences: [],
+    daily_study_logs: {},
+    devices: {},
+    preferences: { ...defaults },
+    preferences_at: '',
+    removed: {},
+    progress: {},
+    challenges: {},
+    reviewQueue: {},
+  };
+}
+// All three persistence boundaries use the same study-only schema.
+const fields = Object.keys(blank());
+export function studySnapshot(data = state) {
+  const picked = Object.fromEntries(fields.map((key) => [key, data[key]]));
+  return JSON.parse(
+    JSON.stringify(picked, (key, val) =>
+      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|access_token|secret)$/i.test(
+        key
+      )
+        ? undefined
+        : val
+    )
+  );
+}
+const stored = Storage.get(KEY);
+export const state = Object.assign(blank(), stored && studySnapshot(stored));
+state.reviewQueue = migrateQueue(state);
+if (stored && !stored.reviewQueue) Storage.set(KEY, studySnapshot());
+export const reviewItems = () => Object.values(state.reviewQueue).filter((item) => !item.removedAt);
+export function dueItems() {
+  const at = Date.now();
+  return reviewItems()
+    .filter((item) => Date.parse(item.nextReviewAt) <= at)
+    .sort((a, b) => Date.parse(a.nextReviewAt) - Date.parse(b.nextReviewAt));
+}
+export function enqueueReview(line, fromChallenge = false) {
+  const item = state.reviewQueue[line.id],
+    stamp = now();
+  if (!item || item.removedAt) {
+    state.reviewQueue[line.id] = schedule(line, stamp, state.progress[keyOf(line)]?.lessonTitle);
+  } else if (fromChallenge && Date.parse(item.nextReviewAt) > Date.now()) {
+    state.reviewQueue[line.id] = { ...item, nextReviewAt: stamp, updatedAt: stamp };
+  } else return false;
+  if (fromChallenge) change('review');
+  return true;
+}
+export function rateReview(id, rating) {
+  const item = state.reviewQueue[id];
+  if (!item || item.removedAt) return;
+  state.reviewQueue[id] = rated(item, rating);
+  change('review');
+}
+export function removeReview(id, stamp = now()) {
+  if (!state.reviewQueue[id]) return;
+  state.reviewQueue[id] = { ...state.reviewQueue[id], removedAt: stamp, updatedAt: stamp };
+  change('review');
+}
+export const today = () => new Date().toLocaleDateString('sv-SE');
+export const minutes = () => Math.floor((state.daily_study_logs[today()] || 0) / 60);
+export const starred = (id) => state.saved_sentences.some((x) => x.id === id);
+function save(reason = 'change') {
+  document.documentElement.dataset.theme = state.preferences.theme;
+  if (!Storage.set(KEY, studySnapshot())) window.dispatchEvent(new Event('storage-full'));
+  window.dispatchEvent(new CustomEvent('study-change', { detail: reason }));
+}
+function change(reason) {
+  state.updated_at = now();
+  save(reason);
+}
+export function prefer(patch) {
+  Object.assign(state.preferences, patch);
+  state.preferences_at = now();
+  change('preferences');
+}
+export function visit({ book, lessonId, title }, sentenceIndex) {
+  state.last_session = {
+    book,
+    lessonId,
+    lessonTitle: title,
+    sentenceIndex,
+    deviceLabel,
+    updatedAt: now(),
+  };
+  state.progress[keyOf(state.last_session)] = state.last_session;
+  change('visit');
+}
+export function challengeProgress(key, index, total) {
+  state.challenges[key] = { index, total, updatedAt: now() };
+  change('challenge');
+}
+export function complete(key, done = true) {
+  if (done) state.completed_lessons[key] = { completedAt: now() };
+  else {
+    delete state.completed_lessons[key];
+    state.removed[key] = now();
+  }
+  change('lessons');
+}
+export function star(line) {
+  if (starred(line.id)) {
+    state.saved_sentences = state.saved_sentences.filter((l) => l.id !== line.id);
+    const stamp = (state.removed[line.id] = now());
+    if (state.reviewQueue[line.id])
+      state.reviewQueue[line.id] = {
+        ...state.reviewQueue[line.id],
+        removedAt: stamp,
+        updatedAt: stamp,
+      };
+  } else {
+    if (!validLine(line)) return;
+    state.saved_sentences.unshift({ ...line, createdAt: now() });
+    enqueueReview(line);
+  }
+  change('stars');
+}
+let activeUntil = 0;
+export function practice() {
+  activeUntil = Date.now() + 30000;
+}
+export function endPractice() {
+  activeUntil = 0;
+}
+const sources = [];
+export function trackStudy(isPlaying) {
+  sources.push(isPlaying);
+  if (sources.length > 1) return;
+  setInterval(() => {
+    if (!sources.some((active) => active()) && (document.hidden || Date.now() >= activeUntil))
+      return;
+    const date = today();
+    const counts = (state.devices[date] ||= {});
+    counts[deviceId] = (counts[deviceId] || 0) + 1;
+    state.daily_study_logs[date] = Object.values(counts).reduce((a, b) => a + b, 0);
+    change('time');
+  }, 1000);
+}
+
+const latest = (a, b, field) => ((b?.[field] || '') > (a?.[field] || '') ? b : a);
+function union(a, b, field) {
+  const result = { ...a };
+  for (const [key, value] of Object.entries(b || {})) {
+    if (/^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(key))
+      result[key] = latest(a[key], value, field);
+  }
+  return result;
+}
+// A removal beats older copies even when a second device reconnects later.
+export function merge(local, remote) {
+  if (remote == null) return local;
+  remote = studySnapshot(remote);
+  const position = (p) =>
+    p &&
+    [p.book, p.lessonId, p.sentenceIndex].every(Number.isSafeInteger) &&
+    p.book >= 1 &&
+    p.book <= 4 &&
+    p.lessonId > 0 &&
+    p.sentenceIndex >= 0;
+  if (
+    remote.version !== 1 ||
+    !Array.isArray(remote.saved_sentences) ||
+    !remote.saved_sentences.every((l) => validLine(l) && typeof l.createdAt === 'string') ||
+    !Object.entries(remote.reviewQueue || {}).every(validReview) ||
+    !['light', 'dark'].includes(remote.preferences?.theme) ||
+    !['en', 'cn', 'both'].includes(remote.preferences.languageMode) ||
+    ![0.75, 1, 1.25, 1.5].includes(remote.preferences.speed) ||
+    !['normal', 'shadow'].includes(remote.preferences.playMode) ||
+    (remote.last_session && !position(remote.last_session)) ||
+    !Object.values(remote.progress || {}).every(position) ||
+    !Object.values(remote.challenges || {}).every(
+      (c) => c && Number.isSafeInteger(c.index) && c.index >= 0 && c.index <= c.total
+    )
+  )
+    throw new Error('请选择 NCE Studio 导出的有效 JSON 文件');
+  const result = blank();
+  result.updated_at = latest(local, remote, 'updated_at').updated_at;
+  result.last_session = latest(local.last_session, remote.last_session, 'updatedAt');
+  const prefs = latest(local, remote, 'preferences_at');
+  result.preferences = prefs.preferences;
+  result.preferences_at = prefs.preferences_at;
+  for (const field of ['progress', 'challenges'])
+    result[field] = union(local[field], remote[field], 'updatedAt');
+  for (const src of [local, remote]) {
+    for (const [id, stamp] of Object.entries(src.removed || {})) {
+      if (/^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(id) && stamp > (result.removed[id] || ''))
+        result.removed[id] = stamp;
+    }
+    // Per-device high-water marks avoid doubling time on repeated imports.
+    for (const [date, counts] of Object.entries(src.devices || {})) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const total = (result.devices[date] ||= {});
+      for (const [id, seconds] of Object.entries(counts)) {
+        if (/^[a-z0-9-]+$/.test(id) && Number.isSafeInteger(seconds) && seconds >= 0)
+          total[id] = Math.max(total[id] || 0, seconds);
+      }
+      result.daily_study_logs[date] = Object.values(total).reduce((a, b) => a + b, 0);
+    }
+  }
+  const done = union(local.completed_lessons, remote.completed_lessons, 'completedAt');
+  for (const [key, item] of Object.entries(done)) {
+    if (item?.completedAt > (result.removed[key] || '')) result.completed_lessons[key] = item;
+  }
+  const asMap = (list) => Object.fromEntries(list.map((item) => [item.id, item]));
+  result.saved_sentences = Object.values(
+    union(asMap(local.saved_sentences), asMap(remote.saved_sentences), 'createdAt')
+  )
+    .filter((item) => item?.createdAt > (result.removed[item.id] || ''))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  result.reviewQueue = union(local.reviewQueue, migrateQueue(remote), 'updatedAt');
+  for (const [id, item] of Object.entries(result.reviewQueue)) {
+    const removed = result.removed[id];
+    if (removed && removed > item.updatedAt)
+      result.reviewQueue[id] = { ...item, updatedAt: removed, removedAt: removed };
+  }
+  return result;
+}
+
+export function applyState(data, reason = 'remote') {
+  const merged = merge(state, data);
+  if (JSON.stringify(merged) === JSON.stringify(state)) return;
+  Object.assign(state, merged);
+  save(reason);
+}
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY && e.newValue) applyState(JSON.parse(e.newValue), 'tab');
+});

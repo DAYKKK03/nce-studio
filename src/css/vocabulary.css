@@ -57,7 +57,7 @@
 .form-control:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .form-control-sm {
@@ -96,7 +96,7 @@ select.form-control-sm:focus,
 select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* 册数选择器 */
@@ -197,7 +197,7 @@ select:focus {
 .function-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  border-color: rgba(10, 132, 255, 0.3);
+  border-color: var(--accent-soft);
 }
 
 .function-header {
@@ -333,8 +333,8 @@ select:focus {
 .estimated-time {
   text-align: center;
   padding: var(--space-md);
-  background: rgba(10, 132, 255, 0.05);
-  border: 1px solid rgba(10, 132, 255, 0.1);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft);
   border-radius: var(--radius);
   font-size: 13px;
   color: var(--muted);
@@ -643,7 +643,7 @@ select:focus {
 .btn-view-printable:hover,
 .btn-replay-offline:hover {
   border-color: var(--accent);
-  background: rgba(10, 132, 255, 0.05);
+  background: var(--accent-soft);
   transform: translateY(-1px);
 }
 
@@ -656,7 +656,7 @@ select:focus {
 .btn-retry-all:hover,
 .btn-retry-all-flashcard:hover {
   border-color: var(--accent);
-  background: rgba(10, 132, 255, 0.1);
+  background: var(--accent-soft);
 }
 
 .btn-practice-wrong,
@@ -673,13 +673,13 @@ select:focus {
 
 .btn-view-printable,
 .btn-replay-offline {
-  border-color: #34c759;
-  color: #34c759;
+  border-color: var(--success);
+  color: var(--success);
 }
 
 .btn-view-printable:hover,
 .btn-replay-offline:hover {
-  border-color: #34c759;
+  border-color: var(--success);
   background: rgba(52, 199, 89, 0.05);
 }
 

@@ -509,7 +509,7 @@ body.lang-bi .sentence .cn {
 }
 
 .toast-success {
-  background: #34c759;
+  background: var(--success);
   color: white;
 }
 
@@ -714,7 +714,7 @@ body.lang-bi .sentence .cn {
 }
 
 .guide-summary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  background: var(--accent);
   color: white;
 }
 
@@ -815,7 +815,7 @@ body.is-mobile .global-wake-lock-toolbar {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   }
   50% {
-    box-shadow: 0 4px 16px rgba(10, 132, 255, 0.4);
+    box-shadow: 0 4px 16px var(--accent-soft);
   }
 }
 

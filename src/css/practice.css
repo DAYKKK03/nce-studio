@@ -1,0 +1,210 @@
+.practice .hero {
+  background: transparent;
+  padding: 18px 16px;
+}
+.practice .hero h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.practice .control-btn,
+.practice .btn,
+.practice .form-control,
+.practice .form-control-sm {
+  border-radius: 10px;
+  font-family: var(--sans);
+}
+.practice .card,
+.practice .mode-card,
+.practice .history-card,
+.practice .word-card,
+.practice .flashcard-front,
+.practice .flashcard-back {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  color: var(--text);
+}
+.practice .flashcard-back .word-text {
+  font-family: var(--serif);
+  color: var(--accent);
+}
+.practice .flashcard-back .audio-btn {
+  color: var(--text-secondary);
+  background: var(--sidebar-bg);
+  border-color: var(--border);
+}
+.practice .flashcard-back .word-pos-back {
+  color: var(--text-secondary);
+}
+.practice .word-text,
+.practice .word-meaning {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.practice .flashcard .word-meaning {
+  font-size: clamp(22px, 4vw, 36px);
+}
+.practice .progress-bar {
+  background: var(--sidebar-bg);
+}
+.practice .rating-mastered,
+.practice .stat-mastered {
+  color: var(--success);
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.practice .rating-learning {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.practice .rating-review {
+  color: var(--text-secondary);
+  border-color: var(--line);
+  background: var(--surface);
+}
+.practice .hero .control-btn {
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.practice .mode-card:hover,
+.practice .word-card:hover {
+  transform: none;
+  border-color: var(--line);
+}
+.practice .btn-primary {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.practice .vocab-layout > * {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .practice .studio-header ~ .container {
+    padding-bottom: calc(80px + var(--safe));
+  }
+  .practice .hero h1 {
+    font-size: 18px;
+  }
+  .practice .vocab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice .vocab-config {
+    position: static;
+  }
+  .practice .vocab-config .card,
+  .practice .mode-card {
+    padding: 18px;
+  }
+  .practice .book-selector,
+  .practice .quick-select {
+    flex-wrap: wrap;
+  }
+  .practice .rating-buttons {
+    gap: 8px;
+  }
+  .practice .form-control {
+    min-width: 0;
+  }
+  .practice .word-text {
+    font-size: 28px;
+  }
+  .practice .flashcard {
+    height: 320px;
+  }
+  .practice .global-wake-lock-toolbar {
+    bottom: calc(16px + var(--safe));
+  }
+}
+
+.practice svg {
+  vertical-align: middle;
+  pointer-events: none;
+}
+.practice .function-icon,
+.practice .completion-icon,
+.practice .summary-icon,
+.practice .start-icon {
+  color: var(--accent);
+  font-size: 32px;
+  line-height: 1.3;
+}
+.practice .audio-icon {
+  line-height: 1;
+}
+.practice .rating-key {
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+.practice .btn-start {
+  font-size: 16px;
+  padding: 14px 32px;
+}
+.practice .start-content h2 {
+  font-size: 26px;
+}
+.practice .btn-primary:hover {
+  background: var(--accent-2);
+}
+.practice .control-btn-small {
+  background: var(--sidebar-bg);
+  color: var(--text);
+}
+.practice .hero .control-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.practice .stat-card {
+  border: 1px solid var(--border);
+  background: var(--sidebar-bg);
+}
+.practice .stat-card:is(.stat-correct, .stat-mastered) {
+  background: var(--success-soft);
+}
+.practice .stat-card:is(.stat-wrong, .stat-learning) {
+  background: var(--accent-soft);
+}
+.practice .stat-card:is(.stat-wrong, .stat-learning) .stat-value {
+  color: var(--accent);
+}
+.practice .stat-review .stat-value {
+  color: var(--text-secondary);
+}
+@media (max-width: 767px) {
+  .practice .hero .control-btn {
+    padding-inline: 10px;
+  }
+  .practice .hero h1:is(#resultTitle, #inputTitle) {
+    font-size: 16px !important;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .practice .hero > div > div:empty {
+    width: 66px !important;
+    flex-shrink: 0;
+  }
+  .practice .filter-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .practice .filter-tab {
+    padding: 9px 3px;
+    flex: 1;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .practice .summary-section h2 {
+    font-size: 24px;
+  }
+  .practice .stat-card {
+    padding: 14px 8px;
+  }
+  .practice .stat-card .stat-value {
+    font-size: 25px;
+  }
+  .practice .summary-stats {
+    gap: 8px;
+  }
+}

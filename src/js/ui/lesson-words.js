@@ -1,3 +1,5 @@
+import { icon } from './studio.js';
+import hasAudio from 'virtual:word-audio';
 import { Logger } from '../utils/logger.js';
 
 /**
@@ -120,10 +122,10 @@ export class LessonWords {
               </div>
               <div class="word-audio">
                 <button class="audio-btn" data-word="${this.escapeHtml(word.word)}" data-accent="a" title="美式发音">
-                  🔊 US
+                  ${icon('Volume2',14)} US
                 </button>
                 <button class="audio-btn" data-word="${this.escapeHtml(word.word)}" data-accent="e" title="英式发音">
-                  🔊 UK
+                  ${icon('Volume2',14)} UK
                 </button>
               </div>
             </div>
@@ -135,6 +137,10 @@ export class LessonWords {
     wordsContent.innerHTML = html;
 
     // 绑定音频播放事件
+    wordsContent.querySelectorAll('[data-accent]').forEach(btn => {
+      const { word, accent } = btn.dataset;
+      btn.hidden = !hasAudio('/words/' + this.book.toLowerCase() + '/' + word + '_' + accent + '.mp3');
+    });
     this.bindAudioEvents();
   }
 

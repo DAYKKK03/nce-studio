@@ -1,3 +1,5 @@
+import { icon } from '../ui/studio.js';
+import hasAudio from 'virtual:word-audio';
 import { Logger } from '../utils/logger.js';
 import { globalWakeLock } from '../utils/global-wake-lock.js';
 
@@ -13,7 +15,6 @@ class DictationPracticeApp {
     this.pausedTime = 0;
     this.pauseStartTime = null;
     this.audioElement = new Audio(); // 复用单个 Audio 元素
-    this.audioCache = new Map();
     this.countdownTimer = null;
     this.answers = [];
     this.shouldReplay = false; // 标记是否需要重播
@@ -47,10 +48,7 @@ class DictationPracticeApp {
     this.updateProgress();
     this.bindEvents();
 
-    // 预加载所有音频检查
-    await this.preloadAudioChecks();
-
-    // 预加载完成后启用常亮（如果用户开启了设置）
+    // 启用常亮（如果用户开启了设置）
     if (globalWakeLock.getManager().getUserEnabled()) {
       await globalWakeLock.getManager().enable();
       globalWakeLock.updateIcon();
@@ -219,47 +217,6 @@ class DictationPracticeApp {
   }
 
   /**
-   * 预加载所有音频检查
-   */
-  async preloadAudioChecks() {
-    const book = this.data.config.book.toLowerCase();
-    const baseUrl = import.meta.env.BASE_URL;
-    const accent = this.data.config.accent;
-
-    Logger.info('开始预加载音频检查...');
-
-    // 批量检查所有单词的音频
-    const checkPromises = this.data.words.map(async (word) => {
-      // 根据配置的发音检查对应的音频
-      if (accent === 'random') {
-        // 随机模式需要检查两种发音
-        const usAudioUrl = `${baseUrl}words/${book}/${word.word}_a.mp3`;
-        const ukAudioUrl = `${baseUrl}words/${book}/${word.word}_e.mp3`;
-        await Promise.all([
-          this.checkAudioExists(usAudioUrl),
-          this.checkAudioExists(ukAudioUrl)
-        ]);
-      } else {
-        // 固定发音只检查一种
-        const audioUrl = `${baseUrl}words/${book}/${word.word}_${accent}.mp3`;
-        await this.checkAudioExists(audioUrl);
-
-        // 如果主发音不存在，检查备用发音
-        if (!this.audioCache.get(audioUrl)) {
-          const fallbackAccent = accent === 'a' ? 'e' : 'a';
-          const fallbackUrl = `${baseUrl}words/${book}/${word.word}_${fallbackAccent}.mp3`;
-          await this.checkAudioExists(fallbackUrl);
-        }
-      }
-    });
-
-    // 等待所有检查完成
-    await Promise.all(checkPromises);
-
-    Logger.info('音频检查预加载完成，共检查', this.data.words.length, '个单词');
-  }
-
-  /**
    * 开始练习
    */
   async start() {
@@ -387,12 +344,12 @@ class DictationPracticeApp {
     let url = `${baseUrl}words/${book}/${word}_${selectedAccent}.mp3`;
 
     // 检查音频是否存在
-    const exists = await this.checkAudioExists(url);
+    const exists = hasAudio(url);
     if (!exists) {
       // 尝试另一个发音
       const fallbackAccent = selectedAccent === 'a' ? 'e' : 'a';
       const fallbackUrl = `${baseUrl}words/${book}/${word}_${fallbackAccent}.mp3`;
-      const fallbackExists = await this.checkAudioExists(fallbackUrl);
+      const fallbackExists = hasAudio(fallbackUrl);
 
       if (!fallbackExists) {
         Logger.warn(`音频不存在: ${word}`);
@@ -416,25 +373,6 @@ class DictationPracticeApp {
         resolve();
       });
     });
-  }
-
-  /**
-   * 检查音频文件是否存在
-   */
-  async checkAudioExists(url) {
-    if (this.audioCache.has(url)) {
-      return this.audioCache.get(url);
-    }
-
-    try {
-      const response = await fetch(url, { method: 'HEAD' });
-      const exists = response.ok;
-      this.audioCache.set(url, exists);
-      return exists;
-    } catch (error) {
-      this.audioCache.set(url, false);
-      return false;
-    }
   }
 
   /**
@@ -593,7 +531,7 @@ class DictationPracticeApp {
     const pauseIcon = document.getElementById('pauseIcon');
 
     if (this.isPaused) {
-      if (pauseIcon) pauseIcon.textContent = '▶️';
+      if (pauseIcon) pauseIcon.innerHTML = icon('Play');
       this.pauseStartTime = Date.now();
 
       // 停止音频
@@ -603,7 +541,7 @@ class DictationPracticeApp {
 
       this.updateStatus('已暂停 - 可以继续输入');
     } else {
-      if (pauseIcon) pauseIcon.textContent = '⏸️';
+      if (pauseIcon) pauseIcon.innerHTML = icon('Pause');
 
       if (this.pauseStartTime) {
         this.pausedTime += Date.now() - this.pauseStartTime;

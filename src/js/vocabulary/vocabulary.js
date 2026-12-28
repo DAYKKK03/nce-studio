@@ -25,6 +25,13 @@ class VocabularyApp {
 
       // 加载上次配置
       this.loadLastConfig();
+      const query = new URLSearchParams(location.search);
+      const book = 'NCE' + query.get('book');
+      const lesson = Number(query.get('lesson'));
+      if (this.maxLessons[book] && lesson >= 1 && lesson <= this.maxLessons[book]) {
+        this.selectedBook = book;
+        this.startLesson = this.endLesson = lesson;
+      }
 
       // 初始化UI
       this.initBookSelector();

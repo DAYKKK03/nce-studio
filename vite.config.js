@@ -20,19 +20,28 @@ try {
 const buildTime = new Date().toISOString();
 
 // 支持通过环境变量 PUBLIC_PATH 自定义部署路径: PUBLIC_PATH=/custom/ pnpm run build
-const publicPath = process.env.PUBLIC_PATH || '/nce/';
+const publicPath = process.env.PUBLIC_PATH || '/';
 
 export default defineConfig({
   base: publicPath,
 
   root: 'src',
+  envDir: __dirname,
   publicDir: '../public',
 
   // 定义全局常量，在构建时注入
   define: {
+    __NOTES__: JSON.stringify(
+      [1, 2, 3, 4].flatMap((b) =>
+        fs
+          .readdirSync('public/NCE' + b)
+          .filter((f) => f.endsWith('.md'))
+          .map((f) => 'NCE' + b + '/' + f)
+      )
+    ),
     __APP_VERSION__: JSON.stringify(version),
     __GIT_COMMIT__: JSON.stringify(gitCommit),
-    __BUILD_TIME__: JSON.stringify(buildTime)
+    __BUILD_TIME__: JSON.stringify(buildTime),
   },
 
   build: {
@@ -41,6 +50,7 @@ export default defineConfig({
 
     rollupOptions: {
       input: {
+        saved: resolve(__dirname, 'src/saved.html'),
         main: resolve(__dirname, 'src/index.html'),
         lesson: resolve(__dirname, 'src/lesson.html'),
         book: resolve(__dirname, 'src/book.html'),
@@ -54,8 +64,8 @@ export default defineConfig({
         'dictation-practice': resolve(__dirname, 'src/dictation-practice.html'),
         'dictation-play': resolve(__dirname, 'src/dictation-play.html'),
         'dictation-input': resolve(__dirname, 'src/dictation-input.html'),
-        'dictation-result': resolve(__dirname, 'src/dictation-result.html')
-      }
+        'dictation-result': resolve(__dirname, 'src/dictation-result.html'),
+      },
     },
 
     // 生产环境优化
@@ -63,17 +73,57 @@ export default defineConfig({
     terserOptions: {
       compress: {
         drop_console: true,
-        drop_debugger: true
-      }
-    }
+        drop_debugger: true,
+      },
+    },
   },
 
   server: {
     port: 8080,
-    open: true
+    open: false,
   },
 
   plugins: [
+    {
+      name: 'studio-assets',
+      resolveId(id) {
+        if (id === 'virtual:word-audio') return '\0' + id;
+      },
+      load(id) {
+        if (id !== '\0virtual:word-audio') return;
+        const audio = [1, 2, 3, 4].flatMap((b) =>
+          fs
+            .readdirSync('public/words/nce' + b)
+            .filter((f) => f.endsWith('.mp3'))
+            .map((f) => 'nce' + b + '/' + f)
+        );
+        return (
+          'const files=new Set(' +
+          JSON.stringify(audio) +
+          ');export default url=>files.has(url.split("/words/").pop());'
+        );
+      },
+      writeBundle(options, bundle) {
+        const shell = Object.keys(bundle).filter((p) => /\.(js|html|css|woff2)$/.test(p));
+        shell.push(
+          'studio.svg',
+          'studio-192.png',
+          'studio-512.png',
+          'manifest.webmanifest',
+          'static/data.json',
+          'default.md'
+        );
+        fs.writeFileSync(
+          resolve(options.dir, 'sw.js'),
+          'const VERSION=' +
+            JSON.stringify(buildTime) +
+            ', SHELL=' +
+            JSON.stringify(shell) +
+            ';\n' +
+            fs.readFileSync('src/sw.js', 'utf8')
+        );
+      },
+    },
     {
       name: 'markdown-loader',
       configureServer(server) {
@@ -81,7 +131,10 @@ export default defineConfig({
           if (req.url && req.url.endsWith('.md')) {
             try {
               const decodedUrl = decodeURIComponent(req.url);
-              const relativePath = decodedUrl.replace('/nce/', '');
+              const relativePath = decodedUrl.startsWith(publicPath)
+                ? decodedUrl.slice(publicPath.length)
+                : decodedUrl;
+              if (relativePath.split('/').includes('..')) return next();
               const filePath = path.join(__dirname, 'public', relativePath);
 
               if (fs.existsSync(filePath)) {
@@ -105,7 +158,7 @@ export default defineConfig({
           }
           next();
         });
-      }
-    }
-  ]
+      },
+    },
+  ],
 });

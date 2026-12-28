@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NCE Studio" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/studio-192.png" />
+    <link rel="icon" href="/studio.svg" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light';
+      } catch {}
+    </script>
+    <title>难句本 · NCE Studio</title>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/studio.css" />
+    <link rel="stylesheet" href="/css/reader.css" />
+    <link rel="stylesheet" href="/css/v2.css" />
+  </head>
+  <body class="studio saved">
+    <main class="studio-page"></main>
+    <audio id="player" preload="metadata" playsinline></audio>
+    <script type="module" src="/js/saved.js"></script>
+  </body>
+</html>

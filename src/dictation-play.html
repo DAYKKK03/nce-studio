@@ -1,13 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a84ff" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>NCE - 听写播放</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#F7F6F2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="NCE Studio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/studio-192.png">
+    <link rel="icon" href="/studio.svg">
+    <script>try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('nce.studio.v1'))?.preferences?.theme || 'light' } catch {}</script>
+    <title>NCE Studio · 听写播放</title>
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/dictation-play.css" />
+    <link rel="stylesheet" href="/css/studio.css">
+    <link rel="stylesheet" href="/css/practice.css">
+    <script type="module" src="/js/practice.js"></script>
   </head>
   <body>
     <!-- 页面头部 -->
@@ -22,11 +31,11 @@
     <!-- 开始听写覆盖层 -->
     <div class="start-overlay" id="startOverlay">
       <div class="start-content">
-        <div class="start-icon">🎧</div>
+        <div class="start-icon"><i data-icon="Headphones"></i></div>
         <h2>准备开始听写</h2>
         <p class="start-hint">点击下方按钮开始听写播放</p>
         <button class="btn-start" id="startBtn">
-          <span class="btn-start-icon">▶️</span>
+          <span class="btn-start-icon"><i data-icon="Play"></i></span>
           <span>开始听写</span>
         </button>
       </div>
@@ -42,7 +51,7 @@
           </div>
           <div class="stats-inline">
             <span><strong id="progressText">0/0</strong></span>
-            <span>⏱️ <strong id="elapsedTime">0分0秒</strong></span>
+            <span><strong id="elapsedTime">0分0秒</strong></span>
           </div>
         </div>
 
@@ -50,7 +59,7 @@
         <div class="play-status-info">
           <div class="status-text-line">
             <div class="status-left">
-              <span class="status-icon-small">🔊</span>
+              <span class="status-icon-small"><i data-icon="Volume2"></i></span>
               <span class="status-text" id="statusText">准备播放...</span>
             </div>
             <span class="countdown-text" id="countdown"></span>
@@ -65,15 +74,15 @@
         <!-- 控制按钮 -->
         <div class="control-buttons">
           <button class="control-btn-large" id="pauseBtn">
-            <span class="btn-icon" id="pauseIcon">⏸️</span>
+            <span class="btn-icon" id="pauseIcon"><i data-icon="Pause"></i></span>
             <span id="pauseText">暂停</span>
           </button>
           <button class="control-btn-large" id="replayBtn">
-            <span class="btn-icon">🔁</span>
+            <span class="btn-icon"><i data-icon="Repeat"></i></span>
             <span>重播</span>
           </button>
           <button class="control-btn-large" id="nextBtn">
-            <span class="btn-icon">⏭️</span>
+            <span class="btn-icon"><i data-icon="SkipForward"></i></span>
             <span>下一个</span>
           </button>
         </div>
@@ -84,7 +93,7 @@
         <div class="answer-list-header">
           <h3>听写答案</h3>
           <div class="answer-list-actions">
-            <button class="btn btn-sm" id="hideAnswersBtn">👁️ 隐藏答案</button>
+            <button class="btn btn-sm" id="hideAnswersBtn">隐藏答案</button>
             <button class="btn btn-sm btn-primary desktop-only" id="downloadPdfBtn">📥 下载PDF</button>
             <button class="btn btn-sm desktop-only" id="printBtn">🖨️ 打印</button>
             <button class="btn btn-sm btn-primary mobile-only" id="sharePdfBtn">📤 分享PDF</button>
@@ -97,14 +106,14 @@
 
       <!-- 显示答案按钮（答案列表隐藏时显示） -->
       <div class="show-answers-container" id="showAnswersContainer">
-        <button class="btn btn-primary btn-large" id="showAnswersBtn">👁️ 显示答案</button>
+        <button class="btn btn-primary btn-large" id="showAnswersBtn">显示答案</button>
       </div>
     </div>
 
     <!-- 完成界面 -->
     <div class="completion-screen" id="completionScreen" style="display: none;">
       <div class="completion-content">
-        <div class="completion-icon">🎉</div>
+        <div class="completion-icon"><i data-icon="CircleCheck"></i></div>
         <h2>播放完成！</h2>
 
         <div class="completion-stats">
@@ -144,8 +153,6 @@
       <div class="print-content" id="printContent"></div>
     </div>
 
-    <!-- jsPDF 库 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script type="module" src="/js/dictation/dictation-play.js"></script>
   </body>
 </html>

@@ -534,7 +534,7 @@ class PrintableApp {
    * 生成PDF
    */
   async generatePDF() {
-    const { jsPDF } = window.jspdf;
+    const { jsPDF } = await import('jspdf');
     if (!jsPDF) {
       throw new Error('jsPDF 库未加载');
     }
