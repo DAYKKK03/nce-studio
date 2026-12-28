@@ -346,11 +346,13 @@ async function verify(mobile) {
   await click('#copy-prompt');
   assert.match(await a.evaluate(() => window.copied), /I love beef/);
   await click('#configure-ai');
+  await el('#provider').selectOption('Google Gemini');
+  assert.equal(await el('#ai-model').inputValue(), 'gemini-3.5-flash-lite');
   await el('#provider').selectOption('DeepSeek');
   assert.equal(await el('#ai-model').inputValue(), 'deepseek-chat');
   await el('#provider').selectOption('OpenRouter');
   assert.equal(await el('#ai-model').inputValue(), 'openai/gpt-4o-mini');
-  await el('#provider').selectOption({ index: 3 });
+  await el('#provider').selectOption('自定义 OpenAI 兼容接口');
   await el('#base-url').fill('https://coach.invalid/v1');
   await el('#ai-model').fill('fixture');
   await el('#ai-key').fill(marker);

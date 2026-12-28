@@ -2,6 +2,7 @@ import { Storage } from './storage.js';
 
 const KEY = 'nce.studio.ai.v1';
 export const presets = {
+  'Google Gemini': ['https://generativelanguage.googleapis.com/v1beta/openai', 'gemini-3.5-flash-lite'],
   OpenAI: ['https://api.openai.com/v1', 'gpt-4o-mini'],
   DeepSeek: ['https://api.deepseek.com/v1', 'deepseek-chat'],
   OpenRouter: ['https://openrouter.ai/api/v1', 'openai/gpt-4o-mini'],
@@ -9,9 +10,9 @@ export const presets = {
 };
 export const aiConfig = () =>
   Storage.get(KEY) || {
-    provider: 'OpenAI',
-    baseUrl: presets.OpenAI[0],
-    model: presets.OpenAI[1],
+    provider: 'Google Gemini',
+    baseUrl: presets['Google Gemini'][0],
+    model: presets['Google Gemini'][1],
     apiKey: '',
   };
 
