@@ -1,14 +1,23 @@
 // Offline integration check. All Supabase requests terminate inside Playwright.
 import assert from 'node:assert/strict';
+import process from 'node:process';
+import { log } from 'node:console';
 import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ channel: 'chrome' });
 const base = process.argv[2] || 'http://127.0.0.1:8080/';
 const errors = [];
+const mobile = process.argv[3] === '390';
+const syncButton = mobile ? '.mini-sync [data-sync]' : '#rail [data-sync]';
 let row,
   conflict = false;
 const user = { id: '00000000-0000-4000-8000-000000000001', email: 'student@example.invalid' };
 async function device(lesson) {
-  const p = await browser.newPage({ serviceWorkers: 'block' });
+  const p = await browser.newPage({
+    serviceWorkers: 'block',
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    isMobile: mobile,
+    hasTouch: mobile,
+  });
   p.setDefaultTimeout(8000);
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => {
@@ -47,7 +56,7 @@ async function device(lesson) {
   await p.goto(base + 'lesson.html?book=1&lesson=' + lesson);
   await p.click('#star');
   await p.click('#complete');
-  await p.click('#rail [data-sync]');
+  await p.click(syncButton);
   for (const [name, val] of Object.entries({
     url: 'https://studio.invalid',
     key: 'test-only',
@@ -75,13 +84,14 @@ try {
   await b.click('#close-sync');
   await b.click('#star');
   await b.click('#theme');
-  await b.click('#rail [data-sync]');
+  await b.click(syncButton);
   await pull(b);
   const result = await pull(a);
   assert.equal(result.saved_sentences.length, 1);
   assert.equal(result.preferences.theme, 'dark');
   assert.deepEqual(errors, []);
-  console.log(
+  log(
+    mobile ? '390' : '1440',
     'PASS simulated Supabase sign-in, two clients, concurrent update retry, merge, removal and theme sync'
   );
 } finally {

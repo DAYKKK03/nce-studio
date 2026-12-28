@@ -2,7 +2,10 @@ import { Storage } from './storage.js';
 
 const KEY = 'nce.studio.ai.v1';
 export const presets = {
-  'Google Gemini': ['https://generativelanguage.googleapis.com/v1beta/openai', 'gemini-3.5-flash-lite'],
+  'Google Gemini': [
+    'https://generativelanguage.googleapis.com/v1beta/openai',
+    'gemini-3.5-flash-lite',
+  ],
   OpenAI: ['https://api.openai.com/v1', 'gpt-4o-mini'],
   DeepSeek: ['https://api.deepseek.com/v1', 'deepseek-chat'],
   OpenRouter: ['https://openrouter.ai/api/v1', 'openai/gpt-4o-mini'],
@@ -47,13 +50,20 @@ export function saveAI(config) {
 }
 
 // Keep credentials out of prompts, error strings and anything that can be starred.
-export async function askAI(prompt, signal, config = aiConfig()) {
+export async function askAI(prompt, signal, config = aiConfig(), audio = null) {
   const url = endpoint(config);
   if (prompt.includes(config.apiKey)) throw new Error('练习内容中含有密钥，请删除后重试。');
+  const content = audio?.data
+    ? [
+        { type: 'text', text: prompt },
+        { type: 'input_audio', input_audio: { data: audio.data, format: audio.format || 'wav' } },
+      ]
+    : prompt;
   const pending = new AbortController();
   const abort = () => pending.abort();
   signal.addEventListener('abort', abort, { once: true });
-  const timeout = setTimeout(abort, 35000);
+  if (signal.aborted) abort();
+  const timeout = setTimeout(abort, audio?.data ? 45000 : 35000);
   try {
     const response = await fetch(url, {
       method: 'POST',
@@ -61,10 +71,14 @@ export async function askAI(prompt, signal, config = aiConfig()) {
       credentials: 'omit',
       signal: pending.signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + config.apiKey },
-      body: JSON.stringify({ model: config.model, messages: [{ role: 'user', content: prompt }] }),
+      body: JSON.stringify({ model: config.model, messages: [{ role: 'user', content }] }),
     }).catch(() => {
       throw new Error('无法连接，请检查网络、接口地址和跨域设置。');
     });
+    if (audio?.data && [400, 404, 415, 422].includes(response.status))
+      throw new Error(
+        `当前服务商或模型可能不支持直接听语音（HTTP ${response.status}），建议使用 Google Gemini 或改用下方文字输入。`
+      );
     if (!response.ok)
       throw new Error(`连接失败（HTTP ${response.status}），请检查模型、额度和密钥。`);
     const data = await response.json().catch(() => null);
@@ -78,21 +92,38 @@ export async function askAI(prompt, signal, config = aiConfig()) {
   }
 }
 
-export async function feedback(prompt, scene, signal) {
+export async function feedback(prompt, scene, signal, audio = null) {
   const config = aiConfig();
-  const text = await askAI(prompt, signal, config);
+  const text = await askAI(prompt, signal, config, audio);
   try {
     const data = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-    const keys = scene ? ['reply', 'hint', 'tip'] : ['praise', 'fix', 'native', 'translation'];
-    for (const field of keys) {
+    const voice = !!audio?.data;
+    const keys = scene
+      ? ['reply', 'hint', 'tip']
+      : voice
+        ? ['heard', 'pronunciation', 'fix', 'native', 'translation']
+        : ['praise', 'fix', 'native', 'translation'];
+    if (voice && !scene) {
+      if (!data.heard?.trim() && data.praise) data.heard = '本次未返回听写文本。';
+      if (!data.pronunciation?.trim())
+        data.pronunciation = data.praise || '本次未返回发音建议，可再录一次。';
+    }
+    if (scene && voice && typeof data.heard === 'string' && data.heard.trim()) keys.push('heard');
+    // Never pass through provider metadata, echoed input or unexpected fields to study items.
+    const result = {};
+    for (const key of keys) {
+      const field = data[key];
       if (
-        typeof data[field] !== 'string' ||
-        !data[field].trim() ||
-        data[field].includes(config.apiKey)
+        typeof field !== 'string' ||
+        !field.trim() ||
+        field.includes(config.apiKey) ||
+        /data:audio\/|UklGR[A-Za-z0-9+/]{32}|blob:https?:/i.test(field) ||
+        (voice && field.includes(audio.data.slice(0, 64)))
       )
         throw new Error();
+      result[key] = field.trim();
     }
-    return data;
+    return result;
   } catch {
     throw new Error('回复格式不完整，请重试，或复制给 ChatGPT 点评。');
   }

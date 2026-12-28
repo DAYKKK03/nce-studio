@@ -243,12 +243,194 @@
 .composer .row {
   margin-top: 8px;
 }
-.ai-tools {
-  color: var(--text-secondary);
-  font-size: 13px;
+.composer {
+  min-width: 0;
 }
-.ai-tools button {
-  white-space: nowrap;
+.voice-panel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+#voice-controls {
+  max-width: 100%;
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+}
+#record-voice,
+#stop-voice {
+  border-radius: 999px;
+  min-width: 204px;
+  min-height: 54px;
+  gap: 10px;
+  padding: 14px 24px;
+  font-size: 16px;
+  letter-spacing: 0.015em;
+  box-shadow:
+    inset 0 1px 0 #fff4,
+    inset 0 -2px 0 #0001,
+    0 5px 16px var(--accent-soft);
+}
+#stop-voice {
+  animation: coach-pulse 1.6s ease-out infinite;
+}
+#stop-voice svg {
+  fill: currentColor;
+}
+.voice-clip time,
+#stop-voice time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.voice-clip time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.sound-bars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  height: 22px;
+}
+.sound-bars i {
+  height: 18px;
+  width: 3px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: coach-bars 0.75s ease-in-out infinite alternate;
+}
+.sound-bars i:nth-child(2n) {
+  animation-delay: -0.45s;
+  height: 13px;
+}
+.sound-bars i:nth-child(3n) {
+  animation-delay: -0.25s;
+  height: 21px;
+}
+.sound-bars i:first-child,
+.sound-bars i:last-child {
+  height: 9px;
+}
+@keyframes coach-bars {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes coach-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  to {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+.voice-switch,
+.voice-help,
+.voice-pending,
+#ai-status,
+.text-mode summary,
+#copy-prompt {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.voice-switch {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+}
+.voice-switch input {
+  width: 16px;
+  height: 16px;
+}
+.voice-switch:has(:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+.voice-help {
+  text-align: center;
+}
+.clip-actions,
+.composer .row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.clip-actions .voice-clip {
+  background: var(--bg);
+}
+.clip-actions .primary {
+  border-radius: 24px;
+}
+#ai-status:not(:empty) {
+  color: var(--accent-2);
+  text-align: center;
+  margin-top: 12px;
+}
+.text-mode {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.text-mode summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  min-height: 26px;
+}
+.text-mode summary::-webkit-details-marker {
+  display: none;
+}
+.text-mode[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.text-mode textarea {
+  display: block;
+  margin-top: 14px;
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--bg);
+}
+.text-mode textarea:focus {
+  box-shadow: 0 0 0 1px var(--line);
+}
+#copy-prompt {
+  text-align: left;
+  padding: 7px 0;
+}
+#ai .heard {
+  font: 500 22px/1.35 var(--serif);
+  color: var(--text);
+}
+.ai-feedback .inline {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.ai-bubble small b {
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+.mine .voice-clip {
+  padding: 5px 0;
+  color: var(--accent-2);
+  border: 0;
+}
+.mine .voice-clip + p {
+  margin-top: 5px;
+}
+.mine .voice-clip:hover {
+  background: none;
+}
+.scene-heading {
+  flex-wrap: wrap;
+}
+.scene-heading #auto-read {
+  font-size: 12px;
+  padding: 6px 10px;
 }
 .ai-feedback h3:not(:first-child) {
   margin-top: 18px;
@@ -287,7 +469,7 @@
   font-size: 16px;
 }
 .ai-feedback,
-.ai-tools,
+#compose,
 .ai-finish {
   scroll-margin-bottom: 100px;
 }
@@ -464,6 +646,23 @@ dialog:is(.ai-config, .radio-sheet) :is(select, input) {
   }
   .ratings button {
     padding: 16px 0;
+  }
+  .clip-actions .primary {
+    width: 100%;
+  }
+  .voice-help {
+    font-size: 12px;
+  }
+  .ai-feedback .inline .pill,
+  .text-mode .primary {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .scene-heading #reset-chat {
+    font-size: 12px;
+  }
+  .text-mode .row {
+    gap: 4px;
   }
   .ai-heading h2 {
     font-size: 26px;

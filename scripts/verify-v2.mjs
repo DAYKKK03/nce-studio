@@ -1,5 +1,6 @@
 // Production smoke test. No provider credentials or external traffic required.
 import process from 'node:process';
+import { Buffer } from 'node:buffer';
 import { log } from 'node:console';
 import { chromium } from 'playwright-core';
 import { mkdir, readFile, readdir } from 'node:fs/promises';
@@ -8,14 +9,26 @@ const base = process.argv[2] || 'http://127.0.0.1:4173/';
 const prefix = new URL(base).pathname;
 const folder = 'output/playwright';
 await mkdir(folder, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({
+  channel: 'chrome',
+  args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'],
+});
 const study = 'nce.studio.v1',
   ai = 'nce.studio.ai.v1',
   marker = 'synthetic-key-isolation-marker';
 const user = { id: '00000000-0000-4000-8000-000000000001', email: 'student@example.invalid' };
 const errors = [];
+function noAudio(text) {
+  assert(
+    !/UklGR[A-Za-z0-9+/]{28}|data:audio\/|blob:https?:|wavBase64|input_audio|\[object Blob\]|"(?:clip|blob|audio)"\s*:/i.test(
+      text
+    ),
+    'recording leaked'
+  );
+}
 function isolated(value) {
   const text = JSON.stringify(value);
+  noAudio(text);
   assert(
     !text.includes(marker) && !text.includes(ai) && !text.includes('apiKey'),
     'AI credential leaked'
@@ -61,10 +74,13 @@ async function checkRoutes() {
 async function verify(mobile) {
   const width = mobile ? 390 : 1440,
     height = mobile ? 844 : 900;
-  const label = `v2-${prefix === '/' ? 'root' : 'pages'}-${width}`;
+  const label = `v2-1-audio-${prefix === '/' ? 'root' : 'pages'}-${width}`;
   let row,
     requests = 0,
     turn = 0;
+  const wavs = [];
+  const spoken = ['Beef, please.', 'Two pounds.', 'No, thank you.'];
+  const replies = ['How much would you like?', 'Anything else?', 'Here you are. Have a great day!'];
   const clients = [];
   const writes = [];
   async function device() {
@@ -108,51 +124,132 @@ async function verify(mobile) {
       window.speechSynthesis.speak = (u) => {
         window.spoken = u.text;
       };
-      window.SpeechRecognition = class {
-        start() {
-          window.recLang = this.lang;
-          this.onresult({ results: [[{ transcript: 'I love beef.' }]] });
-          this.onend();
+      window.SpeechRecognition = window.webkitSpeechRecognition = class {
+        constructor() {
+          throw new Error('Unexpected browser transcription');
         }
-        abort() {}
       };
+      window.voiceURLs = new Set();
+      const create = URL.createObjectURL.bind(URL),
+        revoke = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = (blob) => {
+        const url = create(blob);
+        if (blob.type === 'audio/wav') window.voiceURLs.add(url);
+        return url;
+      };
+      URL.revokeObjectURL = (url) => {
+        window.voiceURLs.delete(url);
+        revoke(url);
+      };
+      window.localPlays = 0;
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        const result = play.call(this);
+        if (window.voiceURLs.has(this.src))
+          result.then(
+            () => window.localPlays++,
+            () => {}
+          );
+        return result;
+      };
+      window.mics = [];
+      const get = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = async (opts) => {
+        const stream = await get(opts);
+        window.mics.push(...stream.getTracks());
+        return stream;
+      };
+      window.storageAudio = false;
       window.studyWrites = [];
       const store = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         if (key === 'nce.studio.v1') window.studyWrites.push(value);
+        if (
+          /UklGR[A-Za-z0-9+/]{28}|data:audio\/|blob:https?:|wavBase64|input_audio|\[object Blob\]/i.test(
+            value
+          )
+        )
+          window.storageAudio = true;
         return store.call(this, key, value);
       };
     });
     const respond = (route, json) =>
       route.fulfill({ status: 200, json, headers: { 'Access-Control-Allow-Origin': '*' } });
-    await p.route('https://coach.invalid/**', (route) => {
+    await p.route('https://generativelanguage.googleapis.com/**', (route) => {
       const req = route.request();
-      assert.equal(req.url(), 'https://coach.invalid/v1/chat/completions');
+      assert.equal(
+        req.url(),
+        'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+      );
       assert.equal(req.headers().authorization, 'Bearer ' + marker);
       const payload = req.postDataJSON();
-      isolated(payload);
-      assert.equal(payload.model, 'fixture');
+      assert.equal(payload.model, 'gemini-3.5-flash-lite');
+      assert(!req.postData().includes(marker));
       requests++;
-      const prompt = payload.messages[0].content;
+      const message = payload.messages[0].content;
+      const audio = Array.isArray(message);
+      const prompt = audio ? message[0].text : message;
+      isolated(prompt);
+      if (audio) {
+        assert.deepEqual(
+          message.map((m) => m.type),
+          ['text', 'input_audio']
+        );
+        const input = message[1].input_audio;
+        assert.equal(input.format, 'wav');
+        const bytes = Buffer.from(input.data, 'base64');
+        assert(bytes.toString('base64') === input.data, 'invalid base64');
+        assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+        assert.equal(bytes.toString('ascii', 8, 16), 'WAVEfmt ');
+        assert.equal(bytes.toString('ascii', 36, 40), 'data');
+        assert.equal(bytes.readUInt32LE(4), bytes.length - 8);
+        assert.equal(bytes.readUInt32LE(40), bytes.length - 44);
+        assert.equal(bytes.readUInt16LE(20), 1);
+        assert.equal(bytes.readUInt16LE(22), 1);
+        assert.equal(bytes.readUInt32LE(24), 16000);
+        assert.equal(bytes.readUInt32LE(28), 32000);
+        assert.equal(bytes.readUInt16LE(32), 2);
+        assert.equal(bytes.readUInt16LE(34), 16);
+        assert(bytes.length >= 9644 && bytes.length <= 960044 && bytes.length % 2 === 0);
+        assert(
+          bytes.subarray(44).some((b) => b !== 0),
+          'silent microphone'
+        );
+        wavs.push(bytes.length);
+        assert(prompt.includes("At the butcher's") && prompt.includes('"heard"'));
+      } else assert.equal(typeof prompt, 'string');
       let content = 'OK';
-      if (prompt.includes('"praise"')) {
+      if (prompt.includes('"reply"')) {
+        assert(audio);
+        turn++;
+        assert(prompt.includes(`${turn}/3`));
+        if (turn > 1) assert(prompt.includes(replies[0]) && prompt.includes(spoken[0]));
+        content = JSON.stringify({
+          heard: spoken[turn - 1],
+          reply: replies[turn - 1],
+          hint: ['您想要多少？', '还需要别的吗？', '给您，祝您今天愉快！'][turn - 1],
+          tip: [
+            '把 beef 的长元音再拉长一点。',
+            '重读 two，数量就更清楚了。',
+            '句尾语调自然，很有礼貌。',
+          ][turn - 1],
+        });
+      } else if (audio) {
+        assert(prompt.includes('"pronunciation"'));
+        content = JSON.stringify({
+          heard: 'I like beef, but my wife likes lamb.',
+          pronunciation: 'beef 的长元音很清楚。把重音放在 beef 和 lamb 上，强调口味的不同。',
+          fix: '前后用 but 对比很自然，也可以用 prefer 说出偏好。',
+          native: 'I prefer beef, but my wife likes lamb.',
+          translation: '我更爱牛肉，但我太太喜欢羊肉。',
+        });
+      } else if (prompt.includes('"praise"')) {
         assert(prompt.includes("At the butcher's") && prompt.includes('I love beef.'));
         content = JSON.stringify({
           praise: '偏好表达得很清楚。',
           fix: '可以用 really 强调喜欢的程度。',
           native: 'I really love beef.',
           translation: '我真的很喜欢牛肉。',
-        });
-      } else if (prompt.includes('"reply"')) {
-        turn++;
-        assert(prompt.includes(`${turn}/3`));
-        if (turn > 1) assert(prompt.includes('How much would you like?'));
-        content = JSON.stringify({
-          reply: ['How much would you like?', 'Anything else?', 'Here you are. Have a great day!'][
-            turn - 1
-          ],
-          hint: '中文情景提示',
-          tip: '礼貌地表达需求，很好。',
         });
       } else assert.equal(prompt, 'Reply with OK.');
       return respond(route, { choices: [{ message: { content } }] });
@@ -191,6 +288,7 @@ async function verify(mobile) {
   const lesson = 'lesson.html?book=1&lesson=49';
   const go = async (path) => {
     isolated(await a.evaluate(() => window.studyWrites || []));
+    assert(!(await a.evaluate(() => window.storageAudio)));
     await a.goto(base + path);
   };
   const shot = async (name) => {
@@ -338,23 +436,45 @@ async function verify(mobile) {
   await click('[data-mode="ai"]');
   assert.equal(await el('.ai-examples p').count(), 3);
   assert.equal(await el('.ai-examples li').count(), 2);
+  async function record(start = '#record-voice', capture = false) {
+    await click(start);
+    await el('#stop-voice').waitFor();
+    if (capture) {
+      await wait(() => document.querySelector('#stop-voice time').innerText === '00:01');
+      await shot('recording');
+    } else await a.waitForTimeout(810);
+    await click('#stop-voice');
+    await wait(() => window.mics.length > 0 && window.mics.every((t) => t.readyState === 'ended'));
+  }
+  async function replay(id) {
+    const before = await a.evaluate(() => window.localPlays);
+    await click(id);
+    await a.waitForFunction((n) => window.localPlays === n + 1, before);
+  }
   assert(await el('#ask-ai').isDisabled());
+  assert(!(await el('#auto-send').isChecked()));
+  assert(!(await el('#ai-draft').isVisible()));
   await shot('coach');
-  await click('#dictate');
-  assert.equal(await el('#ai-draft').inputValue(), 'I love beef.');
-  assert.equal(await a.evaluate(() => window.recLang), 'en-US');
+  await record();
+  await el('#preview-voice').waitFor();
+  assert(await el('#send-voice').isDisabled());
+  await replay('#preview-voice');
+  assert.equal(requests, 0);
+  assert.equal(await a.evaluate(() => window.voiceURLs.size), 1);
+  await click('.text-mode summary');
+  await el('#ai-draft').fill('I love beef.');
   await click('#copy-prompt');
   assert.match(await a.evaluate(() => window.copied), /I love beef/);
   await click('#configure-ai');
-  await el('#provider').selectOption('Google Gemini');
+  assert.equal(await el('#provider').inputValue(), 'Google Gemini');
   assert.equal(await el('#ai-model').inputValue(), 'gemini-3.5-flash-lite');
   await el('#provider').selectOption('DeepSeek');
   assert.equal(await el('#ai-model').inputValue(), 'deepseek-chat');
   await el('#provider').selectOption('OpenRouter');
   assert.equal(await el('#ai-model').inputValue(), 'openai/gpt-4o-mini');
   await el('#provider').selectOption('自定义 OpenAI 兼容接口');
-  await el('#base-url').fill('https://coach.invalid/v1');
-  await el('#ai-model').fill('fixture');
+  assert.equal(await el('#base-url').inputValue(), '');
+  await el('#provider').selectOption('Google Gemini');
   await el('#ai-key').fill(marker);
   assert.equal(await el('#ai-key').getAttribute('type'), 'password');
   await click('#test-key');
@@ -368,27 +488,93 @@ async function verify(mobile) {
   assert.equal(await el('.ai-feedback h3').count(), 3);
   await click('[data-listen="0"]');
   assert.equal(await a.evaluate(() => window.spoken), 'I really love beef.');
-  await click('#save-native');
-  assert.equal((await state(a)).saved_sentences[0].source, 'ai');
   await el('.studio-toast').waitFor({ state: 'hidden' });
-  await shot('ai');
+  await shot('text');
+  await click('.text-mode summary');
+  await record('#redo-voice', true);
+  await el('#send-voice:enabled').waitFor();
+  assert.equal(await a.evaluate(() => window.voiceURLs.size), 1);
+  assert.equal(requests, 2, 'manual mode must wait before uploading');
+  await shot('ready');
+  await click('#send-voice');
+  await el('#compare-voice').waitFor();
+  assert.deepEqual(
+    (await el('.ai-feedback h3').allInnerTexts()).map((t) => t.trim()),
+    ['听音理解', '发音与重音诊断', '表达与语法微调', '地道示范']
+  );
+  assert.equal(await el('.heard').innerText(), 'I like beef, but my wife likes lamb.');
+  await click('[data-listen="0"]');
+  assert.equal(await a.evaluate(() => window.spoken), 'I prefer beef, but my wife likes lamb.');
+  await replay('#compare-voice');
+  await click('#save-native');
+  const saved = (await state(a)).saved_sentences[0];
+  assert.equal(saved.source, 'ai');
+  assert.equal(saved.en, 'I prefer beef, but my wife likes lamb.');
+  assert(!('heard' in saved));
+  isolated(await state(a));
+  await el('.ai-feedback').evaluate((node) => node.scrollIntoView({ block: 'center' }));
+  await shot('feedback');
+  await click('#theme');
+  await shot('feedback-dark');
+  await click('#theme');
   await click('[data-coach="scene"]');
-  for (const [i, text] of ['Beef, please.', 'Two pounds.', 'No, thank you.'].entries()) {
-    await el('#ai-draft').fill(text);
-    await click('#ask-ai');
+  assert.equal(await el('#auto-read').getAttribute('aria-pressed'), 'true');
+  await click('#auto-send');
+  for (let i = 0; i < 3; i++) {
+    if (i > 0) await click('#auto-read');
+    await a.evaluate(() => {
+      window.spoken = '';
+    });
+    assert(await el('#auto-send').isChecked());
+    await record();
     await el(`[data-listen="${i + 1}"]`).waitFor();
+    assert.equal(await el('.mine p').last().innerText(), spoken[i]);
+    assert.equal(await a.evaluate(() => window.spoken), i === 1 ? '' : replies[i]);
+    await replay('#my-voice-' + i);
+    if (i === 0) await shot('dialogue');
   }
   await el('#another').waitFor();
   assert.equal(await el('.ai-bubble small').count(), 3);
+  assert.equal(await el('.mine .voice-clip').count(), 3);
+  assert.equal(await a.evaluate(() => window.voiceURLs.size), 4);
   await el('.ai-bubble summary').last().click();
-  assert.equal(requests, 5);
+  assert.equal(requests, 6);
+  assert.equal(wavs.length, 4);
   await shot('scene');
   await click('#another');
+  assert.equal(
+    await a.evaluate(() => window.voiceURLs.size),
+    1,
+    'reset should release all scene clips'
+  );
+  await click('#record-voice');
+  await el('#stop-voice').waitFor();
+  await click('[data-mode="read"]');
+  assert(
+    await a.evaluate(
+      () => window.voiceURLs.size === 0 && window.mics.every((t) => t.readyState === 'ended')
+    )
+  );
+  await click('[data-mode="ai"]');
+  assert(await el('#auto-send').isChecked());
   await a.evaluate(() => {
-    window.SpeechRecognition = window.webkitSpeechRecognition = undefined;
+    navigator.mediaDevices.getUserMedia = async () => {
+      throw new DOMException('denied', 'NotAllowedError');
+    };
   });
-  await click('#dictate');
-  assert.match(await el('.studio-toast').innerText(), /键盘/);
+  await click('#record-voice');
+  await wait(() => document.querySelector('#ai-status').innerText.includes('麦克风权限'));
+  assert.match(await el('#ai-status').innerText(), /文字输入/);
+  assert.equal(requests, 6);
+  assert(!(await a.evaluate(() => window.storageAudio)));
+  noAudio(await a.evaluate(() => JSON.stringify(localStorage)));
+  log(
+    'PASS',
+    label,
+    'PCM WAV bytes (16 kHz mono, 16 bit)',
+    wavs,
+    'preview, replay, URL release, mic denial, auto-send, TTS on/off'
+  );
   await click('[data-mode="read"]');
   await click('#theme');
   await click('#radio');
@@ -468,7 +654,7 @@ async function verify(mobile) {
   log(
     'PASS',
     label,
-    'AI fallback, presets, connection, feedback, TTS, star, 3 turns, speech fallback, radio 3 sources, repeat, gap, sleep, lesson & radio media controls'
+    'AI text fallback, presets, connection, 4-part feedback, TTS, star, 3 voice turns, radio 3 sources, repeat, gap, sleep, lesson & radio media controls'
   );
   await go('saved.html');
   await el('.saved-item').first().waitFor();
@@ -543,6 +729,7 @@ async function verify(mobile) {
     );
   }
   for (const p of clients) {
+    assert(!(await p.evaluate(() => window.storageAudio)));
     isolated(await state(p));
     isolated(await p.evaluate(() => window.studyWrites));
   }

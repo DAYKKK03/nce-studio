@@ -34,7 +34,7 @@ export function studySnapshot(data = state) {
   const picked = Object.fromEntries(fields.map((key) => [key, data[key]]));
   return JSON.parse(
     JSON.stringify(picked, (key, val) =>
-      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|access_token|secret)$/i.test(
+      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|access_token|secret|input_audio|wavBase64|audio|clip|blob|objectURL)$/i.test(
         key
       )
         ? undefined
