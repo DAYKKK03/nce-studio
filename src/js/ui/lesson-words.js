@@ -1,5 +1,6 @@
 import { icon } from './studio.js';
 import hasAudio from 'virtual:word-audio';
+import { wordBook } from '../data/lesson-guides.js';
 import { Logger } from '../utils/logger.js';
 
 /**
@@ -17,22 +18,14 @@ export class LessonWords {
    * 加载单词数据
    */
   async loadWords() {
-    const wordsContent = document.getElementById('wordsContent');
-
     try {
       // 加载对应册的JSON文件
-      const bookKey = this.book.toLowerCase().replace('nce', 'nce');
+      const bookKey = this.book.toLowerCase();
       const jsonUrl = `words/${bookKey}.json`;
 
       Logger.info(`加载单词数据: ${jsonUrl}, Lessons ${this.lessonNumbers.join(', ')}`);
 
-      const response = await fetch(jsonUrl);
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
+      const data = await wordBook(Number(bookKey.slice(3)));
 
       // 查找所有课程
       const lessons = [];
@@ -101,7 +94,7 @@ export class LessonWords {
           <span class="header-meaning">释义</span>
         </div>
 
-        ${lessons.map((lesson, index) => `
+        ${lessons.map(lesson => `
           ${lessons.length > 1 ? `
             <div class="lesson-group-header">
               <h3>Lesson ${lesson.lessonNumber}</h3>

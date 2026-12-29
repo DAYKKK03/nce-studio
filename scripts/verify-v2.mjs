@@ -368,6 +368,7 @@ async function verify(mobile) {
   assert.equal(first.stage, 0);
   assert.equal(first.nextReviewAt, first.updatedAt);
   await click('[data-mode="challenge"]');
+  await click('#toggle-full');
   if (mobile) await click('#switch-method');
   await el('#type').focus();
   await a.keyboard.type('doyouwantanymeattodaymrsbird');
@@ -435,7 +436,8 @@ async function verify(mobile) {
   await go(lesson);
   await click('[data-mode="ai"]');
   assert.equal(await el('.ai-examples p').count(), 3);
-  assert.equal(await el('.ai-examples li').count(), 2);
+  assert.equal(await el('.ai-examples li').count(), 3);
+  assert.equal(await el('.ai-examples .featured-prompt').count(), 1);
   async function record(start = '#record-voice', capture = false) {
     await click(start);
     await el('#stop-voice').waitFor();

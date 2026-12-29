@@ -1,3 +1,4 @@
+/* global VERSION, SHELL */
 /* The build supplies app-relative URLs and a cache version. */
 const scope = self.registration.scope;
 const prefix = 'studio:' + scope;
@@ -59,7 +60,11 @@ self.addEventListener('message', (e) => {
   e.waitUntil(
     Promise.allSettled(
       e.data.urls
-        .filter((url) => url.startsWith(scope) && /^NCE[1-4]\//.test(url.slice(scope.length)))
+        .filter(
+          (url) =>
+            url.startsWith(scope) &&
+            /^(?:NCE[1-4]\/|words\/nce[1-4]\/[^/]+\.mp3$)/.test(url.slice(scope.length))
+        )
         .map((url) => asset(new Request(url), url.slice(scope.length)))
     )
   );

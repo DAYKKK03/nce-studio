@@ -26,17 +26,20 @@ import {
   tabs,
 } from './ui/studio.js';
 import { audioDock } from './ui/audio-dock.js';
-import { challenge } from './ui/sentence-challenge.js';
+import { focusChallenge } from './ui/focus-challenge.js';
+import { lessonVocabulary, loadLessonGuide, refineGuide } from './data/lesson-guides.js';
+import { guideCard } from './ui/guide-card.js';
+import { lamps, nextLesson } from './utils/study-plan.js';
 import { LessonNotes } from './ui/lesson-notes.js';
 import { LessonWords } from './ui/lesson-words.js';
 import { Storage } from './utils/storage.js';
 
 const modes = [
-  ['read', 'Headphones', '精听点读'],
-  ['challenge', 'Keyboard', '整句闯关'],
+  ['read', 'Headphones', '① 精听'],
+  ['challenge', 'Zap', '② 重点闯关'],
+  ['ai', 'Sparkles', '③ AI 开口'],
   ['notes', 'BookText', '讲解'],
   ['words', 'Layers', '单词'],
-  ['ai', 'Sparkles', 'AI 开口'],
 ];
 const main = $('main');
 async function init() {
@@ -44,7 +47,11 @@ async function init() {
   const lesson = requestedLesson(all);
   if (!lesson) throw new Error('没有找到对应课程');
   const { book, lessonId, title, filename } = lesson;
-  const { subtitle, sentences, intro } = await readLesson(lesson);
+  const [{ subtitle, sentences, intro }, vocabulary] = await Promise.all([
+    readLesson(lesson),
+    lessonVocabulary(lesson).catch(() => []),
+  ]);
+  let guide = await loadLessonGuide(lesson, sentences, vocabulary);
   document.title = `L${lessonId} ${title} · NCE Studio`;
   const key = keyOf(lesson);
   const old = Storage.get('lessonProgress', {})[`NCE${book}/${filename}`];
@@ -91,11 +98,13 @@ async function init() {
         <div class="row headline"><div><div class="kicker">BOOK ${book} · LESSON ${lessonId}</div>
           <h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><button class="pill" id="complete"></button></div>
         <div class="lesson-extra"><details id="intro"><summary>开场与问题</summary>${intro.map((l, i) => `<button data-intro="${i}"><span class="en">${esc(l.en)}</span><span class="cn">${esc(l.cn)}</span></button>`).join('')}</details><button id="lesson-export">📤 导出本课</button></div>
+        <details class="surface" id="lesson-guide" aria-label="本课重点导览卡" open></details>
         <div id="stream">${sentences
           .map(
             (line, i) => `<article class="sentence" data-index="${i}">
           <span class="marker">${icon('AudioLines', 20)}</span>
-          <button class="copy" aria-label="点读第 ${i + 1} 句"><span class="en">${esc(line.en)}</span><span class="cn">${esc(line.cn)}</span></button>
+          <div class="copy"><button class="play-line" aria-label="点读第 ${i + 1} 句"></button>
+            <span class="en"></span><span class="cn">${esc(line.cn)}</span></div>
         </article>`
           )
           .join('')}</div>
@@ -117,8 +126,24 @@ async function init() {
       ${tabs('index')}
     </div>`;
   const rows = [...document.querySelectorAll('.sentence')];
-  $('.headline').after($('#mastery-template').content.cloneNode(true));
+  const meta = document.createElement('div');
+  meta.className = 'lesson-meta';
+  $('.headline').after(meta);
+  meta.append($('#mastery-template').content.cloneNode(true), $('.lesson-extra'));
   const lampButtons = document.querySelectorAll('[data-lamp]');
+  const nextStep = document.createElement('a');
+  nextStep.className = 'stage-next pill';
+  meta.after(nextStep);
+  function renderNext() {
+    nextStep.hidden = !lamps.every((lamp) => state.mastery[key]?.[lamp]);
+    if (nextStep.hidden) return;
+    const target = nextLesson(all, state);
+    nextStep.href = target === lesson ? 'index.html' : lessonUrl(target);
+    nextStep.textContent =
+      target === lesson
+        ? '🎉 通关下一步 · 查看计划 →'
+        : `🎉 通关下一步 · Book ${target.book} L${target.lessonId} →`;
+  }
   function light(lamp) {
     if (markMastery(key, lamp).allCleared) toast('🎉 三灯全亮！本课已达标通关，可以进入下一课了');
   }
@@ -129,6 +154,27 @@ async function init() {
     };
   const spoken = () => light('spoken');
   const dock = audioDock(player, go, spoken);
+  const card = guideCard($('#lesson-guide'), rows, sentences, {
+    pause: () => player.pause(),
+    switchMode,
+    refine: (signal) => refineGuide(lesson, sentences, guide.vocabulary, signal),
+  });
+  card.render(guide);
+  let guideRevision = state.aiGuides[key]?.updatedAt;
+  async function refreshGuide() {
+    if (
+      guide.note === state.customNotes[key]?.markdown &&
+      guideRevision === state.aiGuides[key]?.updatedAt
+    )
+      return;
+    guide = await loadLessonGuide(lesson, sentences, vocabulary);
+    guideRevision = state.aiGuides[key]?.updatedAt;
+    card.render(guide);
+  }
+  player.beforePlay = card.stop;
+  player.audio.addEventListener('playing', () => {
+    if (mode === 'read' && !player.slice) focusRow(player.index);
+  });
   const checkListening = () => {
     const audio = player.audio;
     if (mode !== 'read' || audio.paused || audio.seeking || player.slice) return;
@@ -156,6 +202,7 @@ async function init() {
     }
   }
   function labels() {
+    renderNext();
     for (const btn of lampButtons)
       btn.setAttribute('aria-pressed', !!state.mastery[key]?.[btn.dataset.lamp]);
     const done = !!state.completed_lessons[key];
@@ -187,7 +234,7 @@ async function init() {
     rows[i].append($('#actions'));
     labels();
     visit(lesson, i);
-    if (mode === 'read') focusRow(i);
+    if (mode === 'read' && !initializing) focusRow(i);
   };
   function go(i) {
     if (
@@ -204,6 +251,7 @@ async function init() {
     dispose?.();
     dispose = null;
     player.pause();
+    card.stop();
     dock.voice.close();
     dock.reset();
     mode = next;
@@ -214,19 +262,25 @@ async function init() {
     $('#dock').hidden = next !== 'read';
     $('.reader').dataset.view = next;
     window.scrollTo(0, 0);
-    if (next === 'ai') dispose = aiCoach($('#ai'), lesson, sentences, spoken);
+    if (next === 'ai') dispose = aiCoach($('#ai'), lesson, sentences, spoken, guide, nextStep);
     if (next === 'challenge')
-      dispose = challenge($('#challenge'), sentences, {
+      dispose = focusChallenge($('#challenge'), sentences, guide, {
         key,
         replay: (l) => player.replay(l),
-        stop: () => player.pause(),
+        stop: () => {
+          player.pause();
+          card.stop();
+        },
+        pronounce: card.pronounce,
+        coach: () => switchMode('ai'),
         exit: () => switchMode('read'),
         finish: () => light('challenged'),
         visit: (i) => visit(lesson, i),
       });
+    if (next === 'challenge') $('#challenge').prepend(nextStep);
     if (next === 'read') {
+      meta.after(nextStep);
       player.seek(sentences[player.index].start);
-      focusRow(player.index, false);
     }
     if (next === 'notes') notes.loadNotes();
     if (next === 'words' && !words.isLoaded()) words.loadWords();
@@ -264,6 +318,9 @@ async function init() {
   $('#stream').onclick = (e) => {
     const copy = e.target.closest('.copy');
     if (!copy) return;
+    const term = e.target.closest('[data-term]');
+    if (term && (!blind || copy.classList.contains('reveal')))
+      return card.pronounce(guide.keyWords[+term.dataset.term], true);
     if (blind) copy.classList.toggle('reveal');
     go(+copy.parentNode.dataset.index);
   };
@@ -280,6 +337,7 @@ async function init() {
       return;
     }
     if (['visit', 'challenge'].includes(e.detail)) return;
+    if (['guide', 'agent', 'remote', 'tab', 'import'].includes(e.detail)) refreshGuide();
     labels();
     if (!['stars', 'preferences'].includes(e.detail)) renderRail();
     if (mode === 'notes') notes.loadNotes();
@@ -294,7 +352,7 @@ async function init() {
       e.ctrlKey
     )
       return;
-    if (e.code === 'Space') {
+    if (e.code === 'Space' && !e.target.closest('#lesson-guide, .key-term, summary')) {
       e.preventDefault();
       player.toggle();
     }
@@ -302,7 +360,9 @@ async function init() {
     if (e.key === 'ArrowRight') $('#next').click();
   });
   renderRail(true);
+  let initializing = true;
   player.select(start);
+  initializing = false;
   mount();
   function bindLesson() {
     bindMediaSession(lesson, {
@@ -321,11 +381,13 @@ async function init() {
     current: () => lesson,
     stop: () => {
       player.pause();
+      card.stop();
       dock.voice.close();
     },
     restore: bindLesson,
   });
-  requestAnimationFrame(() => focusRow(start, false));
+  if (start || new URLSearchParams(location.search).has('sentence'))
+    requestAnimationFrame(() => focusRow(start, false));
 }
 init().catch((e) => {
   main.innerHTML = `<p class="studio-page">${esc(e.message)} · <a href="index.html">返回学习</a></p>`;

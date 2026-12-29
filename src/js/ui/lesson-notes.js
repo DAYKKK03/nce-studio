@@ -6,7 +6,7 @@ import { state } from '../utils/study-state.js';
 import { agentModal } from './agent-modal.js';
 import { $ } from './studio.js';
 
-function renderMarkdown(markdown) {
+export function renderMarkdown(markdown) {
   // Keep prose and tables, never controls, remote embeds or app event attributes.
   return DOMPurify.sanitize(marked.parse(markdown), {
     ALLOWED_TAGS: [

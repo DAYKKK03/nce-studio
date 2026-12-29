@@ -946,7 +946,7 @@ class VocabularyApp {
       }
 
       // 获取实际的生成份数
-      let copyCount = copyCountSelect === 'custom'
+      const copyCount = copyCountSelect === 'custom'
         ? parseInt(document.getElementById('customCopyCount').value)
         : parseInt(copyCountSelect);
 
@@ -1163,7 +1163,7 @@ class VocabularyApp {
       }
 
       // 加载单词数据（应用筛选）
-      let words = await this.loadWords(true);
+      const words = await this.loadWords(true);
 
       if (words.length === 0) {
         alert('没有找到符合条件的单词');

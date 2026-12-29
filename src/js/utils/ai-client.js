@@ -129,13 +129,15 @@ export async function feedback(prompt, scene, signal, audio = null) {
   }
 }
 
-export async function judgeSentence(targetEn, targetCn, signal, audio) {
+export async function judgeSentence(targetEn, targetCn, signal, audio, word = false) {
   const config = aiConfig();
   const prompt = [
-    '你是宽容、鼓励式的英语口语考官。学习者正在做整句口语闯关。',
-    `目标英语句子：${JSON.stringify(targetEn)}`,
+    '你是宽容、鼓励式的英语口语考官。',
+    `目标英语${word ? '单词或短语' : '句子'}：${JSON.stringify(targetEn)}`,
     targetCn ? `中文意思：${JSON.stringify(targetCn)}` : '',
-    '请直接听学习者的这段原声录音，判断他是否已经正确说出了目标句子的意思。允许正常中国口音、轻微连读或个别尾音不够清晰；只有明显漏掉关键词、说错意思、或只说了一小半时才判不通过。',
+    word
+      ? '直接听原声，目标词发音能辨认就通过，允许口音。读成别的词、没听清或静音不通过。不要照抄目标。'
+      : '请直接听学习者的这段原声录音，判断他是否已经正确说出了目标句子的意思。允许正常中国口音、轻微连读或个别尾音不够清晰；只有明显漏掉关键词、说错意思、或只说了一小半时才判不通过。',
     '只返回以下 JSON，不加 Markdown：{"pass":true,"heard":"你听到的英文","tip":"一句简短中文鼓励或发音小贴士（不超过25字）"}',
   ]
     .filter(Boolean)
@@ -144,7 +146,8 @@ export async function judgeSentence(targetEn, targetCn, signal, audio) {
   try {
     const data = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
     if (typeof data.pass !== 'boolean') throw new Error();
-    const heard = typeof data.heard === 'string' && data.heard.trim() ? data.heard.trim() : targetEn;
+    const heard =
+      typeof data.heard === 'string' && data.heard.trim() ? data.heard.trim() : targetEn;
     const tip =
       typeof data.tip === 'string' && data.tip.trim()
         ? data.tip.trim()

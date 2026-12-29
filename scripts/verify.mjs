@@ -169,6 +169,7 @@ async function verify(mobile) {
   await el('.word-item').first().waitFor();
   await shot('words');
   await click('[data-mode="challenge"]');
+  await click('#toggle-full');
   assert.equal(await el('.modes [aria-pressed=true]').count(), 1);
   await shot('challenge');
   await click('#listen');
@@ -252,6 +253,7 @@ async function verify(mobile) {
   await goto(lesson + '&sentence=5');
   await el('[data-index="5"].active').waitFor();
   await click('[data-mode="challenge"]');
+  await click('#toggle-full');
   await wait(() => document.querySelector('.challenge .kicker')?.innerText.includes('2 / 17'));
   await page.evaluate(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = undefined;

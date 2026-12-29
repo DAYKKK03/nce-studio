@@ -1,4 +1,5 @@
 import { Storage } from './storage.js';
+import { guideContent } from '../data/guide-schema.js';
 
 import { migrateQueue, validReview, validLine, schedule, rated } from './review.js';
 import { lamps, validLessonKey, planFields, currentPlan } from './study-plan.js';
@@ -30,6 +31,7 @@ function blank() {
     mastery: {},
     plan: null,
     customNotes: {},
+    aiGuides: {},
   };
 }
 // All three persistence boundaries use the same study-only schema.
@@ -110,9 +112,13 @@ export function visit({ book, lessonId, title }, sentenceIndex) {
   state.progress[keyOf(state.last_session)] = state.last_session;
   change('visit');
 }
-export function challengeProgress(key, index, total) {
-  state.challenges[key] = { index, total, updatedAt: now() };
+export function challengeProgress(key, index, total, outline) {
+  state.challenges[key] = { index, total, ...(outline && { outline }), updatedAt: now() };
   change('challenge');
+}
+export function saveGuide(key, content) {
+  state.aiGuides[key] = { ...content, updatedAt: Date.now() };
+  return change('guide');
 }
 function cleared(record) {
   return lamps.every((lamp) => record[lamp]);
@@ -201,10 +207,13 @@ export function trackStudy(isPlaying) {
 }
 
 const latest = (a, b, field) => ((b?.[field] || '') > (a?.[field] || '') ? b : a);
-function union(a, b, field) {
+function union(a, b, field, challenges = false) {
   const result = { ...a };
   for (const [key, value] of Object.entries(b || {})) {
-    if (/^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(key))
+    if (
+      /^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(key) ||
+      (challenges && key.endsWith(':focus') && validLessonKey(key.slice(0, -6)))
+    )
       result[key] = latest(a[key], value, field);
   }
   return result;
@@ -215,6 +224,16 @@ function mergeLearning(result, src) {
     item.updatedAt >= 0 &&
     item.updatedAt <= 8640000000000000;
   const source = (item) => (typeof item.source === 'string' ? item.source : 'agent');
+  for (const [key, guide] of Object.entries(src.aiGuides || {})) {
+    if (
+      !validLessonKey(key) ||
+      !validStamp(guide) ||
+      guide.updatedAt <= (result.aiGuides[key]?.updatedAt ?? -1)
+    )
+      continue;
+    const content = guideContent(guide);
+    if (content) result.aiGuides[key] = { ...content, updatedAt: guide.updatedAt };
+  }
   for (const [key, record] of Object.entries(src.mastery || {})) {
     if (!validLessonKey(key) || !validStamp(record)) continue;
     const target = (result.mastery[key] ||= { updatedAt: 0 });
@@ -275,7 +294,7 @@ export function merge(local, remote) {
   result.preferences = prefs.preferences;
   result.preferences_at = prefs.preferences_at;
   for (const field of ['progress', 'challenges'])
-    result[field] = union(local[field], remote[field], 'updatedAt');
+    result[field] = union(local[field], remote[field], 'updatedAt', field === 'challenges');
   for (const src of [local, remote]) {
     mergeLearning(result, src);
     for (const [id, stamp] of Object.entries(src.removed || {})) {

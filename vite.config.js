@@ -111,6 +111,8 @@ export default defineConfig({
           'studio-512.png',
           'manifest.webmanifest',
           'static/data.json',
+          'guides/nce1.json',
+          ...[1, 2, 3, 4].map((book) => 'words/nce' + book + '.json'),
           'default.md'
         );
         fs.writeFileSync(

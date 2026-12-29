@@ -1,0 +1,2413 @@
+{
+  "1:1": {
+    "goal": "学会礼貌开口搭话、确认物品归属，以及没听清时怎么请对方重复。",
+    "points": [
+      {
+        "title": "礼貌开场：Excuse me!",
+        "explain": "想叫住陌生人、在办公室打断同事，或路过借过时，先说一声 Excuse me，语气礼貌又不生硬。",
+        "example": "Excuse me, is this seat taken?"
+      },
+      {
+        "title": "确认归属：Is this your ...? / Yes, it is.",
+        "explain": "把东西递还或和同事核对物品时用这句；肯定回答说 Yes, it is.，后面加个 it 才完整自然。",
+        "example": "Is this your laptop charger? — Yes, it is. Thanks!"
+      },
+      {
+        "title": "没听清请对方重复：Pardon?",
+        "explain": "声音小或没听懂时用简短升调反问，让对方再说一遍，日常口语中更常用 Sorry? 或 Excuse me?。",
+        "example": "Sorry, could you say that again?"
+      }
+    ],
+    "keyWords": [
+      "excuse",
+      "handbag",
+      "pardon",
+      "watch",
+      "coat",
+      "shirt"
+    ],
+    "keySentenceIndexes": [
+      0,
+      2,
+      5
+    ],
+    "pitfall": "课文里的 Pardon? 和 handbag 偏老派英式，现代口语更常说 Sorry? 和 bag / purse；别人喊 Excuse me 时别硬答 Yes?，用 Yes, how can I help? 更温和。",
+    "speakingPrompt": "假装你在会议室桌上发现一个黑色笔记本，用英文礼貌叫住旁边的同事，问这是不是他的笔记本。"
+  },
+  "1:3": {
+    "goal": "学会简短提要求、礼貌否认拿错的东西，并核对是不是那件。",
+    "points": [
+      {
+        "title": "简短点单/取物：... please. / Here's...",
+        "explain": "去取东西或点餐时，直接说出物品名称加上 please 就很得体；递东西给别人时顺口说 Here is... 或缩写 Here's...。",
+        "example": "My coffee, please. — Here's your latte."
+      },
+      {
+        "title": "礼貌否认：This is not my ... / No, it isn't.",
+        "explain": "对方拿错东西给你时，用 This is not / This isn't 或简短的 No, it isn't. 直接澄清，清楚又不会显得冲。",
+        "example": "No, it isn't. My badge is on the desk."
+      },
+      {
+        "title": "再次核对：Is this it?",
+        "explain": "找东西递给对方后，用这句简短确认“是这个吗”，比重复整个物体名称更地道省力。",
+        "example": "I found a silver key by the printer—is this it?"
+      }
+    ],
+    "keyWords": [
+      "umbrella",
+      "ticket",
+      "sorry",
+      "cloakroom",
+      "suit",
+      "teacher"
+    ],
+    "keySentenceIndexes": [
+      0,
+      5,
+      8
+    ],
+    "pitfall": "cloakroom（衣帽间）和动不动叫 sir（先生）是老派英式礼仪，现在取包或寄存处多说 coat check，服务场合也不用句句带 sir。",
+    "speakingPrompt": "假设快递员递错了一件外套给你，用英文礼貌告诉他这不是你的外套，你的外套是黑色的。"
+  },
+  "1:5": {
+    "goal": "学会在工作和社交场合引荐新朋友、互相问好并说明国籍。",
+    "points": [
+      {
+        "title": "把人引荐给别人：This is ...",
+        "explain": "介绍同事或朋友互相认识时，直接用 This is + 名字，不用说 I introduce you to...，简单又自然。",
+        "example": "Hey team, this is Maya, our new designer."
+      },
+      {
+        "title": "初次见面打招呼：Nice to meet you.",
+        "explain": "和刚认识的人握手或视频初见时说这句，对方通常会回 Nice to meet you too.。",
+        "example": "Hi Maya, nice to meet you! Welcome to the team."
+      },
+      {
+        "title": "说清来自哪里：She's Japanese. / ... too.",
+        "explain": "直接用“某人 + is + 国籍词”说明对方是哪国人，如果和前面提到的人一样，句尾加一个 too。",
+        "example": "Ken is Japanese, and his partner is Japanese too."
+      }
+    ],
+    "keyWords": [
+      "Mr.",
+      "student",
+      "meet",
+      "French",
+      "German",
+      "Chinese"
+    ],
+    "keySentenceIndexes": [
+      2,
+      7,
+      18
+    ],
+    "pitfall": "介绍人千万别直译成“He is...”或“Let me introduce...”，地道开口就是 This is...；另外现代职场少用 Miss 称呼女性，用 Ms. 或直接叫名字更妥当。",
+    "speakingPrompt": "向你的团队介绍一位刚入职的新同事，说出他的名字，说明他是中国人，并向大家打个招呼。"
+  },
+  "1:7": {
+    "goal": "学会做简单自我介绍，以及如何礼貌询问和回答国籍与职业。",
+    "points": [
+      {
+        "title": "自报姓名与身份：My name's ... / I'm a(n) ...",
+        "explain": "初次聊天先报名字，再说自己的职业或身份；注意职业前面要加 a，碰到 a/e/i/o/u 音开头的词（如 engineer）要换成 an。",
+        "example": "My name's Alex, and I'm an engineer at a tech firm."
+      },
+      {
+        "title": "直问身份并干脆回应：Are you ...? / No, I'm not.",
+        "explain": "确认对方是不是某个身份或国籍时用 Are you...?，回答可以用 Yes, I am. 或 No, I'm not.。",
+        "example": "Are you based in Shanghai? — No, I'm not. I work remotely."
+      },
+      {
+        "title": "问职业：What's your job?",
+        "explain": "课文里用来问别人做什么工作，回答时直接接 I'm a/an + 职业名称，非常清晰好懂。",
+        "example": "What do you do? — I'm a product manager."
+      }
+    ],
+    "keyWords": [
+      "nationality",
+      "job",
+      "engineer",
+      "nurse",
+      "mechanic",
+      "taxi driver"
+    ],
+    "keySentenceIndexes": [
+      1,
+      12,
+      15
+    ],
+    "pitfall": "日常聊天别问 What's your job? 或 What nationality are you?，听起来像填表格审户口，更自然的是问 What do you do? 和 Where are you from?；keyboard operator 和 air hostess 也早过时了，现在说 data entry clerk 和 flight attendant。",
+    "speakingPrompt": "在行业酒会上向一位刚认识的同行做自我介绍：说出你的名字、你不是设计师，而是一名工程师。"
+  },
+  "1:9": {
+    "goal": "掌握熟人见面寒暄、顺便问候共同朋友，以及道别时的自然表达。",
+    "points": [
+      {
+        "title": "日常寒暄：How are you today? / I'm fine, thanks.",
+        "explain": "熟人或同事碰面时互相问近况，回答不用太复杂，说 I'm fine, thanks. 或 I'm good, thanks. 顺便反问一句 And you?。",
+        "example": "Hey, how are you today? — I'm doing well, thanks! How about you?"
+      },
+      {
+        "title": "顺便问候第三人：How's ...?",
+        "explain": "打听共同朋友或不在场的同事最近怎么样，用 How is / How's + 名字，对方回答 He's / She's fine, thanks.。",
+        "example": "How's Sarah doing with the new project? — She's great, thanks."
+      },
+      {
+        "title": "熟人重逢道别：Nice to see you.",
+        "explain": "和已经认识的人分开时用 Nice to see you（很高兴见到你），和初次见面用的 Nice to meet you 区分开。",
+        "example": "Gotta run now. Nice to see you again!"
+      }
+    ],
+    "keyWords": [
+      "today",
+      "well",
+      "fine",
+      "thanks",
+      "busy",
+      "clean"
+    ],
+    "keySentenceIndexes": [
+      2,
+      5,
+      11
+    ],
+    "pitfall": "别再背教科书式的连环套“I'm fine, thank you, and you?”，口语听着很机械；现在老外最常回 I'm good, thanks. How about you?，而且告别用 Bye / See you 比严肃的 Goodbye 更自然。",
+    "speakingPrompt": "早上在茶水间碰到好久不见的同事，用英文问他今天怎么样，并顺便打听一下他的搭档最近好不好。"
+  },
+  "1:11": {
+    "goal": "学会追问物品主人、用名字加's说明归属，以及递东西时的常用语。",
+    "points": [
+      {
+        "title": "追问归属：Whose ... is that?",
+        "explain": "看到一件不知是谁的东西想找主人，把 Whose（谁的）放在物体前面直接问，比如 Whose phone is this?。",
+        "example": "Whose coffee mug is that on the meeting table?"
+      },
+      {
+        "title": "指明属于谁：Tim's / my / his / her",
+        "explain": "说东西是谁的，直接在人名后加 's（如 Tim's），或者用 my、his、her 放在物品前面。",
+        "example": "It's not my jacket—maybe it's Leo's."
+      },
+      {
+        "title": "递东西顺口说：Here you are.",
+        "explain": "把东西递到别人手里时最常用的口语，不用每次都生硬地说 Take this，加一句 Here you are. 就很友好。",
+        "example": "Found your access card. Here you are!"
+      }
+    ],
+    "keyWords": [
+      "whose",
+      "perhaps",
+      "catch",
+      "blouse",
+      "tie",
+      "blue"
+    ],
+    "keySentenceIndexes": [
+      0,
+      6,
+      13
+    ],
+    "pitfall": "注意别把 whose（谁的）和 who's（谁是）混为一谈；另外课文里的 perhaps 偏书面，日常聊天猜“大概、也许”直接用 maybe 更口语。",
+    "speakingPrompt": "同事在打印机旁落了一件蓝色衬衫，用英文问大家那是谁的衬衫，并猜测可能是 Tim 的。"
+  },
+  "1:13": {
+    "goal": "学会询问物品颜色、表达“颜色一样”，并自然夸赞别人的穿搭。",
+    "points": [
+      {
+        "title": "问颜色：What colour is ...?",
+        "explain": "想知道某件东西是什么颜色，用 What colour is / What colour's + 物品，回答直接说 It's + 颜色词。",
+        "example": "What color is the new company logo? — It's dark blue."
+      },
+      {
+        "title": "表达一模一样：It's the same colour.",
+        "explain": "想说两件东西颜色、款式一样时，记住 same 前面一定要带着 the，合起来说 the same colour。",
+        "example": "Wait, our phone cases are the exact same color!"
+      },
+      {
+        "title": "夸人穿搭好看：That's a nice ... / lovely ...",
+        "explain": "赞美同事的衣服、包或配饰，用 That's a nice... 或 That's a lovely...，拉近距离非常管用。",
+        "example": "That's a really nice jacket—looks super sharp on you."
+      }
+    ],
+    "keyWords": [
+      "colour",
+      "upstairs",
+      "smart",
+      "same",
+      "lovely",
+      "case"
+    ],
+    "keySentenceIndexes": [
+      0,
+      6,
+      10
+    ],
+    "pitfall": "课文把机器翻译成了“它非常聪明”，其实 smart 在夸衣服时是“体面、有型、精致”的意思；另外美式拼写用 color，英式用 colour，口语发音完全一样。",
+    "speakingPrompt": "看到同事今天背了一个新包，用英文先夸她的包真好看，再问问她的新外套是不是也是同一个颜色。"
+  },
+  "1:15": {
+    "goal": "学会针对一群人或一组物品进行提问确认，并配合手势递交多件物品。",
+    "points": [
+      {
+        "title": "问一群人/多个东西：Are you/these ...?",
+        "explain": "面对两个以上的人或物时，把 am/is 换成 are，比如 Are these your bags?，回答用 Yes, we/they are. 或 No, they aren't.。",
+        "example": "Are these your luggage tags? — No, they aren't. Ours are yellow."
+      },
+      {
+        "title": "递上不止一件东西：Here they are.",
+        "explain": "递单件物品用 Here it is.，如果一次递上好几本护照或几个箱子，就要把 it 换成 they，说 Here they are.。",
+        "example": "Can I see your boarding passes? — Sure, here they are."
+      },
+      {
+        "title": "机场/海关简短指令：Your passports, please.",
+        "explain": "过安检或入关时工作人员常省略动词，直接说“证件 + please”，听懂了立刻递过去说 Here they are. 就行。",
+        "example": "Your tickets and IDs, please."
+      }
+    ],
+    "keyWords": [
+      "Customs",
+      "officer",
+      "passport",
+      "tourist",
+      "friend",
+      "these"
+    ],
+    "keySentenceIndexes": [
+      6,
+      7,
+      8
+    ],
+    "pitfall": "很多同学拿到两本护照还条件反射说 Here it is.，记得复数东西要用 Here they are.；另外课文里用 brown cases 辨认箱子，现在机场取行李常说 suitcase 或 luggage。",
+    "speakingPrompt": "过机场海关时，工作人员让你和同行朋友出示护照，并问旁边那几个棕色箱子是不是你们的，试着用英文回答这两句。"
+  },
+  "1:17": {
+    "goal": "学会带领访客认识团队成员，并介绍大家的岗位和工作状态。",
+    "points": [
+      {
+        "title": "带人认识团队：Come and meet our ...",
+        "explain": "在办公室带客户或新同事认识大家时用这句开场，接着用 This is... 依次点名，再用 He's/She's our... 说明岗位。",
+        "example": "Come and meet our marketing team. This is Mia, our content lead."
+      },
+      {
+        "title": "问多个人的职业：What are their jobs? / They're ...",
+        "explain": "同时问好几个人是做什么的，把 job 变成 jobs，回答用 They're 接职业（词尾加 s），如 They're engineers.",
+        "example": "What do they do on the team? — They're software developers."
+      },
+      {
+        "title": "夸同事或调侃状态：Those women are very hard-working.",
+        "explain": "指着稍远处的几个人评价状态时用 those 接人（如 those women），再配上 hard-working（勤奋的）、busy（忙的）这类描述词。",
+        "example": "Those engineers are super hard-working—they always deliver on time."
+      }
+    ],
+    "keyWords": [
+      "employee",
+      "hard-working",
+      "sales reps",
+      "office",
+      "assistant"
+    ],
+    "keySentenceIndexes": [
+      0,
+      6,
+      17
+    ],
+    "pitfall": "课文里那句经典的 How do you do? 放在今天已经极其老派了（绝不是“你是怎么做到的”），现代职场初次见面直接说 Nice to meet you.；另外直接当着外人说同事 very lazy 在职场很冒犯。",
+    "speakingPrompt": "带新来的客户参观办公室，用英文请他来认识一下你们的员工，并介绍 Jim 是你们的办公室助理。"
+  },
+  "1:19": {
+    "goal": "学会关心别人的身体或情绪状况，并能清楚表达自己当下的疲惫或需求。",
+    "points": [
+      {
+        "title": "关心别人怎么了：What's the matter? / Are you all right?",
+        "explain": "看到同事或家人脸色不对、蔫蔫的，用这两句问“怎么了”或“你还好吗”，语气关切又自然。",
+        "example": "You look exhausted—are you all right?"
+      },
+      {
+        "title": "说出当下的感受：We're tired and thirsty.",
+        "explain": "表达累了、渴了、饿了，直接用“人 + am/is/are + 感受词”，多个感受中间用 and 连起来就行。",
+        "example": "After that three-hour workshop, we're all tired and hungry."
+      },
+      {
+        "title": "指出眼前有什么：There's an ice cream man.",
+        "explain": "突然看到某处有某人或某个店，用 There's + 东西/人，顺手就能接上一句买东西的请求。",
+        "example": "Look, there's a coffee stand over there. Two americanos, please!"
+      }
+    ],
+    "keyWords": [
+      "matter",
+      "tired",
+      "thirsty",
+      "sit down",
+      "ice cream",
+      "heavy"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      7
+    ],
+    "pitfall": "中国学生常按中文习惯说“I very tired”，千万别漏掉 am / are（要说 I'm very tired）；另外点两份冰淇淋时 ice cream 要加 s 说 Two ice creams, please.，原文少了个 s 属于印刷疏漏。",
+    "speakingPrompt": "和同事连续开了两小时会出来，你又累又渴，刚好看到路边有家咖啡车，用英文表达你们的状态并点两杯冰美式。"
+  },
+  "1:21": {
+    "goal": "学会请人递东西，并用 one 避免啰嗦地指明自己想要哪一个。",
+    "points": [
+      {
+        "title": "请人递东西：Give me a ... please.",
+        "explain": "和家人或熟识的同事说话时，直接用 Give me + 东西 + please，想要更客气些可以说 Can you pass me...?。",
+        "example": "Could you pass me a marker, please?"
+      },
+      {
+        "title": "追问与指定：Which ...? / The red one.",
+        "explain": "对方没明白你要哪个会反问 Which one?，这时不用重复那个东西的名字，直接用“特征词 + one”（如 the red one）来指代。",
+        "example": "Which folder do you need? — Not that one, the blue one."
+      }
+    ],
+    "keyWords": [
+      "give",
+      "which",
+      "empty",
+      "full",
+      "sharp",
+      "bottle"
+    ],
+    "keySentenceIndexes": [
+      0,
+      1,
+      3
+    ],
+    "pitfall": "对客户或不熟的同事直接说 Give me... 会显得像在发号施令，哪怕加上 please 也偏硬；现代职场更推荐用 Could you pass me...? 或 Can I grab...?。",
+    "speakingPrompt": "请同事帮你递一个桌面上的空盒子，当他拿错成满的那个时，用英文告诉他“不是那个，是空的那个”。"
+  },
+  "1:23": {
+    "goal": "学会请人递多个物品，并用“the ones + 位置”精准指明要拿哪几个。",
+    "points": [
+      {
+        "title": "拿不止一个东西：Give me some ... please.",
+        "explain": "请人拿几个杯子、几份文件时，把 a 换成 some，后面的东西名称记得变成“不止一个”的形式（比如加 s/es）。",
+        "example": "Could you grab me some paper clips, please?"
+      },
+      {
+        "title": "用位置锁定哪几个：No, not those. The ones on the shelf.",
+        "explain": "指多个东西时，one 要变成 ones；前面说完 things 之后，直接用 the ones + 地点（如 on the shelf）精准锁定。",
+        "example": "Not those reports on my desk—the ones on the top shelf."
+      }
+    ],
+    "keyWords": [
+      "shelf",
+      "desk",
+      "plate",
+      "cupboard",
+      "floor",
+      "magazine"
+    ],
+    "keySentenceIndexes": [
+      0,
+      3,
+      4
+    ],
+    "pitfall": "遇到 glass（杯子）这类名词，单数用 one，复数一定要换成 ones；另外课文里的 cupboard（食橱）和 cigarette（香烟）在现代居家场景少用，厨房储物柜现在更常说 cabinet。",
+    "speakingPrompt": "请同事从茶水间拿几个干净杯子给你，用英文指明“不是桌上的那些，是架子上的那几个”。"
+  },
+  "1:25": {
+    "goal": "学会用“某个地方有什么”介绍房间布局，并说清左、右、中间的位置。",
+    "points": [
+      {
+        "title": "介绍某处有某物：There is a ... in/on ...",
+        "explain": "描述屋里或桌上有什么单件物品，固定用 There is a + 物品 + 位置；第一次提用 a，紧接着再描述它就换成 the。",
+        "example": "There is a coffee machine in the break room. The machine is brand new."
+      },
+      {
+        "title": "说清左右和中间：on the right / on the left / in the middle of",
+        "explain": "向人描述物品摆放或路线方位时，这三个短语最实用，记住左右用 on，在……正中间用 in the middle of。",
+        "example": "There's a whiteboard on the left and a big round table in the middle of the room."
+      }
+    ],
+    "keyWords": [
+      "kitchen",
+      "refrigerator",
+      "electric",
+      "cooker",
+      "middle",
+      "where"
+    ],
+    "keySentenceIndexes": [
+      1,
+      3,
+      7
+    ],
+    "pitfall": "中文常说“厨房有一个冰箱”，学生容易直译成“The kitchen has a refrigerator”，地道英语习惯用 There is a fridge in the kitchen；另外现代口语几乎都把 refrigerator 简称为 fridge，把 cooker 说成 stove。",
+    "speakingPrompt": "用英文向新同事描述一下你们的茶水间：冰箱在右边，房间正中间有一张桌子。"
+  },
+  "1:27": {
+    "goal": "学会描述一个空间里同时有多件物品，并用 near、on 等位置词交代细节。",
+    "points": [
+      {
+        "title": "介绍有好几个东西：There are some ...",
+        "explain": "提到不止一件东西时，把 There is 换成 There are some 接多件物品（词尾通常加 s），这样就能顺畅盘点整个房间的东西。",
+        "example": "There are some extra chairs near the conference table."
+      },
+      {
+        "title": "用位置关系补充细节：near the window / on the wall",
+        "explain": "用 near（靠近）、on（在表面上/挂在墙上）把东西和周围家具连起来，听起来更有画面感。",
+        "example": "There are some whiteboards on the wall and a printer near the door."
+      }
+    ],
+    "keyWords": [
+      "living room",
+      "near",
+      "window",
+      "armchair",
+      "picture",
+      "wall"
+    ],
+    "keySentenceIndexes": [
+      2,
+      3,
+      12
+    ],
+    "pitfall": "很多同学会把“画挂在墙上”误用成 in the wall，记住贴在表面或挂在上面都用 on the wall；另外课文里的 stereo（立体声音响）和读报纸杂志已是上代生活标配，现在多说 speaker（音箱）。",
+    "speakingPrompt": "用英文介绍一下你的客厅或工位：窗边有一张桌子，墙上挂着一些照片。"
+  },
+  "1:29": {
+    "goal": "学会下达清晰的日常指令，以及按顺序交代一件件要做的事。",
+    "points": [
+      {
+        "title": "直接交代动作：Open ... / Put ... / Then ...",
+        "explain": "给家人或下属安排具体步骤时，直接把动作词放最前面最干脆，多步操作中间用 then（然后）串起来。",
+        "example": "Turn off the lights, lock the door, and then drop the key at reception."
+      },
+      {
+        "title": "询问自己该做什么：What must I do?",
+        "explain": "确认接下来要做什么任务时，课文用 What must I do?；平时工作口语里更常问 What should I do? 或 What do I need to do?。",
+        "example": "I'm done with the slides—what should I do next?"
+      },
+      {
+        "title": "高频生活动作搭配：put on / take off / turn on / turn off",
+        "explain": "穿脱衣物用 put on / take off，开关电器、水龙头和灯用 turn on / turn off，比单记 open/shut 更地道。",
+        "example": "Could you turn on the AC and shut the window?"
+      }
+    ],
+    "keyWords": [
+      "untidy",
+      "must",
+      "wardrobe",
+      "put on",
+      "take off",
+      "turn off"
+    ],
+    "keySentenceIndexes": [
+      1,
+      3,
+      5
+    ],
+    "pitfall": "受中文“开灯/关灯”影响，极易错说成“open the light / close the light”，切记电器和灯一律用 turn on / turn off；另外 wardrobe 偏英式，美式多说 closet。",
+    "speakingPrompt": "下班前你在群里或口头提醒最后走的同事：请把窗户打开通风，然后关掉空调并把门锁好。"
+  },
+  "1:31": {
+    "goal": "学会询问某人在哪里、眼下正在做什么，并能描述动作的方向。",
+    "points": [
+      {
+        "title": "问去向与正在做的事：Where's ...? / What's ... doing?",
+        "explain": "找人时问这两句，回答对方此刻正在进行的动作，用“am/is/are + 动作词-ing”，比如 She's sitting...。",
+        "example": "Where's Ben? — He's sitting in Booth 2, taking a client call."
+      },
+      {
+        "title": "追问是谁在做：Who's climbing ...? / Tim is.",
+        "explain": "没听清是谁在干某事时直接用 Who's + 动作-ing 追问，回答不用重复整句，说“人名 + is.”就够了。",
+        "example": "Who's presenting next? — Lisa is."
+      },
+      {
+        "title": "自然切话题与说清方向：What about ...? / across / after",
+        "explain": "聊完一个再问另一个，用 What about...? 接话；横穿过一片区域用 across，在后面追着用 after。",
+        "example": "The sales report is ready. What about the budget sheet?"
+      }
+    ],
+    "keyWords": [
+      "garden",
+      "climb",
+      "grass",
+      "after",
+      "type",
+      "meal"
+    ],
+    "keySentenceIndexes": [
+      2,
+      3,
+      10
+    ],
+    "pitfall": "课文里的 I beg your pardon? 非常正式甚至带点“你刚才说什么？！”的压迫感，日常没听清直接说 Sorry? 或 Wait, who? 更友好；另外“在花园里”美式常说 in the yard。",
+    "speakingPrompt": "同事在找你们的经理 Lisa，用英文告诉他 Lisa 在休息区，她正在喝咖啡、回复一封邮件。"
+  },
+  "1:33": {
+    "goal": "学会开口聊天气和户外场景，并描述眼前众人正在进行的动作。",
+    "points": [
+      {
+        "title": "起头聊天气：It is a fine day today. / There are ..., but ...",
+        "explain": "英语国家最常用的破冰开场就是聊天气，先用 It's a nice/fine day 夸天气，再用 but 转折补一句阳光很好。",
+        "example": "It's a lovely day today—a bit cloudy, but the sun is shining."
+      },
+      {
+        "title": "描述正在看或做某事：looking at them / walking over ...",
+        "explain": "描述一群人此刻正在一起做的动作，用“They are + 动作词-ing”；“看某人/某物”一定要带上 at，说 look at。",
+        "example": "Everyone is looking at the demo screen right now."
+      },
+      {
+        "title": "说清上下穿行：over the bridge / under the bridge",
+        "explain": "从上方跨过或飞过用 over，从下方穿过用 under，这组词用来描述交通或散步路线特别清楚。",
+        "example": "We're walking over the pedestrian bridge toward the subway."
+      }
+    ],
+    "keyWords": [
+      "cloud",
+      "shine",
+      "family",
+      "bridge",
+      "aeroplane",
+      "wait"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      6
+    ],
+    "pitfall": "别再把飞机拼成或念成课文里的老式英式词 aeroplane，现代英语全球通用 airplane（简写 plane）；另外“看某物”别漏掉 at，不能直接说 looking them，要说 looking at them。",
+    "speakingPrompt": "周末你在江边散步时给外国朋友发语音，用英文说说今天天气不错，你正和家人走在桥上，河上有几艘船。"
+  },
+  "1:35": {
+    "goal": "学会带人看照片并介绍环境位置，用准确的方位词描述人物走动路线。",
+    "points": [
+      {
+        "title": "看图介绍地点：This is a photograph of ... / between ... / beside ...",
+        "explain": "给别人展示照片或公司平面图时用这句开场；在两个地标中间用 between，紧挨着某处用 beside。",
+        "example": "Here's a photo of our new office—it's right between the subway and a park."
+      },
+      {
+        "title": "说清移动路线：along / across / out of / into",
+        "explain": "沿着路或河边走用 along，横穿马路或河流用 across，从楼里出来用 out of，走进去用 into，画面感立马出来。",
+        "example": "People are coming out of the building and walking along the street."
+      },
+      {
+        "title": "礼貌把别人放前面：My wife and I",
+        "explain": "英文里提到自己和同伴时，习惯把对方放在前面、把 I 放在后面，说 My wife and I，比“I and my wife”更得体。",
+        "example": "My colleague and I are heading into the meeting room."
+      }
+    ],
+    "keyWords": [
+      "photograph",
+      "between",
+      "another",
+      "along",
+      "across",
+      "beside"
+    ],
+    "keySentenceIndexes": [
+      2,
+      5,
+      13
+    ],
+    "pitfall": "口语几乎没人会说完整的 photograph，大家全说 photo 或 picture；另外把“我和朋友”说成“I and my friend”是典型中式顺序，地道说法永远把自己放后面（my friend and I）。",
+    "speakingPrompt": "翻出手机里一张团建或公园的照片给同事看，用英文介绍：这是公园的照片，它就在两栋大楼之间，大家正从大楼里走出来。"
+  },
+  "1:37": {
+    "goal": "学会区分“正在做什么”和“接下来打算做什么”，并自然表达物品归谁用。",
+    "points": [
+      {
+        "title": "What are you doing? / I'm ...-ing",
+        "explain": "问对方眼下正在忙什么，或者汇报自己手头正在推进的事，用“be + 动作-ing”就行。",
+        "example": "I'm updating the slides for tomorrow's client meeting."
+      },
+      {
+        "title": "be going to + 动作",
+        "explain": "已经拿定主意、接下来马上要干的事，用 I'm going to（口语里常连读成 gonna），比干说 I will 更自然。",
+        "example": "I'm going to grab a coffee before the afternoon call."
+      },
+      {
+        "title": "It's for + 某人",
+        "explain": "顺带说明某样东西是给谁准备的、或者不是给自己用的，直接接 for 再加人。",
+        "example": "This report isn't for the client; it's just for our internal team."
+      }
+    ],
+    "keyWords": [
+      "work",
+      "hard",
+      "make",
+      "paint",
+      "favourite",
+      "homework"
+    ],
+    "keySentenceIndexes": [
+      1,
+      10,
+      16
+    ],
+    "pitfall": "想说“打算做某事”时别一上来就用 will，日常聊计划更常用 going to；另外英式拼写 colour/favourite 在美式职场文档里多写成 color/favorite。",
+    "speakingPrompt": "同事路过你工位问你在忙啥，请用英文说一句：“我正在改方案，一会儿打算发给客户。”"
+  },
+  "1:39": {
+    "goal": "学会问别人东西怎么处理、提醒小心别摔坏，并指明具体放哪儿。",
+    "points": [
+      {
+        "title": "What are you going to do with ...?",
+        "explain": "看到别人拿着某样东西，想问“你打算拿它怎么办/放哪儿”，这句整块直接套用。",
+        "example": "What are you going to do with those old monitors in the storage room?"
+      },
+      {
+        "title": "Be careful! Don't ...!",
+        "explain": "提醒同事或家人小心、别弄坏东西或别犯错时，直接说 Don't 加上动作，短促又管用。",
+        "example": "Be careful! Don't delete the shared folder by mistake."
+      },
+      {
+        "title": "Give / Send / Show it to me",
+        "explain": "当手里要递的东西换成 it 时，必须把人放在 to 后面说 give it to me，不能说 give me it。",
+        "example": "Once you finish the draft, please send it to me on Slack."
+      }
+    ],
+    "keyWords": [
+      "in front of",
+      "careful",
+      "drop",
+      "show",
+      "send",
+      "take"
+    ],
+    "keySentenceIndexes": [
+      0,
+      3,
+      6
+    ],
+    "pitfall": "“给我”既能说 give me the file，也能说 give the file to me；但一旦把东西换成 it 或 them，千万别说 give me it，必须说 give it to me。",
+    "speakingPrompt": "整理办公桌或搬东西时，请用英文提醒同事：“小心点，别把我的咖啡杯摔了，把它放在显示器前面就行。”"
+  },
+  "1:41": {
+    "goal": "学会用“容器或份量 + of”来数食物和日用品，点单采购不卡壳。",
+    "points": [
+      {
+        "title": "a + 容器或份量 + of + 物品",
+        "explain": "像奶酪、面包、咖啡这类不好直接按“个”算的东西，只要套上 a piece/bottle/cup/box of，就能顺畅点单采购。",
+        "example": "Could you pick up a bottle of water and a loaf of bread on your way back?"
+      },
+      {
+        "title": "some 和 any 的分工",
+        "explain": "表达“一些”时，自己想要东西或肯定有货用 some；拿不准有没有去问别人或说“没有”时多用 any。",
+        "example": "We still have some coffee beans, but do we have any oat milk left?"
+      }
+    ],
+    "keyWords": [
+      "cheese",
+      "bread",
+      "chocolate",
+      "coffee",
+      "some",
+      "any"
+    ],
+    "keySentenceIndexes": [
+      4,
+      5,
+      9
+    ],
+    "pitfall": "课文里的 a tin of tobacco（一罐烟丝）和按“磅”买茶叶很有老派英国杂货铺感，现代超市里更常说 a pack of 或按克/瓶算；另外“一条面包”要说 a loaf of bread，不能直接说 a bread。",
+    "speakingPrompt": "你顺路去便利店帮同事带早餐，请用英文说一句：“我买了一瓶牛奶和两块巧克力，你还要面包吗？”"
+  },
+  "1:43": {
+    "goal": "学会请人搭把手、确认某处有没有东西，并说清东西藏在哪儿。",
+    "points": [
+      {
+        "title": "Can you ...? / Yes, of course.",
+        "explain": "拜托同事或家人顺手做件事，最省心礼貌的开口就是 Can you ...?，答应时回 Yes, of course. 或 Sure.。",
+        "example": "Can you grab the chargers from the meeting room? — Yes, of course."
+      },
+      {
+        "title": "Is there any ...? / There are some ...",
+        "explain": "想问“这儿还有没有……”，用 Is there any ...?；告诉别人“那边有一些”，用 There are some ...。",
+        "example": "Is there any paper in the printer? There are some extra packs in the cabinet."
+      },
+      {
+        "title": "over there / behind / in front of",
+        "explain": "帮人找东西时，先说 over there（就在那边）把对方视线带过去，再补一句 behind 或 in front of 精确定位。",
+        "example": "Your badge is over there, behind the monitor."
+      }
+    ],
+    "keyWords": [
+      "of course",
+      "kettle",
+      "behind",
+      "find",
+      "boil"
+    ],
+    "keySentenceIndexes": [
+      0,
+      2,
+      12
+    ],
+    "pitfall": "找东西问“有杯子吗”时，别用中文直译成 Have cups here?，地道说法是 Are there any cups? 或 Do we have any cups?；另外催人“快点”说 Hurry up!，熟人之间也可以说 Let's go!。",
+    "speakingPrompt": "在公司茶水间找不到纸杯时，请用英文问同事：“柜子里还有纸杯吗？我看不到，能帮我找一下吗？”"
+  },
+  "1:45": {
+    "goal": "学会职场中叫人过来、坦白任务卡壳的地方，以及关切对方怎么了。",
+    "points": [
+      {
+        "title": "Can you ... a minute?",
+        "explain": "叫同事过来聊几句或请人帮个小忙，句尾加上 a minute 和 please，语气立刻从“命令”变成“商量”。",
+        "example": "Can you come here for a minute? I need you to check this slide."
+      },
+      {
+        "title": "I can't ...（实在搞不定）",
+        "explain": "坦白自己做不到或打不开、看不清某个文件时，直接说 I can't 接动作并补上原因，沟通最有效率。",
+        "example": "I can't open this PDF; the file seems damaged."
+      },
+      {
+        "title": "What's the matter?",
+        "explain": "看到对方一脸愁容或突然停下工作，用这句关切地问“怎么了/出什么事了”。",
+        "example": "You look stressed—what's the matter?"
+      }
+    ],
+    "keyWords": [
+      "can",
+      "boss",
+      "minute",
+      "ask",
+      "handwriting",
+      "terrible"
+    ],
+    "keySentenceIndexes": [
+      0,
+      5,
+      17
+    ],
+    "pitfall": "课文里“帮老板把信打出来（type this letter）”很有年代感，现在职场多说 type up the notes 或 send an email；另外问别人“怎么了”除了 What's the matter?，更常见随和的说法是 What's wrong? 或 What happened?。",
+    "speakingPrompt": "领导发来一份模糊不清的截图让你整理成文字，请用英文跟同事吐槽一句：“我没法处理这个文件，根本看不清上面的字！”"
+  },
+  "1:47": {
+    "goal": "学会区分“平时喜不喜欢”和“此刻想不想要”，点咖啡茶水不尴尬。",
+    "points": [
+      {
+        "title": "Do you like ...? vs Do you want ...?",
+        "explain": "聊平时偏好用 Do you like ...?；问对方此刻要不要来一杯、加不加糖，用 Do you want ...?（更客气可用 Would you like ...?）。",
+        "example": "Do you like matcha? Do you want an iced latte right now?"
+      },
+      {
+        "title": "I don't like ... in my ...",
+        "explain": "点餐或别人帮你冲饮品时，用 I don't like + 配料 + in my + 饮品/食物 来说明忌口，清楚又自然。",
+        "example": "I don't like ice in my water, and I prefer black coffee."
+      }
+    ],
+    "keyWords": [
+      "like",
+      "want",
+      "fresh",
+      "butter",
+      "honey",
+      "wine"
+    ],
+    "keySentenceIndexes": [
+      0,
+      2,
+      8
+    ],
+    "pitfall": "英文里黑咖啡就是 black coffee，千万别按中文直译成清咖啡；另外问客户或不太熟的同事“要不要来点什么”时，把 Do you want ...? 换成 Would you like ...? 会显得体贴很多。",
+    "speakingPrompt": "下午茶时间你要帮新同事点咖啡，请用英文问他平时喜欢喝什么、现在要不要加奶或加糖。"
+  },
+  "1:49": {
+    "goal": "学会聊自己和家人的饮食喜好，并用“either”自然附和“我也不”。",
+    "points": [
+      {
+        "title": "He/She likes ..., but doesn't like ...",
+        "explain": "谈论同事、朋友或另一半的喜好时，说“喜欢”记得说 likes，说“不喜欢”则要换成 doesn't like。",
+        "example": "My manager likes quick morning stand-ups, but she doesn't like long meetings."
+      },
+      {
+        "title": "I don't ... either.",
+        "explain": "别人说“我不喜欢某样东西”，你想附和“我也不”，句尾一定要用 either，不要用 too。",
+        "example": "You don't eat spicy food? Honestly, I don't like spicy food either."
+      },
+      {
+        "title": "What about ...?",
+        "explain": "顺着对方需求推荐替代选项时，用 What about 接备选东西（来点……怎么样？），特别自然。",
+        "example": "We're out of salmon—what about some grilled chicken instead?"
+      }
+    ],
+    "keyWords": [
+      "beef",
+      "lamb",
+      "steak",
+      "chicken",
+      "truth",
+      "either"
+    ],
+    "keySentenceIndexes": [
+      5,
+      6,
+      16
+    ],
+    "pitfall": "中文习惯说“我也不喜欢 too”，英文里跟着“不喜欢”说“也不”必须用 either；此外“说实话”用 To tell you the truth 略显正式，日常闲聊更常直接说 Honestly, ...。",
+    "speakingPrompt": "和外国同事一起点外卖时，请用英文说一句：“我喜欢吃牛排，但我同事不吃鸡肉，我也不喜欢鸡肉。”"
+  },
+  "1:51": {
+    "goal": "学会用英文寒暄来自哪里、聊聊家乡四季和天气冷暖变化。",
+    "points": [
+      {
+        "title": "What's the weather like in ...?",
+        "explain": "破冰聊天最安全的万能句！想问“某地或某季天气怎么样”，用 What's ... like? 问起来最地道。",
+        "example": "What's the weather like in Shanghai this week? Is it still humid?"
+      },
+      {
+        "title": "always / often / sometimes + 季节月份",
+        "explain": "描述气候规律时，把频率词放在冷暖词前面，季节和月份前面一律用 in（如 in spring、in April）。",
+        "example": "It's usually cool in October, though it rains sometimes."
+      }
+    ],
+    "keyWords": [
+      "climate",
+      "pleasant",
+      "weather",
+      "windy",
+      "warm",
+      "sometimes"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      6
+    ],
+    "pitfall": "问天气千万别直译成 How is the weather like?（how 和 like 撞车了），要么说 What's the weather like?，要么只说 How's the weather?；另外问“你来自哪”用 Where are you from? 比 Where do you come from? 更常见。",
+    "speakingPrompt": "和海外客户开视频会前先寒暄两句，请用英文介绍一下你所在城市春天和夏天的天气特点。"
+  },
+  "1:53": {
+    "goal": "学会聊东南西北的气候差异、最喜欢的季节以及早晚日照变化。",
+    "points": [
+      {
+        "title": "in the North / South / East / West",
+        "explain": "聊一个国家或城市不同方位的天气、区域差异时，在东南西北前面加上 in the 就行。",
+        "example": "Our headquarters is in the South, and our factory is in the East."
+      },
+      {
+        "title": "Which ... do you like best?",
+        "explain": "问对方最喜欢哪个季节、城市或方案，用 Which ... do you like best? 比干问 Do you like ...? 更能打开话匣子。",
+        "example": "Which season do you like best for travelling in Japan?"
+      },
+      {
+        "title": "early / late",
+        "explain": "形容太阳升落、到家或下班“早还是晚”，直接把 early 或 late 放在动作后面，简洁干脆。",
+        "example": "In winter it gets dark early, so I usually leave the office before six."
+      }
+    ],
+    "keyWords": [
+      "mild",
+      "season",
+      "best",
+      "early",
+      "late",
+      "conversation"
+    ],
+    "keySentenceIndexes": [
+      4,
+      6,
+      9
+    ],
+    "pitfall": "说“我最喜欢夏天”可以讲 I like summer best，但现代口语里更多人直接说 My favorite season is summer；另外天气“潮湿闷热”在日常对话里常用 humid，课文里的 wet 更偏“下雨湿漉漉”。",
+    "speakingPrompt": "向来中国出差的外国同事介绍你最喜欢的季节，以及为什么喜欢这个季节的白天和天气。"
+  },
+  "1:55": {
+    "goal": "学会按早中晚时间线，用“usually/often”流畅描述日常作息。",
+    "points": [
+      {
+        "title": "in the morning / at noon / at night",
+        "explain": "串联一天作息时，记住“早上下午晚上”用 in the ...，“中午和深夜”用 at noon / at night；讲别人每天的习惯时，动作词别忘了加 s（如 goes / stays）。",
+        "example": "In the morning she checks emails, and at noon she grabs lunch with teammates."
+      },
+      {
+        "title": "usually / often / sometimes + 习惯动作",
+        "explain": "聊固定生活规律和通勤安排，把频率词放在动作前面，最能讲清“平时都怎么过”。",
+        "example": "I usually work from home on Fridays, and sometimes I go to the gym after work."
+      }
+    ],
+    "keyWords": [
+      "live",
+      "stay",
+      "housework",
+      "usually",
+      "together",
+      "arrive"
+    ],
+    "keySentenceIndexes": [
+      1,
+      6,
+      14
+    ],
+    "pitfall": "说“到家”时千万别说 arrive at home，因为 home 在这里直接带“在家/到家”的意思，说 arrive home 或 get home 就行；另外“看电视”现代口语都简称 watch TV，很少把 television 念全。",
+    "speakingPrompt": "和外国朋友聊各自的作息习惯时，请用英文说一说你工作日早上、中午和晚上通常怎么安排。"
+  },
+  "1:57": {
+    "goal": "学会用“平时通常……但今天/此刻却在……”做对比，讲清反常安排。",
+    "points": [
+      {
+        "title": "usually ... every day, but today ... is/are -ing",
+        "explain": "先说“平时每天怎么样”，再用 but today 转折接上“今天此刻正在做的事”，一对比就把临时变动说清楚了。",
+        "example": "I usually take the subway to work, but today I'm taking a taxi because it's pouring."
+      },
+      {
+        "title": "at the moment",
+        "explain": "表示“眼下、这会儿正在”，放在句首或句尾都很自然，常和“be + 动作-ing”搭档。",
+        "example": "At the moment, our team is wrapping up the Q3 budget review."
+      }
+    ],
+    "keyWords": [
+      "o'clock",
+      "shop",
+      "moment"
+    ],
+    "keySentenceIndexes": [
+      1,
+      2,
+      12
+    ],
+    "pitfall": "课文里的 on foot（步行）和 by car（坐车）偏书面，日常聊天老外更常直接说 walk to school 或 drive to work；另外“去商店买东西”现代口语多说 go shopping 或 go to the store。",
+    "speakingPrompt": "今天工作安排临时有变，请用英文说一句对比的话：“我平时下午三点都会开会，但今天这会儿我正在写周报。”"
+  },
+  "1:59": {
+    "goal": "学会买东西时挑大小规格、问还有没有别的需要，以及跟店员要找零。",
+    "points": [
+      {
+        "title": "Do you have any ...? / I only have ... ones.",
+        "explain": "去店里或办公室找物资，先问 Do you have any ...?；为了不重复前面刚提过的物品，可以用 one / ones 来指代。",
+        "example": "Do you have any black markers? — Sorry, I only have blue ones left."
+      },
+      {
+        "title": "Is that all? / What else ...?",
+        "explain": "店员或点餐员最常问的收尾句：“就这些吗？还要别的什么吗？”，回答直接说 That's all, thanks.。",
+        "example": "Is that all for today, or is there anything else I can help you with?"
+      }
+    ],
+    "keyWords": [
+      "envelope",
+      "size",
+      "pad",
+      "glue",
+      "change"
+    ],
+    "keySentenceIndexes": [
+      1,
+      3,
+      15
+    ],
+    "pitfall": "课文里的 writing paper（信纸）、pad（信笺簿）和 shop assistant（售货员）都是老派英式说法，现代日常买文具常说 stationery 或 notebooks，店员则常叫 staff 或 cashier；另外找零叫 change，没有复数，不能加 s。",
+    "speakingPrompt": "你在公司行政台领办公用品或去文具店买东西，请用英文问店员：“你们有大号信封吗？我只要一盒就够了。”"
+  },
+  "1:61": {
+    "goal": "学会描述自己或别人哪儿不舒服、得请病假，并说出必须休息多久。",
+    "points": [
+      {
+        "title": "feel / look + 状态词",
+        "explain": "描述一个人“感觉不舒服”或“看起来气色不好”，用 feel 或 look 直接接状态词（如 sick / tired / awful）。",
+        "example": "You look really tired today—are you feeling okay?"
+      },
+      {
+        "title": "have a bad cold / headache",
+        "explain": "说自己得了重感冒、头疼或发烧，惯用 have a 接症状，记住前面要加上 a。",
+        "example": "I have a bad cold and a terrible headache, so I need to take a sick day."
+      },
+      {
+        "title": "must + 动作",
+        "explain": "强调“必须得这么做”（比如必须看医生、必须在家休息一周），must 后面直接跟动作本身，不用再加 to。",
+        "example": "I must finish this handover before I take leave tomorrow."
+      }
+    ],
+    "keyWords": [
+      "feel",
+      "must",
+      "call",
+      "cold",
+      "headache",
+      "medicine"
+    ],
+    "keySentenceIndexes": [
+      2,
+      5,
+      12
+    ],
+    "pitfall": "说自己“生病了”时，美国人日常更常说 I'm sick 或 I don't feel well，课文里的 feel ill 偏英式且常让人觉得病得不轻；另外“吃药”要说 take medicine，千万别直译成 eat medicine。",
+    "speakingPrompt": "早上醒来重感冒头疼，请用英文给老板发条请假消息，说明症状并告诉他你必须在家休息两天。"
+  },
+  "1:63": {
+    "goal": "学会问候病人恢复得怎么样，并用“mustn't”提醒暂时别做的事。",
+    "points": [
+      {
+        "title": "mustn't + 动作",
+        "explain": "明确提醒或规定“千万别做、还不可以做某事”，用 mustn't；如果只是说“还不能”，句尾常顺手加个 yet。",
+        "example": "The system is still syncing, so you mustn't close the window yet."
+      },
+      {
+        "title": "for another + 时间长度",
+        "explain": "医生叮嘱或项目延期时，表达“还得再持续几天/几小时”，用 for another 接时间特别地道。",
+        "example": "We need to wait for another two days before we get the lab results."
+      },
+      {
+        "title": "keep + 某物 + 状态",
+        "explain": "表达“让房间保持暖和、让会议室保持安静”，直接用 keep 接东西再接状态词。",
+        "example": "Please keep the meeting room quiet while we're recording."
+      }
+    ],
+    "keyWords": [
+      "better",
+      "get up",
+      "yet",
+      "rich",
+      "remain",
+      "drive"
+    ],
+    "keySentenceIndexes": [
+      7,
+      8,
+      15
+    ],
+    "pitfall": "课文里的 rich food 指“油腻高热量的食物”，现代日常更常直接说 greasy food 或 heavy food；另外平级同事之间劝人别干嘛，直接说 mustn't 语气偏硬像长辈训话，换成 shouldn't 或 Please don't 更柔和。",
+    "speakingPrompt": "同事大病初愈刚想回来加班，请用英文劝他：“你虽然好多了，但还不能熬夜，必须再休息两天。”"
+  },
+  "1:65": {
+    "goal": "学会用英文约定精确的几点几分到家，以及祝福别人“玩得开心”。",
+    "points": [
+      {
+        "title": "half past ten / a quarter past eleven",
+        "explain": "听懂并说出英语里的“半点”和“一刻钟”报时法：past 表示“过了几点”，表示几点到场时在前面加上 at 或 before。",
+        "example": "Let's hop on a quick call at half past ten, or a quarter past eleven if you're busy."
+      },
+      {
+        "title": "Can I have the key to ...?",
+        "explain": "借钥匙、要门禁卡或某份资料的权限，“……的钥匙”习惯说 the key to 接地方或事物，别用 of。",
+        "example": "Can I have the key to the conference room? It's locked."
+      },
+      {
+        "title": "Enjoy yourself / ourselves",
+        "explain": "朋友周末出门聚会或休假前，用 Enjoy yourself! 祝对方玩得尽兴；说大家一起玩得开心就换成 ourselves。",
+        "example": "Have a great weekend in Hangzhou—enjoy yourself!"
+      }
+    ],
+    "keyWords": [
+      "key",
+      "hear",
+      "enjoy",
+      "yourself",
+      "ourselves",
+      "myself"
+    ],
+    "keySentenceIndexes": [
+      3,
+      5,
+      19
+    ],
+    "pitfall": "说时间时 half past ten（十点半）和 a quarter past eleven（十一点一刻）是经典英式表达，现在日常口语尤其是美式沟通里直接说 ten thirty、eleven fifteen 更省事不易错；另“玩得开心”除了 Enjoy yourself!，说 Have fun! 更轻松高频。",
+    "speakingPrompt": "周五下班你拿了会议室钥匙准备去团建，请用英文对同事说：“把门钥匙给我吧，大家周末玩得开心！”"
+  },
+  "1:67": {
+    "goal": "学会用“was/were”聊过去几天人在哪儿、有没有缺席，以及周末去哪度过。",
+    "points": [
+      {
+        "title": "Were you at ...? / I was at ...",
+        "explain": "问别人刚才或上周在不在某处，把 are/am 换成 were/was 就成了“过去在某地”。",
+        "example": "Were you at the client's office yesterday? — Yes, I was there all afternoon."
+      },
+      {
+        "title": "be absent on + 星期几",
+        "explain": "汇报某人上周一到周五哪天没来上班或上课，具体的星期几前面一律用 on（如 on Monday）。",
+        "example": "Jack was absent from the sync on Wednesday because he was travelling."
+      },
+      {
+        "title": "spend + 时间 + in ... / at ...'s",
+        "explain": "计划“花几天时间去某地”或“周末住谁家”，用 spend 搭时间，而 at my mother's 省掉了 house，直接指“在妈妈家”。",
+        "example": "We're going to spend two days in Suzhou and stay at my cousin's for the weekend."
+      }
+    ],
+    "keyWords": [
+      "absent",
+      "spend",
+      "weekend",
+      "country",
+      "lucky",
+      "Wednesday"
+    ],
+    "keySentenceIndexes": [
+      0,
+      9,
+      13
+    ],
+    "pitfall": "课文里的 greengrocer's（蔬果店）、butcher's（肉铺）都是1960年代英国街边小店的说法，现在大家几乎都去 supermarket 或 grocery store；另外在“星期几”前别忘了用 on，别误用成 in Monday。",
+    "speakingPrompt": "周一早会老板问你上周去哪了、周末怎么过的，请用英文说一句：“我上周四在客户公司，周末在乡下朋友家住了两天。”"
+  },
+  "1:69": {
+    "goal": "学会用“there was/were”讲述过去发生过的一场热闹活动或比赛见闻。",
+    "points": [
+      {
+        "title": "In + 年份, there was / there were ...",
+        "explain": "回忆过去某一年发生过什么活动、现场有多少人，把 there is/are 换成 there was/were 就行。",
+        "example": "In 2024, there was a huge tech conference in town, and there were thousands of attendees."
+      },
+      {
+        "title": "hundreds of / on the way home",
+        "explain": "形容“成百上千人”用 hundreds of（记得加 s），讲“在回家的路上”则直接说 on the way home，中间不用加 to。",
+        "example": "On the way home from the stadium, I saw hundreds of fans cheering in the street."
+      }
+    ],
+    "keyWords": [
+      "race",
+      "crowd",
+      "exciting",
+      "winner",
+      "way",
+      "just"
+    ],
+    "keySentenceIndexes": [
+      1,
+      2,
+      13
+    ],
+    "pitfall": "说“我和我妻子”时，英文习惯把别人放前面、把自己放后面，说 My wife and I，别按中文习惯说 I and my wife；另外“在回家路上”是 on the way home，别多加一个 to（on the way to home 是错的）。",
+    "speakingPrompt": "和同事闲聊去年参加过的一次大型活动或比赛，请用英文说两句：哪年办的、现场人多不多、回家的路上发生了什么。"
+  },
+  "1:71": {
+    "goal": "学会吐槽过去发生的事，用“did / didn't”问别人昨天做了什么、没做什么。",
+    "points": [
+      {
+        "title": "动作 + -ed（昨天或前天发生的事）",
+        "explain": "讲昨天、前天或昨晚别人干了啥，在常见动作后面加上 -ed（如 called / answered），并配上 yesterday / last night。",
+        "example": "He called me three times yesterday afternoon and texted me again last night."
+      },
+      {
+        "title": "Did ...? / didn't + 动作",
+        "explain": "问“昨天他打了吗”或说“我昨天没接”，只要用了 did 或 didn't，后面的动作就要变回原形，不再加 -ed。",
+        "example": "Did you answer his email? — No, I didn't reply yet."
+      },
+      {
+        "title": "What's ... like?",
+        "explain": "想打听某个人脾气性格或合作起来怎么样，用 What's + 人名 + like?，回答可以说 He's awful 或 He's super nice。",
+        "example": "What's the new product manager like? — He's super organized and easy to work with."
+      }
+    ],
+    "keyWords": [
+      "awful",
+      "time",
+      "answer",
+      "last",
+      "phone",
+      "again"
+    ],
+    "keySentenceIndexes": [
+      0,
+      5,
+      10
+    ],
+    "pitfall": "课文里一直把“打电话”说成 telephone me，这是老派教材用语，现代英语几乎全部说 call me 或 ring me；另外说了 didn't answer 之后，answer 千万别再画蛇添足加 -ed。",
+    "speakingPrompt": "昨天有个难缠的客户一直打你电话，请用英文跟同事吐槽一句：“他昨天给我打了三次电话，但我没接，然后昨晚他又打来了。”"
+  },
+  "1:73": {
+    "goal": "学会用“过去发生的事”讲经历，并用副词描述说话或做事的状态。",
+    "points": [
+      {
+        "title": "礼貌问路：Can you tell me the way to...?",
+        "explain": "出门找地方或找会议室时，用这句开口最自然礼貌；现在口语里也常直接问 How do I get to...?",
+        "example": "Excuse me, can you tell me the way to the subway station?"
+      },
+      {
+        "title": "把动作说得更具体：动词 + 副词(-ly)",
+        "explain": "想形容一个人说话、做事是快是慢或态度如何，通常在形容词后加 -ly 放在动作后面。",
+        "example": "Could you speak a bit more slowly on this call?"
+      },
+      {
+        "title": "聊过去发生的事：动词变过去式",
+        "explain": "讲上周、刚才发生的一连串动作时，动词都要切换成“过去”状态；否定用 did not，后面动词变回原形。",
+        "example": "I went to the client's office yesterday, but I didn't see the manager."
+      }
+    ],
+    "keyWords": [
+      "suddenly",
+      "understand",
+      "speak",
+      "pleasantly",
+      "slowly",
+      "hurriedly"
+    ],
+    "keySentenceIndexes": [
+      5,
+      7,
+      12
+    ],
+    "pitfall": "少说生硬的“I can't speak English”，说“Sorry, my English is limited”更地道；另外现在没人随身带纸质 phrasebook（常用语手册）了，出门都说 translation app。",
+    "speakingPrompt": "想象你在海外出差迷路了，用这课句型向路人礼貌问去最近地铁站的路，并请对方说慢一点。"
+  },
+  "1:75": {
+    "goal": "学会逛街挑款问尺码，并说清“以前有、现在没货”以及穿着感受。",
+    "points": [
+      {
+        "title": "询问库存与过往：... ago",
+        "explain": "说“几个月前、几天前”直接用“时间 + ago”；问店员有没有某款货品用 Do you have any...?。",
+        "example": "We had that model in stock two weeks ago, but it's sold out now."
+      },
+      {
+        "title": "挑款必问的搭配：pair / size / fashion",
+        "explain": "买鞋、袜子、眼镜这种成双的东西用 a pair of；表达“今年流行/过时”可以说 in fashion 或 out of fashion。",
+        "example": "Do you have this pair of sneakers in size 42?"
+      },
+      {
+        "title": "表达外观感受：They look...",
+        "explain": "还没试穿或只是看一眼觉得怎么样，用 look + 形容词，比直接下结论更自然。",
+        "example": "These leather chairs look really comfortable for long meetings."
+      }
+    ],
+    "keyWords": [
+      "ago",
+      "buy",
+      "pair",
+      "fashion",
+      "uncomfortable",
+      "wear"
+    ],
+    "keySentenceIndexes": [
+      0,
+      10,
+      16
+    ],
+    "pitfall": "中式英语常把“穿鞋”说成 put on 或 dress，表示“平时常穿、正穿着”一律用 wear；另外现代口语聊穿搭流行常说 in style / trendy，比 in fashion 更常见。",
+    "speakingPrompt": "去鞋店买运动鞋，问店员有没有类似款式的 41 码，并评价这双鞋看起来舒不舒服。"
+  },
+  "1:77": {
+    "goal": "学会看病、办事时沟通预约、强调紧急情况并确认具体时间。",
+    "points": [
+      {
+        "title": "预约与紧急插队：appointment & urgent",
+        "explain": "看医生、见客户或办业务都要先说 appointment（预约）；遇到急事需要加急处理就说 It's urgent。",
+        "example": "I don't have an appointment, but it's really urgent."
+      },
+      {
+        "title": "商量改期与等待：Can't you wait till...?",
+        "explain": "让别人等到某个时间点再处理，用 wait till/until；具体到某天几点，小时间用 at，日期星期用 on。",
+        "example": "Can we push this meeting till Friday afternoon?"
+      }
+    ],
+    "keyWords": [
+      "appointment",
+      "urgent",
+      "till"
+    ],
+    "keySentenceIndexes": [
+      3,
+      5,
+      17
+    ],
+    "pitfall": "跟朋友见面约饭别用 appointment，那是看病、见客户、政府办事的正式“预约”；朋友聚会用 date / plan / catch up。另外“看牙医/医生”说 see the dentist/doctor，不说 look at the doctor。",
+    "speakingPrompt": "假设你突然发烧或牙痛，给诊所打电话说没有预约但很紧急，看能不能今天下午两点的空档过去。"
+  },
+  "1:79": {
+    "goal": "学会列采购清单，准确区分“能数和不能数”东西的多少表达。",
+    "points": [
+      {
+        "title": "数清家里还剩多少：many vs. much",
+        "explain": "像番茄、苹果这样能一个个数清的，问“不多”用 not many；茶、咖啡、钱、水这种没法按个数的，用 not much。",
+        "example": "We don't have much coffee left in the office pantry."
+      },
+      {
+        "title": "偷懒万能表达：a lot of / any",
+        "explain": "不想纠结能不能数时，说“很多”用 a lot of 最省心；说“一点都没了”或提问“还有吗”，统一用 any。",
+        "example": "Do we have any printer paper left? We have a lot of pens though."
+      },
+      {
+        "title": "表达需求与打算：need & make a list",
+        "explain": "列清单固定搭配是 make a shopping list；说需要补货某物直接用 We need...",
+        "example": "Let's make a quick shopping list before we head to the supermarket."
+      }
+    ],
+    "keyWords": [
+      "shopping",
+      "list",
+      "vegetable",
+      "need",
+      "groceries",
+      "money"
+    ],
+    "keySentenceIndexes": [
+      1,
+      5,
+      8
+    ],
+    "pitfall": "课文里的 grocer's（杂货店）、greengrocer's（果蔬店）、newsagent（报刊亭）和 chemist（药房）都是上世纪英式小店说法；现代日常统一去 supermarket / grocery store 和 pharmacy / drugstore，haven't got 在美式口语也常直接说 don't have。",
+    "speakingPrompt": "周末去超市大采购前，用英语跟室友或家人说家里咖啡不多了、完全没牛奶了，但土豆还有很多。"
+  },
+  "1:81": {
+    "goal": "学会用万能动词 have 聊吃喝、洗澡、理发和聚会等日常安排。",
+    "points": [
+      {
+        "title": "万能动词 have：吃喝洗玩全搞定",
+        "explain": "英语里不说 eat lunch 或 do a haircut，吃饭、喝咖啡、洗澡、开派对、度假都可以直接用 have 搭配。",
+        "example": "Let's have lunch together after the 12 o'clock meeting."
+      },
+      {
+        "title": "准备进度汇报：nearly ready",
+        "explain": "别人催你出门或问项目好了没，用 I'm nearly ready 或 It's almost ready 表示“马上就好”。",
+        "example": "Give me two more minutes, the presentation is nearly ready."
+      },
+      {
+        "title": "区分三餐时间：过去、现在、待会儿",
+        "explain": "聊刚才吃了什么用 What did you have?，正在进行用 having，今晚打算吃用 going to have。",
+        "example": "I had a quick sandwich for lunch, so I'm going to have a big dinner tonight."
+      }
+    ],
+    "keyWords": [
+      "ready",
+      "nearly",
+      "dinner",
+      "restaurant",
+      "breakfast",
+      "party"
+    ],
+    "keySentenceIndexes": [
+      2,
+      18,
+      22
+    ],
+    "pitfall": "注意课文里“Have a cigarette（来根烟）”在现代社交和职场已经很不合适了，别随便向人递烟；另外日常“冲澡”说 take a shower，只有泡浴缸才说 take/have a bath。",
+    "speakingPrompt": "同事问你中午吃了什么、晚饭打算吃啥，用 have 回答你中午吃了快餐、晚上打算去新餐馆吃饭。"
+  },
+  "1:83": {
+    "goal": "学会用 just 和 already 表达“刚做完/早就做完了”，礼貌婉拒他人邀请。",
+    "points": [
+      {
+        "title": "礼貌婉拒吃喝：I've already / just...",
+        "explain": "别人热情留你吃饭喝咖啡，不想喝时说“我刚吃过了/已经喝过了”，用 I've just had... 或 I've already had...，既礼貌又清晰。",
+        "example": "Thanks for offering, but I've just had a coffee."
+      },
+      {
+        "title": "区分“刚完成”与“某个时间点完成”",
+        "explain": "只强调“我已经做完了、现在不用了”，用 I've already done it；一旦加上具体几点或去年，就要换回过去式（如 I had lunch at 12）。",
+        "example": "I've already sent the email—I sent it at ten this morning."
+      },
+      {
+        "title": "出行前的打招呼：Excuse the mess / leave",
+        "explain": "家里乱来客人时用 Excuse the mess 缓和尴尬；说“明天出发”直接用 going to leave tomorrow。",
+        "example": "Excuse the mess on my desk—I'm packing for a business trip tomorrow."
+      }
+    ],
+    "keyWords": [
+      "mess",
+      "pack",
+      "suitcase",
+      "leave",
+      "already"
+    ],
+    "keySentenceIndexes": [
+      6,
+      9,
+      16
+    ],
+    "pitfall": "中文说“我12点半已经吃过午饭了”，别直译成 I have already had lunch at 12:30；只要带出具体过去时间点，英语就得说 I had lunch at 12:30。",
+    "speakingPrompt": "同事邀请你一起去喝杯奶茶，用这课句型礼貌婉拒，说你刚刚吃过午饭前已经喝过一杯了。"
+  },
+  "1:85": {
+    "goal": "学会用“去过没/看过没”展开闲聊，聊电影和旅行经历。",
+    "points": [
+      {
+        "title": "问人生经历：Have you ever been to...?",
+        "explain": "和朋友或客户破冰聊去过哪座城市、哪家餐厅，问“去过……吗？”直接用 Have you ever been to...?",
+        "example": "Have you ever been to Tokyo for a conference?"
+      },
+      {
+        "title": "回答没去过/早就看过：never & already",
+        "explain": "从来没去过用 I've never been there；别人推荐的电影或剧你早就看过了，用 I've already seen it。",
+        "example": "I've never been to Europe, though I've seen lots of videos about it."
+      },
+      {
+        "title": "破冰接话：What's on? & 天气吐槽",
+        "explain": "问电影院最近上映什么用 What's on?；聊旅游城市时先夸一句漂亮，再吐槽天气（It rained all the time），是最地道的小聊节奏。",
+        "example": "The city was beautiful, but it rained all the time during my trip."
+      }
+    ],
+    "keyWords": [
+      "cinema",
+      "film",
+      "beautiful",
+      "city",
+      "never",
+      "ever"
+    ],
+    "keySentenceIndexes": [
+      6,
+      10,
+      11
+    ],
+    "pitfall": "注意区分“去过某地回来了”是 have been to，千万别说 have gone to（那意思是人还在路上或还没回来）；另外美式口语里“电影院/电影”更常说 movie theater 和 movie，而不是 cinema 和 film。",
+    "speakingPrompt": "和刚认识的外国同事闲聊，问对方有没有去过上海，并补充说你从没去过他的家乡城市。"
+  },
+  "1:87": {
+    "goal": "学会跟进修车或工作进度，用 yet 催进度、用 still 回复还在处理。",
+    "points": [
+      {
+        "title": "礼貌催进度：... yet?",
+        "explain": "问修车师傅修好没、或者问同事报告写完没，把 yet 放句尾，语气像“弄好了吗？”。",
+        "example": "Have you finished the slides for tomorrow's client review yet?"
+      },
+      {
+        "title": "稳住对方：still working on it",
+        "explain": "事情还没收尾、手头正忙着搞，用 still working on it 是职场最高频的缓冲话术。",
+        "example": "Sorry, we're still working on that bug and will update you by 5."
+      },
+      {
+        "title": "说句实在话：to tell you the truth",
+        "explain": "准备给对方一个不太好听但实在的建议时，用 to tell you the truth 铺垫一下，听起来更坦诚。",
+        "example": "To tell you the truth, I think we need a completely new design."
+      }
+    ],
+    "keyWords": [
+      "bring",
+      "garage",
+      "crash",
+      "repair",
+      "try"
+    ],
+    "keySentenceIndexes": [
+      7,
+      8,
+      17
+    ],
+    "pitfall": "注意 garage 在这里指“汽车修理厂”，但在现代日常口语里更常说 repair shop / auto shop，garage 更多指自家的“车库”；另外催进度时 yet 只放在疑问句和否定句末尾，肯定回答用 already。",
+    "speakingPrompt": "想象你在等设计师出图或等售后修电脑，发消息问对方“修好了吗？”，并模拟对方回复“还在处理中”。"
+  },
+  "1:89": {
+    "goal": "学会用 for 和 since 说清居住或工作了多久，并聊聊价格值不值。",
+    "points": [
+      {
+        "title": "问持续了多久：How long have you...?",
+        "explain": "问别人在这座城市住了多久、在公司干了几年，用 How long have you...，关心的是“从过去一直持续到现在”。",
+        "example": "How long have you worked at this company?"
+      },
+      {
+        "title": "回答时间长度：for + 一段时间 / since + 起点",
+        "explain": "说“三年、二十年”这种时间长度用 for；说“从 2018 年起、从大学毕业起”这种起点用 since。",
+        "example": "I've lived in Shenzhen for five years, since I graduated in 2021."
+      },
+      {
+        "title": "夸东西物有所值：It's worth every penny",
+        "explain": "买房、买设备觉得虽然贵但值回票价，用 worth + 价格或 worth every penny，比单纯说 good 更地道。",
+        "example": "This ergonomic chair is pricey, but it's worth every penny."
+      }
+    ],
+    "keyWords": [
+      "how long",
+      "since",
+      "sell",
+      "retire",
+      "cost",
+      "worth"
+    ],
+    "keySentenceIndexes": [
+      6,
+      7,
+      10
+    ],
+    "pitfall": "千万别把“我在这里住了五年”说成 I live here for five years，只要说“到现在已经持续了多久”，一定要用 I've lived here...；另外“值多少钱”说 be worth...，它是形容词用法，不能说 It worths 500 yuan。",
+    "speakingPrompt": "自我介绍时，用这课句型说说你现在住的城市住了几年，或者你在现在的行业/公司从哪一年工作到现在。"
+  },
+  "1:91": {
+    "goal": "学会用“还没呢”和“将要搬家”聊别人近况，并顺带转达问候。",
+    "points": [
+      {
+        "title": "最简回答“还没呢”：Not yet.",
+        "explain": "别人问你搬家没、房子卖掉没、邮件发了没，不用每次说一整长句，直接回 No, not yet 或 Not yet 最自然。",
+        "example": "Have you heard back from HR yet? — No, not yet."
+      },
+      {
+        "title": "区分“定好的计划”与“推测会怎样”",
+        "explain": "定好明天的搬家日程用 going to；自己猜测、随口判断后天会搬进来用 will（缩写为 'll）。",
+        "example": "They're going to move next week, and I think the new team will settle in quickly."
+      },
+      {
+        "title": "顺便带句话：give him my regards",
+        "explain": "听说朋友要见共同认识的人，请对方“代我向他问好”，可以说 give him my regards，日常更口语也可以说 say hi to him for me。",
+        "example": "If you see Alex at the conference, please say hi to him for me."
+      }
+    ],
+    "keyWords": [
+      "still",
+      "move",
+      "miss",
+      "neighbour",
+      "person",
+      "people"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      14
+    ],
+    "pitfall": "注意 person 是单数“一个人”（复数 people），中式英语常把“很多人”错说成 many persons 或 many peoples，日常直接说 many people；另外 give someone my regards 在现代朋友间略显书面，口语直接用 say hi to... for me 更亲切。",
+    "speakingPrompt": "听说一位前同事下周要入职新公司了，用英语跟另一位同事聊他还没搬走/离职，并请对方代你向他问好。"
+  },
+  "1:93": {
+    "goal": "学会用一根时间线串起某人过去飞去哪、现在在哪、下月去哪。",
+    "points": [
+      {
+        "title": "一分钟串起过去、现在、将来",
+        "explain": "介绍同事或朋友的出差日程时，上周去了哪（flew）、此刻在哪（at the moment）、下个月将飞哪（will fly）可以顺滑连起来说。",
+        "example": "She flew to Singapore last week, she's in Tokyo at the moment, and she'll fly back next Monday."
+      },
+      {
+        "title": "表达“下下周 / 下下个月”",
+        "explain": "想说“下下周”或“下下个月”，不用硬拼 next next week，地道说法是 the week after next 和 the month after next。",
+        "example": "I'll be on vacation the week after next."
+      },
+      {
+        "title": "总结人生阅历：already been to...",
+        "explain": "聊起别人去过很多国家或经历丰富，用 has already been to nearly every... 很有画面感。",
+        "example": "He has already been to almost every major city in Asia."
+      }
+    ],
+    "keyWords": [
+      "pilot",
+      "return",
+      "fly",
+      "New York",
+      "Tokyo",
+      "Madrid"
+    ],
+    "keySentenceIndexes": [
+      3,
+      6,
+      9
+    ],
+    "pitfall": "注意课文词汇表里的 Bombay（孟买）现在国际通用名称已改叫 Mumbai，Seoul 中文现在译作“首尔”而非旧译“汉城”；另外别把“下下周”说成 next next week，要说 the week after next。",
+    "speakingPrompt": "向新朋友介绍你或某位经常出差同事的行程：上周去了哪个城市、现在在哪里、下下周又要飞去哪里。"
+  },
+  "1:95": {
+    "goal": "学会买车票、看时间赶车，并用 had better 提醒同伴抓紧时间。",
+    "points": [
+      {
+        "title": "提醒别人“最好赶紧……”：had better",
+        "explain": "发现再不走就要迟到或出岔子时，用 We'd better...（我们最好现在就……），语气比 should 更紧迫。",
+        "example": "We'd better head to the airport now or we'll hit rush-hour traffic."
+      },
+      {
+        "title": "时间充裕与错过班次：plenty of / miss",
+        "explain": "时间还多着呢说 plenty of time；赶上火车用 catch，刚巧错过用 miss；如果表慢了 10 分钟，说 ten minutes slow。",
+        "example": "Leave early so you don't miss the morning train."
+      },
+      {
+        "title": "说“……小时之后”：in + 一段时间 (+'s time)",
+        "explain": "问下一班车还要等多久，回答“五小时后、十分钟后”用 in five hours' time 或直接说 in ten minutes。",
+        "example": "The next high-speed train leaves in twenty minutes."
+      }
+    ],
+    "keyWords": [
+      "return",
+      "train",
+      "platform",
+      "plenty",
+      "catch",
+      "miss"
+    ],
+    "keySentenceIndexes": [
+      0,
+      12,
+      15
+    ],
+    "pitfall": "注意“往返票”在英国常说 return ticket，在美国买机票或车票通常说 round-trip ticket（单程是 one-way ticket）；另外别把“我的表慢了”说成 My watch is late，要说 My watch is slow。",
+    "speakingPrompt": "想象你和同事赶高铁，刚到站发现时间快不够了，用 had better 提醒他赶紧去几号站台，不然就要错过这班车了。"
+  },
+  "1:97": {
+    "goal": "学会在失物招领处描述物品特征，并分清“我的/你的”怎么说。",
+    "points": [
+      {
+        "title": "东西落车上了：leave ... on the train",
+        "explain": "中文常说“把包忘在车上了”，但英语不能说 forget something somewhere，只要带出具体地点，必须用 leave（过去式 left）。",
+        "example": "I left my laptop charger in the meeting room yesterday."
+      },
+      {
+        "title": "不用重复物品名：mine / yours",
+        "explain": "拿东西确认归属时，不用每次说 my case / your case，直接用 mine（我的）、yours（你的）结尾最利落。",
+        "example": "Is this umbrella yours? — No, mine is dark blue."
+      },
+      {
+        "title": "强调“这不是我的”：belong to",
+        "explain": "发现拿错东西或申明所有权时，说 This doesn't belong to me 比单纯说 not mine 更有强调感。",
+        "example": "I think you picked up the wrong bag—this one doesn't belong to me."
+      }
+    ],
+    "keyWords": [
+      "leave",
+      "describe",
+      "zip",
+      "label",
+      "address",
+      "belong"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      18
+    ],
+    "pitfall": "最大的高频中式错误就是说“I forgot my phone in the taxi”，记住带了地点就一定要说 left（I left my phone in the taxi）；另外课文里的 pence 是英镑辅币便士的复数，且 zip（拉链）在美式口语里常说 zipper。",
+    "speakingPrompt": "去酒店前台或失物招领处找昨晚落在会议室的黑色电脑包，描述一下外观特征并说明它上面有你的姓名牌。"
+  },
+  "1:99": {
+    "goal": "学会描述意外摔伤状况，并转述医生、同事“马上就到”等回应。",
+    "points": [
+      {
+        "title": "说清意外与伤处：slip, fall & hurt",
+        "explain": "滑倒摔一跤用 slipped and fell；伤到自己或伤了哪个部位，用 hurt yourself 或 hurt my back/ankle。",
+        "example": "I slipped on the wet floor and hurt my knee."
+      },
+      {
+        "title": "直接引出判断和转述：I think... / says...",
+        "explain": "表达“我觉得需要……、医生说他会……”时，在 think / say / be sure 后面直接接完整句子，口语里中间的 that 经常省掉。",
+        "example": "I'm sure you need to get it checked right away."
+      },
+      {
+        "title": "救急回应：Let me help / at once",
+        "explain": "看到有人摔倒先伸手说 Let me help you；说马上过来常用 at once，现代口语里说 right away 更自然。",
+        "example": "Stay right there, I'll call the clinic right away."
+      }
+    ],
+    "keyWords": [
+      "slip",
+      "fall",
+      "downstairs",
+      "hurt",
+      "stand up",
+      "X-ray"
+    ],
+    "keySentenceIndexes": [
+      2,
+      5,
+      14
+    ],
+    "pitfall": "注意区分“马上”：课文里的 at once 在现代口语里略显正式或像命令，日常安慰别人或表态说 right away 或 immediately 更自然；另外“拍 X 光”搭配动词用 get / take an X-ray。",
+    "speakingPrompt": "下雨天在公司楼梯滑倒了，用英语告诉跑来扶你的同事你好像伤到了腰，可能需要去拍个片子。"
+  },
+  "1:101": {
+    "goal": "学会用“他说……、他希望……”转述别人的消息和信件内容。",
+    "points": [
+      {
+        "title": "实时转述别人原话：He says he's...",
+        "explain": "帮家人或同事念信息时，把原话里的“我”换成“他/她”，用 He says... 或 He hopes... 顺着讲出来即可。",
+        "example": "She says she's just landed in London and will call us tonight."
+      },
+      {
+        "title": "听不清让对方大声点：Speak up",
+        "explain": "开电话会议或旁边吵听不清对方讲话时，别只说 Say again，礼貌说 Could you speak up a bit? 更清晰。",
+        "example": "Sorry, I can't hear you clearly—could you speak up a bit?"
+      },
+      {
+        "title": "聊对方言简意赅：doesn't say very much, does he?",
+        "explain": "感叹某人回消息很简短，后面加个“对吧？（does he? / isn't it?）”就能轻松拉近对话双方。",
+        "example": "That update doesn't give many details, does it?"
+      }
+    ],
+    "keyWords": [
+      "card",
+      "hostel",
+      "association",
+      "soon",
+      "write"
+    ],
+    "keySentenceIndexes": [
+      3,
+      12,
+      14
+    ],
+    "pitfall": "注意课文里“write a letter（写信）”现在生活里早就变成 send a message / drop an email 了；另外“青年旅舍”现在国际通用简称直接说 hostel（不再特指旧式的 Youth Hostel），表达“抵达某城市/国家”用 arrive in，小地方才用 arrive at。",
+    "speakingPrompt": "你的朋友发微信说他刚到成都、住在一个很棒的民宿，很快会发照片给你——请用 He/She says... 转述给身边人听。"
+  },
+  "1:103": {
+    "goal": "学会用“太……了”和“不够……”吐槽考试、任务难度，并安慰同伴。",
+    "points": [
+      {
+        "title": "形容程度过头或不够：too ... / not ... enough",
+        "explain": "说“太难了”把 too 放形容词前面（too difficult）；说“不够简单/不够快”时，enough 要放到形容词后面（not easy enough）。",
+        "example": "The timeline is too tight, and our budget isn't big enough."
+      },
+      {
+        "title": "聊通过或挂科：pass vs. fail",
+        "explain": "考试、面试或考核“通过”直接用 pass，“没过/挂了”用 fail，后面不用硬加其他介词，直接接考试或试卷名。",
+        "example": "I passed the interview, even though the coding test was tough."
+      },
+      {
+        "title": "安慰泄气的朋友：Cheer up!",
+        "explain": "看到同事或同学考砸、方案被拒垂头丧气，拍拍肩膀说 Cheer up!（振作点），是最接地气的安慰。",
+        "example": "Cheer up! One rough presentation isn't the end of the world."
+      }
+    ],
+    "keyWords": [
+      "exam",
+      "pass",
+      "fail",
+      "enough",
+      "difficult",
+      "cheer"
+    ],
+    "keySentenceIndexes": [
+      5,
+      11,
+      15
+    ],
+    "pitfall": "中文习惯说“不够好”是“不够+好”，但英语里 enough 必须放在形容词后面，说 good enough，千万别说 enough good；另外课文里的 mark（分数）和 Maths（数学）偏英式，美式更常说 score / grade 和 Math。",
+    "speakingPrompt": "刚考完一场资格认证或做完一次高难度汇报，用这课句型向朋友吐槽“题目太难、时间不够长”，并安慰自己别灰心。"
+  },
+  "1:105": {
+    "goal": "学会在职场中礼貌“要求/交代别人做某事”，并指出文稿错误。",
+    "points": [
+      {
+        "title": "请或要求别人做事：want / tell someone to...",
+        "explain": "中文常说“我想要她来做”，英语要用 want/tell/ask + 某人 + to + 动作，交代工作时把想让人干的事放在 to 后面。",
+        "example": "The client wants us to revise the proposal before Friday."
+      },
+      {
+        "title": "指出错漏很多：full of mistakes",
+        "explain": "文件、邮件或代码里满是错误，用 full of mistakes 很直观；问人“怎么拼写”用 How do you spell...?",
+        "example": "This draft is full of typos—please double-check the numbers."
+      },
+      {
+        "title": "礼貌致歉与重做：I'm sorry about that.",
+        "explain": "自己写错字或发错附件被老板指出时，一句 I'm sorry about that, I'll fix it right away 既体面又专业。",
+        "example": "I'm sorry about that—I'll send you the corrected version right away."
+      }
+    ],
+    "keyWords": [
+      "spell",
+      "intelligent",
+      "mistake",
+      "correct",
+      "dictionary",
+      "present"
+    ],
+    "keySentenceIndexes": [
+      4,
+      13,
+      14
+    ],
+    "pitfall": "最高频中式错误是“I want you help me”，记住 want/tell/ask 后面必须加 to，说成 I want you to help me；另外现在职场改文件很少说 type it again（重新打字），通常说 fix/revise/update it，而且口语给上级或同事提要求说 Could you... / I need you to... 比直接说 I want you to... 更客气。",
+    "speakingPrompt": "想象你在带一个实习生，发现他发来的邮件拼写错误很多，用英语客气地请他改完之后再发给你。"
+  },
+  "1:107": {
+    "goal": "学会买衣服试穿时对比大小、颜色，并挑出最合身的那一件。",
+    "points": [
+      {
+        "title": "两件比大小美丑：...er than",
+        "explain": "对比两件衣服哪个更小、更便宜、更漂亮，短词直接加 -er（如 smaller, prettier）再加 than，表示“比……更……”。",
+        "example": "This medium jacket is looser than the small one."
+      },
+      {
+        "title": "店里最……的一件：the ...est",
+        "explain": "问有没有最大号、最好卖或最便宜的款式，在词尾加 -est 并在前面加上 the（如 the largest）。",
+        "example": "Do you have this shirt in a larger size, or is this the largest one?"
+      },
+      {
+        "title": "委婉拒绝店员推荐：doesn't suit me",
+        "explain": "试穿后颜色或版型不适合自己，用 It doesn't suit me at all 或 It's too small for me as well（对我来说也太小了）。",
+        "example": "I love the style, but this bright yellow doesn't suit me at all."
+      }
+    ],
+    "keyWords": [
+      "madam",
+      "as well",
+      "suit",
+      "pretty"
+    ],
+    "keySentenceIndexes": [
+      2,
+      10,
+      17
+    ],
+    "pitfall": "注意课文里的 madam 和 smart（指衣服时髦好看）现在日常逛街较少这么叫了，现在店员称呼女性顾客多用 ma'am 或直接免称呼，夸衣服好看多用 stylish / sharp；另外“颜色不衬我”说 It doesn't suit me，别说 It doesn't fit me（fit 指尺码大小不合身，suit 指款式颜色搭不搭）。",
+    "speakingPrompt": "你在服装店试穿了一件风衣，告诉店员颜色很好看但比刚才那件小，而且不太衬你的肤色，问有没有更大一码的。"
+  },
+  "1:109": {
+    "goal": "学会在点单、招呼客人时地道表达“要多要少”和礼貌提建议。",
+    "points": [
+      {
+        "title": "Just a little / a few：表达“只要一点点”",
+        "explain": "想说数量很少但够用时，没法一个个数清的东西（咖啡、糖、时间）用 a little，能数出个数的（饼干、问题、同事）用 a few。",
+        "example": "Just a little milk in my coffee, and maybe a few cookies on the side."
+      },
+      {
+        "title": "more / less：对比“多一点”和“少一点”",
+        "explain": "点餐提要求或给建议时，用 more 表示多加、继续，用 less 表示少放、减少；想礼貌婉拒或换一种选择可以说 instead（改用/不如）。",
+        "example": "Let's spend less time in meetings and focus more on actual delivery."
+      },
+      {
+        "title": "What a pity! / That's enough for me：自然接话与叫停",
+        "explain": "听到可惜的事随口回一句 What a pity! 很有人情味；别人给你倒水或加量时，觉得够了就说 That's enough for me，礼貌又清楚。",
+        "example": "You can't make it to the team dinner? What a pity!"
+      }
+    ],
+    "keyWords": [
+      "idea",
+      "a little",
+      "less",
+      "a few",
+      "instead",
+      "advice"
+    ],
+    "keySentenceIndexes": [
+      0,
+      4,
+      20
+    ],
+    "pitfall": "课文里的 Shall I...? 在现代日常口语里偏老派，现在主动帮人泡咖啡或搭把手多说 Want me to...? 或 Can I get you...?；另外 advice 是不可数词，千万别说 an advice 或 advices。",
+    "speakingPrompt": "请用英文说一句职场或点咖啡的话：告诉同事或店员“咖啡少加点糖就好，今天先忙这个，别的改天再说”。"
+  },
+  "1:111": {
+    "goal": "学会在购物、比价或选方案时自然对比优劣和预算。",
+    "points": [
+      {
+        "title": "the most / less ... than：突出“最贵”或“没那么贵”",
+        "explain": "在几个选项里挑最突出的，前面加 the most（如最贵的型号）；想缓和地说某个方案性价比更高、没那么贵，就用 less + 形容词 + than。",
+        "example": "This cloud plan is less expensive than the enterprise tier, and it covers our needs."
+      },
+      {
+        "title": "not as good as / worth the money：谈性价比",
+        "explain": "对比两个产品时，用 not as good as 表示“不如另一个好”，再用 it's worth the money（值这个价）替贵的那款说话，买大件或谈采购常用。",
+        "example": "The cheaper laptop isn't as good as the Pro model, which is totally worth the money."
+      },
+      {
+        "title": "afford / on instalments：表达“买不买得起”与“分期”",
+        "explain": "说“负担不起”别只用 too expensive，地道说法是 can't afford；谈付款方式时可以说付定金（pay a deposit）或分期付款（buy on instalments / monthly payments）。",
+        "example": "We can't afford to pay the full amount upfront, so we're paying in monthly instalments."
+      }
+    ],
+    "keyWords": [
+      "model",
+      "afford",
+      "deposit",
+      "instalment",
+      "price"
+    ],
+    "keySentenceIndexes": [
+      2,
+      5,
+      10
+    ],
+    "pitfall": "注意中式直译陷阱：别说 Our money can't buy it，直接说 We can't afford it；另外课文里的 on instalments 偏英式，美式口语和电商结账常说 in installments 或 monthly payments。",
+    "speakingPrompt": "请用英文说一句比价或采购的话：评价两个版本或商品，说明哪个虽然贵点但“值这个价”，或者公司“暂时负担不起”。"
+  },
+  "1:113": {
+    "goal": "学会用简短倒装呼应别人（“我也一样/我也没有”），以及换零钱表达。",
+    "points": [
+      {
+        "title": "So have I / Neither can I：一秒接住“我也是/我也没”",
+        "explain": "别人说了一句肯定的话（我有零钱），你立刻附和“我也是”，把句中的小词（have / can / do）提前说 So have I；如果对方说“我做不到/我没有”，否定附和就用 Neither can I。",
+        "example": "A: I can't open the shared file. B: Neither can I—must be a permission issue."
+      },
+      {
+        "title": "none / not ... either：表示“一个都没有”",
+        "explain": "被问到有没有零钱或库存时，想干脆回答“一个都没了”直接用 I've got none 或 None left；如果完整说“我也没有”，就在否定句末尾加个 either。",
+        "example": "I checked the supply closet for extra cables, and there were none left."
+      },
+      {
+        "title": "change a note / small change：找零与换钱",
+        "explain": "想让人帮忙把整钞换开，用动词 change 接钞票面额；手里没零钱说 small change。注意 note 是英式“纸币”，别误以为只是“笔记”。",
+        "example": "Excuse me, could you change a twenty-dollar bill? I don't have any small change."
+      }
+    ],
+    "keyWords": [
+      "fare",
+      "change",
+      "note",
+      "none",
+      "neither",
+      "except"
+    ],
+    "keySentenceIndexes": [
+      3,
+      14,
+      21
+    ],
+    "pitfall": "课文里问“有零钱吗”说 Have you any small change? 非常复古，现在英美日常都直接说 Do you have any change?；另外附和“我也没有”千万别脱口而出 Me too，要说 Me neither 或 Neither do/can I。",
+    "speakingPrompt": "请用英文接同事的话：假设同事说“我今天没带门禁卡”或“我赶不上早会了”，用 Neither... 或 So... 快速回应一句。"
+  },
+  "1:115": {
+    "goal": "学会用“有人/没人/每件事/没剩多少”准确表达数量和排查情况。",
+    "points": [
+      {
+        "title": "anyone / no one / everyone：按场景选对“谁”",
+        "explain": "敲门问“有人吗”或表达“没人”，在问句和否定句里用 anyone；想在肯定句里说“根本没人”，直接用 no one；指“所有人都……”用 everyone 或 everybody。",
+        "example": "Is anyone still in the office, or has everyone already left?"
+      },
+      {
+        "title": "something / anything / nothing：说清“有没有东西”",
+        "explain": "招呼别人“喝点什么”带期待语气时用 something；问“看到什么了吗”或“啥也没看到”用 anything / nothing at all，干净利落。",
+        "example": "Grab something to drink before the afternoon call starts."
+      },
+      {
+        "title": "She's only joking：轻松圆场与开玩笑",
+        "explain": "朋友之间逗趣吓唬你一句，想揭穿或缓和气氛就说 Don't believe her, she's only joking（或 just kidding），非常口语自然。",
+        "example": "Don't take it seriously—he's just joking about working this Sunday."
+      }
+    ],
+    "keyWords": [
+      "anyone",
+      "everything",
+      "impossible",
+      "invite",
+      "anything",
+      "nothing"
+    ],
+    "keySentenceIndexes": [
+      0,
+      12,
+      18
+    ],
+    "pitfall": "中国学习者常把“所有人都不想去”直译成 Everyone doesn't want to go（听起来像“并非所有人都想去”），表达“全员都不”要直接说 No one wants to go。",
+    "speakingPrompt": "请用英文发一条群消息或口头确认：问“现在还有人在会议室吗？”或者招呼大家“都先过来喝点水吧”。"
+  },
+  "1:117": {
+    "goal": "学会在讲故事或复盘时把“当时正在做某事”和“突然发生的事”串起来。",
+    "points": [
+      {
+        "title": "While ... was doing, ... happened：交代背景与突发事件",
+        "explain": "讲事情经过时，用 when 或 while 引出当时正持续做的背景动作（正在吃饭、正在开会），紧接着说出突然插进来的那件事（掉了硬币、来了电话）。",
+        "example": "While I was presenting the slides, my laptop suddenly ran out of battery."
+      },
+      {
+        "title": "had already + 动作：强调“等反应过来时早就发生了”",
+        "explain": "想突出等你想阻止已经来不及、某件事在那之前就已经完成时，用 had already 把时间线往前推一格，听起来很有画面感。",
+        "example": "By the time I called the client back, they had already signed with another vendor."
+      },
+      {
+        "title": "have been to / haven't ... yet：说说去了几趟与最新进展",
+        "explain": "说某人今天已经去过某地几次用 has been to；交代“到目前为止还没结果”则在句尾加一个 yet，日常汇报进度极好用。",
+        "example": "I've checked with finance twice today, but I haven't got their approval yet."
+      }
+    ],
+    "keyWords": [
+      "coin",
+      "swallow",
+      "later",
+      "toilet",
+      "ring"
+    ],
+    "keySentenceIndexes": [
+      4,
+      8,
+      13
+    ],
+    "pitfall": "注意 toilet 在英美日常（尤其北美或正式场合）直接说略显直白，带小朋友或出门在外更常说 bathroom 或 restroom；另外别混淆 been to（去过已回）和 gone to（去了还没回）。",
+    "speakingPrompt": "请用英文复盘一件小插曲：说明“我当时正在做某事，结果另一件事已经发生了”。"
+  },
+  "1:119": {
+    "goal": "学会按时间先后生动讲述一次亲历或听来的突发小故事。",
+    "points": [
+      {
+        "title": "It happened to a friend of mine：自然开场讲故事",
+        "explain": "想跟人分享一件真人真事，用 a true story 和 happened to a friend of mine（发生在我一个朋友身上）开头，比直接干讲自然得多。",
+        "example": "Let me tell you a quick story—something crazy happened to a colleague of mine last week."
+      },
+      {
+        "title": "After they had ..., they ...：理清先后的两个动作",
+        "explain": "讲完一件事紧接着讲下一步，用 after 把先做完的那一步稍微往前拉一点（had entered），听众马上能听出时间先后顺序。",
+        "example": "After we had fixed the main bug, we finally deployed the update."
+      },
+      {
+        "title": "as quickly as they could / What's up?：加点细节与动作感",
+        "explain": "描述“拼命尽快地”可以用 as quickly as + 某人 + could；有人问“怎么了/啥情况”，老外最顺口的就是 What's up?。",
+        "example": "When the fire alarm went off, everyone walked downstairs as quickly as they could."
+      }
+    ],
+    "keyWords": [
+      "story",
+      "happen",
+      "thief",
+      "enter",
+      "torch",
+      "voice"
+    ],
+    "keySentenceIndexes": [
+      2,
+      10,
+      13
+    ],
+    "pitfall": "课文里的 torch（手电筒）是英式说法，在美式英语和跨国办公中几乎都说 flashlight；另外“声音”要分清，人开口说话的声音叫 voice，物品碰撞或环境响动叫 noise 或 sound。",
+    "speakingPrompt": "请用英文讲一个简短经历的开头：说“去年我一个朋友遇到了一件真事，当时他正在……”。"
+  },
+  "1:121": {
+    "goal": "学会在找人、指物时顺手加上一句描述，精准锁定目标。",
+    "points": [
+      {
+        "title": "the person who / the things which (that)：给名词加个“标签”",
+        "explain": "光说“那位女士”或“那些书”不够明确时，直接在后面跟上 who（指人）或 which/that（指物），把她在干嘛、东西在哪说出来，一步定位。",
+        "example": "Could you forward the email to the manager who is handling this account?"
+      },
+      {
+        "title": "forget to do vs recognize：区分“忘了做”和“认出人”",
+        "explain": "表示“忘了去带走/忘了要做某事”用 forget to + 动作；再次见到某人终于想起来他是谁，用 recognize，别和 know（早就认识）混用。",
+        "example": "I almost forgot to bring my badge, and security didn't recognize me without it."
+      }
+    ],
+    "keyWords": [
+      "customer",
+      "forget",
+      "manager",
+      "serve",
+      "counter",
+      "recognize"
+    ],
+    "keySentenceIndexes": [
+      0,
+      2,
+      13
+    ],
+    "pitfall": "中国学习者常把“穿/戴着帽子”说成 wearing a hat 前后漏掉状态，或者中式倒装说成 standing behind the counter lady；记住英文习惯先说人或物（the lady），再把细节跟在后面（who is standing...）。",
+    "speakingPrompt": "请用英文在办公室找人或找文件：例如“我找刚才站在前台那位同事”或“桌上放着的那份合同”。"
+  },
+  "1:123": {
+    "goal": "学会在晒照或聊天时，用极简顺口的方式补充“我拍的/我遇到的”细节。",
+    "points": [
+      {
+        "title": "a photo I took / people I met：省掉连接词，说话更流畅",
+        "explain": "当你想说明“我拍的照片”“我遇到的人”“我跟你提过的同事”时，现代口语根本不用加 that 或 who，直接把“人+动作”紧贴在名词后面就行，简洁又地道。",
+        "example": "Here's the deck I sent you yesterday—let's review the slides we discussed."
+      },
+      {
+        "title": "the ship we travelled on / told you about：小词别丢在最后",
+        "explain": "如果动作需要搭配小词（坐船 travel on，谈到 tell about，共事 work with），省掉中间连接词后，记得把这个小词稳稳留在句尾，别吞掉。",
+        "example": "That's the vendor I told you about—they have great turnaround times."
+      },
+      {
+        "title": "during my trip / shave it off：聊旅行近况与日常小变化",
+        "explain": "说“在……期间”用 during；聊起造型或习惯变化时，留胡子用 grow a beard，刮掉用 shave it off，非常有生活气息。",
+        "example": "I picked up a lot of local phrases during my business trip to Tokyo."
+      }
+    ],
+    "keyWords": [
+      "during",
+      "trip",
+      "offer",
+      "job",
+      "guess",
+      "beard"
+    ],
+    "keySentenceIndexes": [
+      1,
+      6,
+      9
+    ],
+    "pitfall": "很多同学说“这是我拍的照片”会卡壳或硬凑 This is I took photo；记住把核心词放前面，直接说 This is the photo I took。另外表示一次短途旅行多用 trip，travel 通常作动词或泛指“旅游”。",
+    "speakingPrompt": "请用英文给同事或朋友看一张照片或一份文件：说出“这就是我上次出差拍的照片”或“这就是我跟你提过的那个人”。"
+  },
+  "1:125": {
+    "goal": "学会区分“非做不可”“过去不得不做”和“其实没必要做”。",
+    "points": [
+      {
+        "title": "must / have to：表达“必须得干”与“客观上不得不”",
+        "explain": "心里觉得非做不可常用 must；但问别人“现在非得做吗”以及说“昨天/去年不得不每天做”时，用 have to / had to 最顺口（must 没法直接变成过去发生的事）。",
+        "example": "We had to stay late yesterday to wrap up the quarterly report."
+      },
+      {
+        "title": "don't need to：大方告诉对方“不用麻烦了”",
+        "explain": "情况变了不用再做了，用 don't need to + 动作（不需要……），语气比冷冰冰的 mustn't（严禁）友好得多。",
+        "example": "The client moved the meeting to Friday, so you don't need to rush today."
+      },
+      {
+        "title": "That means... / What a nuisance!：说明“这意味着”与小吐槽",
+        "explain": "把前面的情况推导出结论时，用 That means...（这就意味着……）衔接非常清楚；遇到烦人的小事顺嘴抱怨一句 What a nuisance!（真烦人/真麻烦）。",
+        "example": "The printer is jammed again—what a nuisance! That means I'll have to use the one upstairs."
+      }
+    ],
+    "keyWords": [
+      "water",
+      "terribly",
+      "dry",
+      "nuisance",
+      "mean",
+      "surprise"
+    ],
+    "keySentenceIndexes": [
+      3,
+      10,
+      17
+    ],
+    "pitfall": "最常见错区是把“你不需要去”说成 You mustn't go——在英文里 mustn't 是“严禁、绝对不准”，客气地说“没必要”一定要用 You don't need to 或 You don't have to。",
+    "speakingPrompt": "请用英文跟同事同步一个变化：因为某件事发生了，所以“这意味着今天不需要加班/不用再做某件事了”。"
+  },
+  "1:127": {
+    "goal": "学会在认人、八卦或排查原因时表达“肯定/不可能”的把握。",
+    "points": [
+      {
+        "title": "It must be... / It can't be...：表达九成把握和直接否定",
+        "explain": "看到线索非常有把握地猜“那肯定是……”，用 must be；觉得绝对说不通“不可能吧”，用 can't be（注意别用 mustn't be）。",
+        "example": "The office lights are still on—someone must be working late, or it can't be locked yet."
+      },
+      {
+        "title": "She does, doesn't she!：顺着别人的感叹强烈赞同",
+        "explain": "听到别人用反问感叹（难道她不是看起来很累吗！），你想强烈表示赞同，接一句 She does, doesn't she! 非常有真人对话的互动感。",
+        "example": "A: Doesn't this new office look bright! B: It really does, doesn't it!"
+      },
+      {
+        "title": "at least / not more than：保守估计底线和上限",
+        "explain": "报人数、年龄或时间留余地时，说“起码、至少”用 at least，“顶多不超过”用 not more than（现代口语也常说 no more than 或 at most）。",
+        "example": "We need at least three days to test the app, and no more than five."
+      }
+    ],
+    "keyWords": [
+      "famous",
+      "actress",
+      "at least",
+      "actor",
+      "read"
+    ],
+    "keySentenceIndexes": [
+      2,
+      7,
+      15
+    ],
+    "pitfall": "表达“绝对不可能”千万别按肯定句 must 加上 not 说成 It mustn't be（那是“禁止”的意思），地道的否定猜测永远是 It can't be!。",
+    "speakingPrompt": "请用英文对一个现象做个猜测：先用 must be 猜一个最可能的原因，再用 can't be 排除一个不可能的原因。"
+  },
+  "1:129": {
+    "goal": "学会事后推断“当时肯定/不可能在干嘛”以及客气地提醒别人“最好别…”。",
+    "points": [
+      {
+        "title": "must have been doing / can't have been：事后还原刚才的状态",
+        "explain": "事情刚过去，想推断某人“当时肯定正在干嘛”（例如刚才肯定开超速了、肯定走神了），用 must have been + doing；坚决否认“刚才不可能那样”就说 I can't have been。",
+        "example": "You missed three calls—you must have been driving or wearing noise-canceling headphones."
+      },
+      {
+        "title": "you'd better (not) do：提醒别人“最好（别）这样做”",
+        "explain": "给同事或朋友一个带点警示意味的忠告，用 you'd better + 动作（最好……），或者 you'd better not + 动作（最好别……），记住后面直接跟动词原形，别加 to。",
+        "example": "Traffic is heavy near the airport, so you'd better leave twenty minutes early."
+      },
+      {
+        "title": "tell someone to do：转述叮嘱或要求",
+        "explain": "说“我早就让你开慢点/早就提醒过某人做某事”，用 tell + 人 + to + 动作，简洁明白。",
+        "example": "I told him to double-check the attachment before sending it to the client."
+      }
+    ],
+    "keyWords": [
+      "wave",
+      "overtake",
+      "speed",
+      "sign",
+      "driving licence",
+      "charge"
+    ],
+    "keySentenceIndexes": [
+      5,
+      6,
+      16
+    ],
+    "pitfall": "高频错误是把 you'd better 说成 you'd better to do 或当成过去的事；其实 'd better 是 had better 的缩写，用在当下提醒，后面千万别加 to；另外课文里的 driving licence（英式拼法）在美式日常是 driver's license。",
+    "speakingPrompt": "请用英文提醒一位总爱拖延或粗心的同事：先推断他“刚才肯定是在走神”，再告诉他“下次最好先检查一遍”。"
+  },
+  "1:131": {
+    "goal": "学会在计划没定死时，自然表达“也许会…/也可能不…/还没拿定主意”。",
+    "points": [
+      {
+        "title": "may / might not：表达“说不定会”和“也许不去”",
+        "explain": "还没拍板的计划，说“可能会”用 may；心里更没底、觉得“弄不好不会发生”时用 might not，语气比 will 柔和留余地得多。",
+        "example": "We may launch next Monday, though we might not have the final sign-off until Tuesday."
+      },
+      {
+        "title": "can't make up our minds / in the end：纠结与最终拍板",
+        "explain": "“拿不定主意”用地道短语 make up one's mind；聊完一堆顾虑后想说“结果到头来还是……”，用 in the end 接住全句，很有故事感。",
+        "example": "We couldn't make up our minds on the restaurant, so in the end we just ordered takeout."
+      },
+      {
+        "title": "look after：表达“照看、负责照顾”",
+        "explain": "不管是照看宠物、照看房子，还是在公司里“负责照顾/跟进某个客户或项目”，都能用 look after。",
+        "example": "Who's going to look after our client inquiries while you're on annual leave?"
+      }
+    ],
+    "keyWords": [
+      "Egypt",
+      "abroad",
+      "worry"
+    ],
+    "keySentenceIndexes": [
+      1,
+      5,
+      12
+    ],
+    "pitfall": "表达“我还没决定”别直译成 I don't decide，地道说法是 I haven't decided yet 或 I can't make up my mind；另外 abroad 前面千万别加 to（直接说 go abroad，不是 go to abroad）。",
+    "speakingPrompt": "请用英文说说你接下来的周末或假期安排：表达“还没拿定主意，可能会去某地，也可能哪里都不去”。"
+  },
+  "1:133": {
+    "goal": "学会在职场同步或日常八卦时，流畅转述别人原话里的事情。",
+    "points": [
+      {
+        "title": "She told me / She said：开口转述别人的话",
+        "explain": "转述别人说过什么，如果顺带说了“告诉了谁”，用 told me / told reporters；没提听众是谁直接说“她说……”就用 said，千万别说出 said me。",
+        "example": "Our manager told me she wanted to pause the campaign for a week."
+      },
+      {
+        "title": "转述过去说的话时，时间顺手往后挪半步",
+        "explain": "别人当时说“我刚拍完、我打算退休、我很累”，你在事后转述时，只要把对应的动作自然换成过去口吻（had just made / was going to / felt），听起来就非常顺。",
+        "example": "He said he was feeling burned out and wasn't going to take on new projects."
+      }
+    ],
+    "keyWords": [
+      "reporter",
+      "sensational",
+      "mink coat"
+    ],
+    "keySentenceIndexes": [
+      13,
+      15,
+      16
+    ],
+    "pitfall": "两个高频错句：一是说出 She said me that...（正确是 She told me 或 She said to me）；二是直接把别人当时的时间原封不动照搬。记住说“她告诉我说她很累”时，用 told me she felt tired 最自然。",
+    "speakingPrompt": "请用英文向同事转述老板或客户刚才在会上的表态：说“他告诉我们他觉得时间太紧，暂时不打算改方案了”。"
+  },
+  "1:135": {
+    "goal": "学会转述别人关于未来安排或犹豫不决的话，并自然引荐他人。",
+    "points": [
+      {
+        "title": "might / couldn't / would：转述别人话里的“可能/不行/将会”",
+        "explain": "当别人原话里用到 may（可能）、can't（不能）、will（将会）时，事后转述只需把它们换成更温和的过去口吻：might、couldn't、would。",
+        "example": "The vendor said they might delay delivery and couldn't guarantee Friday's arrival."
+      },
+      {
+        "title": "Let me introduce ... to you：自然把人介绍给别人",
+        "explain": "饭局或会议开场引荐同事、合作伙伴，最稳妥顺口的一句是 Let me introduce [名字] to you，对方记住名字后就能顺畅聊下去。",
+        "example": "Let me introduce Sarah to you—she'll be leading our design team starting next week."
+      }
+    ],
+    "keyWords": [
+      "future",
+      "get married",
+      "hotel",
+      "latest",
+      "introduce"
+    ],
+    "keySentenceIndexes": [
+      13,
+      15,
+      17
+    ],
+    "pitfall": "中国学习者介绍人时常中式直译成 I introduce you my colleague；记住 introduce 后面要先接被介绍的人，再用 to 引出听者（introduce my colleague to you）。",
+    "speakingPrompt": "请用英文做两件事：先转述一位客户“他说他可能会签合同，但得先问问老板”，或者礼貌地把一位新同事介绍给大家。"
+  },
+  "1:137": {
+    "goal": "学会用“如果发生某事，我就打算…”谈条件、畅想或谈合作前提。",
+    "points": [
+      {
+        "title": "If + 现在动作, ... will ...：把未来条件说清楚",
+        "explain": "表达“如果接下来真的发生这件事，我就会那样做”，记住前半句 if 后面直接用平时的一般说法（If I win / If we finish），后半句再用 will 接后面的打算。",
+        "example": "If we hit our Q3 target, the company will sponsor an off-site retreat."
+      },
+      {
+        "title": "everything depends on...：把“全看情况/取决于……”说地道",
+        "explain": "聊条件聊到最后不想把话说死，用 depend on（取决于/全靠……）收尾，日常和商务谈判都极实用。",
+        "example": "We'd love to join the trip, though everything depends on how busy Friday gets."
+      }
+    ],
+    "keyWords": [
+      "football",
+      "pool",
+      "win",
+      "world",
+      "poor",
+      "depend"
+    ],
+    "keySentenceIndexes": [
+      4,
+      5,
+      15
+    ],
+    "pitfall": "最容易踩的坑是在 if 后面也加上 will（如 If I will win...）；口语里记住“前不加 will 后加 will”，前半句只说 If I win / If you come。另外课文里的 football pools（英国老式足球彩票）现在多说 sports betting 或 lottery。",
+    "speakingPrompt": "请用英文跟朋友或同事谈一个前提条件：例如“如果这个项目按时上线，我们下周就一起去庆祝”。"
+  },
+  "1:139": {
+    "goal": "学会地道接打电话、临时改约报备以及反问确认对方信息。",
+    "points": [
+      {
+        "title": "Is that you...? / Yes, speaking：老外打电话的标准接法",
+        "explain": "电话里确认“是某某吗”不用 Are you...?，而说 Is that...?；自己是接电话的人，直接回 Yes, speaking（或 Speaking）最干脆地道。",
+        "example": "A: Hi, is that Alex from marketing? B: Yes, speaking."
+      },
+      {
+        "title": "by the way / extra work：顺便问一句与加班报备",
+        "explain": "打招呼或汇报完正事，想顺带提另一件小事就用 by the way 过渡；职场说“额外任务/加班活”常说 some extra work。",
+        "example": "Sorry I'll be late tonight—I have some extra work to wrap up. By the way, do we need anything for tomorrow?"
+      },
+      {
+        "title": "..., aren't you? / ..., don't you?：在句尾顺带向对方确认",
+        "explain": "心里大概知道某件事（你是工程师吧？你在那家公司上班对吧？），想找对方核实一下，在句尾加上对应的反问小尾巴（aren't you / don't you / isn't it），礼貌又自然。",
+        "example": "You're flying to Shanghai tomorrow morning, aren't you?"
+      }
+    ],
+    "keyWords": [
+      "extra",
+      "engineer",
+      "overseas",
+      "engineering",
+      "company",
+      "line"
+    ],
+    "keySentenceIndexes": [
+      1,
+      6,
+      15
+    ],
+    "pitfall": "接电话千万别按中文说 I am John 或 Who are you?，那会显得很生硬；自报家门用 This is John / Speaking，问对方是谁用 May I ask who's calling? 或 Is that John?。",
+    "speakingPrompt": "请用英文打一通快速报备电话：先回一句“我就是”，再告诉对方因为临时加班晚点到，最后顺口确认“你就在某某部门对吧？”。"
+  },
+  "1:141": {
+    "goal": "学会用恰当的词描绘经历过的新奇场景和当时尴尬、好笑等心情。",
+    "points": [
+      {
+        "title": "excited / amused / embarrassed：准确形容“我当时什么感受”",
+        "explain": "形容人心里觉得“好兴奋、被逗乐、好尴尬”时，常用 -ed 结尾的词（excited / amused / embarrassed）；如果是说东西或事本身“很滑稽”，才用 funny。",
+        "example": "I was so embarrassed when I realized my mic was unmuted during the joke."
+      },
+      {
+        "title": "get on / opposite / was dressed in：把画面细节说清楚",
+        "explain": "交代坐车过程和座位位置，上车用 get on，面对面坐用 sat opposite...；形容对方当时的穿着打扮，可以说 was dressed in...（穿着……）。",
+        "example": "A client in a sharp grey suit got on the shuttle and sat right opposite me."
+      },
+      {
+        "title": "To make myself..., ...：简洁说明“为了……”",
+        "explain": "直接回答别人“为什么要这么做”，不用从头再讲一遍大句子，直接用 To + 目的（To make myself... / To save time）开口，既利落又符合老外习惯。",
+        "example": "A: Why are you leaving so early? B: To beat the rush-hour traffic."
+      }
+    ],
+    "keyWords": [
+      "excited",
+      "get on",
+      "middle-aged",
+      "opposite",
+      "amused",
+      "embarrassed"
+    ],
+    "keySentenceIndexes": [
+      2,
+      4,
+      14
+    ],
+    "pitfall": "最容易混淆 exciting 和 excited、embarrassing 和 embarrassed：说“我好尴尬”一定要用 I was embarrassed（带 -ed 讲人的感受），如果说 I was embarrassing，意思就变成“我这人很让人尴尬”了；另外课文里的 powder compact（粉饼盒）和 make up her face 略偏老派，现在补妆多说 fix/do her makeup。",
+    "speakingPrompt": "请用英文分享一次让你很尴尬但别人觉得好笑的小经历，用到 embarrassed 和 opposite（或 get on）。"
+  },
+  "1:143": {
+    "goal": "学会描述环境现状和公共规定（“被环绕/被要求/将被处罚”）。",
+    "points": [
+      {
+        "title": "is surrounded by / was covered with：用画面感描绘环境",
+        "explain": "介绍一个地方被树林环绕（is surrounded by）或地面被什么东西盖满（was covered with），把主角放在最前面说“它被……怎么样”，比干巴巴说“有很多……”更有画面感。",
+        "example": "Our new campus is surrounded by green parks, and the lobby is covered with natural wood."
+      },
+      {
+        "title": "have been asked to / will be prosecuted：写清公共提示与规定",
+        "explain": "写告示、发全员通知或转达规则时，通常不用指明是谁发的要求，直接说“访客被要求保持整洁”（Visitors have been asked to...）或“违规者将被处罚”（will be prosecuted），正式又客观。",
+        "example": "All visitors have been asked to sign in at the front desk; unattended bags will be removed."
+      }
+    ],
+    "keyWords": [
+      "surround",
+      "visitor",
+      "tidy",
+      "litter",
+      "rubbish",
+      "cover"
+    ],
+    "keySentenceIndexes": [
+      0,
+      3,
+      10
+    ],
+    "pitfall": "课文里的 rubbish 和 litter basket（废物筐）是典型英式说法，现代日常和北美场合里垃圾多说 trash 或 garbage，垃圾桶多说 trash can 或 bin；另外“被要求做某事”别漏掉中间的 be/been（Visitors are/have been asked to...）。",
+    "speakingPrompt": "请用英文描述一个你喜欢或常去的地方（公园或公司园区），说清楚它“被什么环绕”，以及那里有什么公共规定。"
+  }
+}

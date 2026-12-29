@@ -28,17 +28,18 @@
     <template id="mastery-template">
       <div class="mastery" role="group" aria-label="本课通关进度">
         <button data-lamp="listened" data-target="read" title="播放到 80% 或听到最后一句">
-          👂 听读
+          ① 听读
         </button>
-        <button data-lamp="challenged" data-target="challenge" title="完成本课全部整句闯关">
-          ⌨️ 闯关
+        <button data-lamp="challenged" data-target="challenge" title="完成重点词和核心句两关，或完成全篇逐句">
+          ② 重点闯关
         </button>
         <button data-lamp="spoken" data-target="ai" title="收到外教点评或完成录音对比">
-          🗣️ 开口
+          ③ 开口
         </button>
       </div>
     </template>
     <audio id="player" preload="metadata" playsinline></audio>
+    <audio id="word-player" preload="none" playsinline></audio>
     <script type="module" src="/js/lesson.js"></script>
   </body>
 </html>

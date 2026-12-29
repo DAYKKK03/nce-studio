@@ -13,7 +13,7 @@ import { $, esc, icon, tool, toast } from './studio.js';
 
 const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const tokens = (text) => text.trim().split(/\s+/).filter(clean);
-function shuffled(items) {
+export function shuffled(items) {
   const bag = [...items];
   for (let i = bag.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -22,8 +22,24 @@ function shuffled(items) {
   return bag;
 }
 
-export function challenge(root, lines, { key, replay, stop, exit, finish, visit, verify }) {
-  const saved = verify ? null : state.challenges[key];
+export async function recordAndJudge(target, options) {
+  const clip = await captureAudio(options);
+  try {
+    if (options.signal.aborted) return;
+    return await judgeSentence(
+      target.word || target.en,
+      target.meaning || target.cn,
+      options.signal,
+      { data: clip.wavBase64, format: clip.format },
+      !!target.word
+    );
+  } finally {
+    releaseClip(clip);
+  }
+}
+
+export function challenge(root, lines, { key, replay, stop, exit, finish, visit, verify, focus }) {
+  const saved = verify || focus ? null : state.challenges[key];
   const difficult = () => {
     if (!verify && enqueueReview(line, true)) toast('已加入今日待复习');
   };
@@ -33,7 +49,8 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
     button.setAttribute('aria-pressed', saved);
     button.innerHTML = icon('Star', 15) + (saved ? '已加入难句本' : '加入难句本');
   };
-  let index = saved?.index < lines.length && saved.total === lines.length ? saved.index : 0;
+  let index =
+    focus?.index ?? (saved?.index < lines.length && saved.total === lines.length ? saved.index : 0);
   let typing = matchMedia('(min-width:768px)').matches;
   let line, words, bank, tray, partial, recognition;
   let aiAbort, stopRec, advanceTimer, judging;
@@ -134,8 +151,15 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
     stopSpeech();
     stop();
     if (verify) return verify();
-    challengeProgress(key, ++index, lines.length);
+    index++;
+    if (focus) focus.advance(index);
+    else challengeProgress(key, index, lines.length);
     if (index < lines.length) return show();
+    if (focus) {
+      dispose();
+      finish();
+      return;
+    }
     finish?.();
     endPractice();
     const time = Math.max(1, Math.round((Date.now() - started) / 1000));
@@ -157,17 +181,16 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
       stopNow();
       return;
     }
-    if (judging) return;
+    if (judging || aiAbort) return;
     clearTimeout(advanceTimer);
     advanceTimer = null;
     stop();
     practice();
     const ctrl = (aiAbort = new AbortController());
     const currentLine = line;
-    let clip;
     try {
       $('#feedback', root).textContent = '正在准备麦克风…';
-      clip = await captureAudio({
+      const verdict = await recordAndJudge(currentLine, {
         signal: ctrl.signal,
         onStart(stopFn) {
           if (ctrl.signal.aborted) return;
@@ -185,13 +208,6 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
         },
       });
       if (ctrl.signal.aborted || line !== currentLine) return;
-      judging = true;
-      setSpeakBtn(false, 'AI 判过中…', true);
-      const verdict = await judgeSentence(currentLine.en, currentLine.cn, ctrl.signal, {
-        data: clip.wavBase64,
-        format: clip.format,
-      });
-      if (ctrl.signal.aborted || line !== currentLine) return;
       judging = false;
       aiAbort = null;
       setSpeakBtn(false, 'AI 听音直说');
@@ -205,7 +221,7 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
         draw();
         $('#feedback', root).innerHTML =
           `<span class="match">✓ AI 听音通过！</span>${esc(verdict.tip)}`;
-        toast(`✓ 过关！${verdict.tip}`);
+        if (!focus) toast(`✓ 过关！${verdict.tip}`);
         advanceTimer = setTimeout(() => {
           if (line === currentLine && correct()) submit();
         }, 1400);
@@ -220,9 +236,8 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
       stopRec = null;
       aiAbort = null;
       setSpeakBtn(false, 'AI 听音直说');
-      $('#feedback', root).textContent = e?.message || '语音评判失败，请再说一次或改用打字/拼词块。';
-    } finally {
-      releaseClip(clip);
+      $('#feedback', root).textContent =
+        e?.message || '语音评判失败，请再说一次或改用打字/拼词块。';
     }
   }
   function speak() {
@@ -292,7 +307,7 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
     ).slice(0, 3);
     bank = typing ? words : shuffled([...words, ...distractors]);
     const pct = Math.round(((index + 1) / lines.length) * 100);
-    root.innerHTML = `<div class="challenge">
+    root.innerHTML = `<div class="challenge" data-sentence="${line.sentenceIndex}">
       <div class="row"><span class="kicker">SENTENCE ${index + 1} / ${lines.length} · ${pct}%</span>
         <button ${verify ? 'hidden' : ''} class="pill" id="save-prompt" aria-pressed="${starred(line.id)}">${icon('Star', 15)} 加入难句本</button></div>
       <div class="strip"><i style="width:${pct}%"></i></div>

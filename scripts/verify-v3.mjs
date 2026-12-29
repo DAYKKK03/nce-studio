@@ -196,6 +196,7 @@ async function verify(width) {
     const lines = await p.locator('#stream .en').allTextContents();
     assert(lines.length);
     await p.click(lamp('challenged'));
+    await p.click('#toggle-full');
     if (mobile) await p.click('#switch-method');
     for (const line of lines) {
       await p.fill('#type', line);
@@ -303,6 +304,10 @@ async function verify(width) {
     );
     await click('#agent-apply');
     await a.waitForSelector('.note-body h2:has-text("买肉时怎么问")');
+    await click('[data-mode=read]');
+    await a.waitForSelector('#guide-note:has-text("买肉时怎么问")');
+    await click('#guide-note');
+    await a.waitForSelector('.note-body h2:has-text("买肉时怎么问")');
     await go();
     await a.waitForSelector('progress[value="1"]');
     assert.match(await a.getAttribute('.stage-card .primary', 'href'), /lesson=3/);
@@ -362,6 +367,24 @@ async function verify(width) {
       )
     );
     await b.click('#agent-apply');
+    await b.evaluate((key) => {
+      const local = JSON.parse(localStorage.getItem(key));
+      local.aiGuides['2:1'] = {
+        goal: '讲一件小事',
+        points: [
+          { title: '起因', explain: '何时出发', example: 'Last week I went to the theatre.' },
+          { title: '结果', explain: '说出结果', example: 'I could not hear the actors.' },
+        ],
+        keyWords: ['private', 'conversation', 'theatre'],
+        keySentenceIndexes: [0, 7],
+        pitfall: '注意时间',
+        speakingPrompt: '聊聊你上周的经历',
+        updatedAt: Date.now(),
+      };
+      localStorage.setItem(key, JSON.stringify(local));
+    }, key);
+    await b.reload();
+    await b.waitForSelector('.stage-card');
     await go(3);
     await a.waitForSelector('.mastery');
     await a.locator('#stream .copy').last().click();
@@ -391,7 +414,8 @@ async function verify(width) {
     await click('#sync-now');
     await a.waitForSelector('#sync-note:has-text("已同步")');
     const merged = await state(a);
-    for (const field of ['plan', 'mastery', 'customNotes', 'reviewQueue']) {
+    assert.equal(merged.aiGuides['2:1'].goal, '讲一件小事');
+    for (const field of ['plan', 'mastery', 'customNotes', 'reviewQueue', 'aiGuides']) {
       assert.deepEqual(merged[field], row.payload[field]);
       assert.deepEqual(merged[field], (await state(b))[field]);
     }
@@ -444,11 +468,12 @@ async function verify(width) {
       buffer: Buffer.from(backup),
     });
     await c.waitForSelector('.coach-note');
-    for (const field of ['plan', 'mastery', 'customNotes', 'reviewQueue'])
+    for (const field of ['plan', 'mastery', 'customNotes', 'reviewQueue', 'aiGuides'])
       assert.deepEqual((await state(c))[field], merged[field]);
     await c.evaluate((key) => {
       const old = JSON.parse(localStorage.getItem(key));
-      for (const field of ['mastery', 'plan', 'customNotes', 'reviewQueue']) delete old[field];
+      for (const field of ['mastery', 'plan', 'customNotes', 'reviewQueue', 'aiGuides'])
+        delete old[field];
       for (const i of [1, 3, 5, 7, 9, 11])
         old.completed_lessons['1:' + i] = { completedAt: new Date().toISOString() };
       old.last_session = null;

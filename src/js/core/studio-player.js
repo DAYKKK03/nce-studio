@@ -53,7 +53,13 @@ export class StudioPlayer {
     this.pause();
     this.lesson = lesson;
     this.startAt = start;
-    this.audio.src = mediaUrl(lesson);
+    const url = mediaUrl(lesson);
+    // Keep the same response mode when a new service worker claims a partially
+    // loaded track. External media hosts may not expose CORS headers.
+    if (new URL(url, location.href).origin === location.origin)
+      this.audio.crossOrigin = 'anonymous';
+    else this.audio.removeAttribute('crossorigin');
+    this.audio.src = url;
     // A first direct visit can load before the service worker has claimed this page.
     if (
       import.meta.env.PROD &&
