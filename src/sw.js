@@ -23,6 +23,20 @@ self.addEventListener('activate', (e) =>
   )
 );
 
+async function networkFirst(req, path) {
+  const shell = await caches.open(staticCache);
+  try {
+    const fresh = await fetch(req, { cache: 'no-cache' });
+    if (fresh.ok && fresh.status === 200) {
+      shell.put(path || 'index.html', fresh.clone()).catch(() => {});
+      return fresh;
+    }
+  } catch {
+    /* Offline fallback below. */
+  }
+  return (await shell.match(path || 'index.html')) || fetch(req);
+}
+
 async function asset(req, path) {
   const shell = await caches.open(staticCache);
   const cached = await shell.match(path || 'index.html');
@@ -73,6 +87,10 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(scope)) return;
   const path = req.url.slice(scope.length).split('?')[0];
-  if (!path || SHELL.includes(path) || /^(?:NCE[1-4]|words|fonts)\//.test(path))
+  if (!path || path.endsWith('.html') || req.mode === 'navigate') {
+    e.respondWith(networkFirst(req, path));
+    return;
+  }
+  if (SHELL.includes(path) || /^(?:NCE[1-4]|words|fonts|guides)\//.test(path))
     e.respondWith(asset(req, path));
 });

@@ -12,6 +12,13 @@ async function json(path) {
   if (!response.ok) throw new Error('未能读取本课资料');
   return response.json();
 }
+export function prefetchBook1Guide() {
+  curated ??= json('guides/nce1.json').catch(() => {
+    curated = null;
+    return {};
+  });
+  return curated;
+}
 export function wordBook(book) {
   if (!books.has(book)) {
     books.set(
@@ -182,8 +189,7 @@ export async function loadLessonGuide(lesson, sentences, lessonWords) {
   const vocabulary = words.map((w) => resolveWord(w, lesson.book));
   let entry;
   if (lesson.book === 1) {
-    curated ??= json('guides/nce1.json').catch(() => ({}));
-    entry = (await curated)[key];
+    entry = (await prefetchBook1Guide())[key];
   }
   const saved = guideContent(state.aiGuides[key]);
   const ai = aligned(saved, sentences, vocabulary) ? saved : null;

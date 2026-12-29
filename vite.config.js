@@ -112,7 +112,7 @@ export default defineConfig({
           'manifest.webmanifest',
           'static/data.json',
           'guides/nce1.json',
-          ...[1, 2, 3, 4].map((book) => 'words/nce' + book + '.json'),
+          'words/nce1.json',
           'default.md'
         );
         fs.writeFileSync(

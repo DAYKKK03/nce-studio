@@ -27,7 +27,12 @@ import {
 } from './ui/studio.js';
 import { audioDock } from './ui/audio-dock.js';
 import { focusChallenge } from './ui/focus-challenge.js';
-import { lessonVocabulary, loadLessonGuide, refineGuide } from './data/lesson-guides.js';
+import {
+  lessonVocabulary,
+  loadLessonGuide,
+  prefetchBook1Guide,
+  refineGuide,
+} from './data/lesson-guides.js';
 import { guideCard } from './ui/guide-card.js';
 import { lamps, nextLesson } from './utils/study-plan.js';
 import { LessonNotes } from './ui/lesson-notes.js';
@@ -50,6 +55,7 @@ async function init() {
   const [{ subtitle, sentences, intro }, vocabulary] = await Promise.all([
     readLesson(lesson),
     lessonVocabulary(lesson).catch(() => []),
+    book === 1 ? prefetchBook1Guide() : Promise.resolve(),
   ]);
   let guide = await loadLessonGuide(lesson, sentences, vocabulary);
   document.title = `L${lessonId} ${title} · NCE Studio`;
@@ -386,8 +392,9 @@ async function init() {
     },
     restore: bindLesson,
   });
-  if (start || new URLSearchParams(location.search).has('sentence'))
-    requestAnimationFrame(() => focusRow(start, false));
+  // Always open at the top so the Focus Guide Card and 3 mastery lamps are immediately visible;
+  // player.select(start) already prepares playback at the exact saved sentence.
+  window.scrollTo(0, 0);
 }
 init().catch((e) => {
   main.innerHTML = `<p class="studio-page">${esc(e.message)} · <a href="index.html">返回学习</a></p>`;
