@@ -128,3 +128,39 @@ export async function feedback(prompt, scene, signal, audio = null) {
     throw new Error('回复格式不完整，请重试，或复制给 ChatGPT 点评。');
   }
 }
+
+export async function judgeSentence(targetEn, targetCn, signal, audio) {
+  const config = aiConfig();
+  const prompt = [
+    '你是宽容、鼓励式的英语口语考官。学习者正在做整句口语闯关。',
+    `目标英语句子：${JSON.stringify(targetEn)}`,
+    targetCn ? `中文意思：${JSON.stringify(targetCn)}` : '',
+    '请直接听学习者的这段原声录音，判断他是否已经正确说出了目标句子的意思。允许正常中国口音、轻微连读或个别尾音不够清晰；只有明显漏掉关键词、说错意思、或只说了一小半时才判不通过。',
+    '只返回以下 JSON，不加 Markdown：{"pass":true,"heard":"你听到的英文","tip":"一句简短中文鼓励或发音小贴士（不超过25字）"}',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const text = await askAI(prompt, signal, config, audio);
+  try {
+    const data = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    if (typeof data.pass !== 'boolean') throw new Error();
+    const heard = typeof data.heard === 'string' && data.heard.trim() ? data.heard.trim() : targetEn;
+    const tip =
+      typeof data.tip === 'string' && data.tip.trim()
+        ? data.tip.trim()
+        : data.pass
+          ? '发音清晰，过关！'
+          : '再听一遍原音，重点把关键词说清楚。';
+    for (const field of [heard, tip]) {
+      if (
+        field.includes(config.apiKey) ||
+        /data:audio\/|UklGR[A-Za-z0-9+/]{32}|blob:https?:/i.test(field) ||
+        (audio?.data && field.includes(audio.data.slice(0, 64)))
+      )
+        throw new Error();
+    }
+    return { pass: data.pass, heard, tip };
+  } catch {
+    throw new Error('AI 评判格式异常，请再说一次。');
+  }
+}

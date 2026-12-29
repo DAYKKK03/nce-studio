@@ -7,6 +7,8 @@ import {
   star,
   starred,
 } from '../utils/study-state.js';
+import { captureAudio, releaseClip } from '../core/audio-capture.js';
+import { aiConfig, judgeSentence } from '../utils/ai-client.js';
 import { $, esc, icon, tool, toast } from './studio.js';
 
 const clean = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -34,15 +36,30 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
   let index = saved?.index < lines.length && saved.total === lines.length ? saved.index : 0;
   let typing = matchMedia('(min-width:768px)').matches;
   let line, words, bank, tray, partial, recognition;
+  let aiAbort, stopRec, advanceTimer, judging;
   let started = Date.now();
   const events = new AbortController();
+  const hasAI = () => !!aiConfig().apiKey;
+  const setSpeakBtn = (pressed, label, disabled = false) => {
+    const btn = $('#speak', root);
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(pressed));
+    btn.disabled = disabled;
+    btn.innerHTML = `<i>${icon(pressed ? 'Square' : 'Mic', 23)}</i>${esc(label)}`;
+  };
   const correct = () =>
     tray.length === words.length && words.every((w, i) => clean(w) === clean(bank[tray[i]]));
   const stopSpeech = () => {
+    clearTimeout(advanceTimer);
+    advanceTimer = null;
     const rec = recognition;
     recognition = null;
     rec?.abort();
-    $('#speak', root)?.setAttribute('aria-pressed', 'false');
+    stopRec = null;
+    judging = false;
+    aiAbort?.abort();
+    aiAbort = null;
+    setSpeakBtn(false, hasAI() ? 'AI 听音直说' : '语音直说');
   };
   const dispose = () => {
     events.abort();
@@ -133,7 +150,83 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
     };
     $('#leave', root).onclick = exit;
   }
+  async function speakWithAI() {
+    if (stopRec) {
+      const stopNow = stopRec;
+      stopRec = null;
+      stopNow();
+      return;
+    }
+    if (judging) return;
+    clearTimeout(advanceTimer);
+    advanceTimer = null;
+    stop();
+    practice();
+    const ctrl = (aiAbort = new AbortController());
+    const currentLine = line;
+    let clip;
+    try {
+      $('#feedback', root).textContent = '正在准备麦克风…';
+      clip = await captureAudio({
+        signal: ctrl.signal,
+        onStart(stopFn) {
+          if (ctrl.signal.aborted) return;
+          stopRec = stopFn;
+          setSpeakBtn(true, '停止并判过');
+          $('#feedback', root).textContent = '正在录音，说完点一下按钮让 AI 听音判过…';
+        },
+        onStop() {
+          stopRec = null;
+          if (!ctrl.signal.aborted) {
+            judging = true;
+            setSpeakBtn(false, 'AI 判过中…', true);
+            $('#feedback', root).textContent = '✨ AI 正在听你的原声评判…';
+          }
+        },
+      });
+      if (ctrl.signal.aborted || line !== currentLine) return;
+      judging = true;
+      setSpeakBtn(false, 'AI 判过中…', true);
+      const verdict = await judgeSentence(currentLine.en, currentLine.cn, ctrl.signal, {
+        data: clip.wavBase64,
+        format: clip.format,
+      });
+      if (ctrl.signal.aborted || line !== currentLine) return;
+      judging = false;
+      aiAbort = null;
+      setSpeakBtn(false, 'AI 听音直说');
+      if (verdict.pass) {
+        tray = [];
+        partial = '';
+        for (const w of words) {
+          const idx = bank.findIndex((b, i) => clean(b) === clean(w) && !tray.includes(i));
+          if (idx >= 0) tray.push(idx);
+        }
+        draw();
+        $('#feedback', root).innerHTML =
+          `<span class="match">✓ AI 听音通过！</span>${esc(verdict.tip)}`;
+        toast(`✓ 过关！${verdict.tip}`);
+        advanceTimer = setTimeout(() => {
+          if (line === currentLine && correct()) submit();
+        }, 1400);
+      } else {
+        difficult();
+        $('#feedback', root).innerHTML =
+          `<span class="miss">还没过关</span> · 听到：${esc(verdict.heard)} · ${esc(verdict.tip)}`;
+      }
+    } catch (e) {
+      if (ctrl.signal.aborted || e?.name === 'AbortError') return;
+      judging = false;
+      stopRec = null;
+      aiAbort = null;
+      setSpeakBtn(false, 'AI 听音直说');
+      $('#feedback', root).textContent = e?.message || '语音评判失败，请再说一次或改用打字/拼词块。';
+    } finally {
+      releaseClip(clip);
+    }
+  }
   function speak() {
+    if (hasAI()) return speakWithAI();
     if (recognition) return stopSpeech();
     const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognizer) return toast('此浏览器暂不支持语音识别，可以切换打字或拼词块。');
@@ -211,7 +304,7 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
       <div id="feedback" role="status"></div>
       ${typing ? '<p class="hints"><kbd>Tab</kbd> 提示下一个字母　<kbd>Enter</kbd> 提交</p>' : ''}
       <div class="challenge-tools row">${tool('reset', '重新拼句', 'RotateCcw')}
-      <button id="speak" aria-pressed="false"><i>${icon('Mic', 23)}</i>语音直说</button>
+      <button id="speak" aria-pressed="false"><i>${icon('Mic', 23)}</i>${hasAI() ? 'AI 听音直说' : '语音直说'}</button>
       ${tool('submit', '提交并继续', 'Check')}</div></div>`;
     $('#switch-method', root).onclick = () => {
       typing = !typing;
