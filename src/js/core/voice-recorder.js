@@ -1,7 +1,7 @@
 import { $, icon, tool, toast } from '../ui/studio.js';
 import { practice, endPractice } from '../utils/study-state.js';
 
-export function recorder(player, button, bar) {
+export function recorder(player, button, bar, onRecording) {
   let stream,
     recording,
     timer,
@@ -37,6 +37,7 @@ export function recorder(player, button, bar) {
       <button id="native">${icon('Volume2', 16)} 听原音对比</button>
       <button id="redo">${icon('RotateCcw', 15)} 重录</button>${tool('dismiss', '关闭', 'X')}`;
     bar.hidden = false;
+    onRecording();
     $('#mine').onclick = () => {
       player.pause();
       clip.currentTime = 0;

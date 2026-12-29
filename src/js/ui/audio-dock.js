@@ -3,7 +3,7 @@ import { prefer, state } from '../utils/study-state.js';
 import { recorder } from '../core/voice-recorder.js';
 import { $, icon, tool, toast } from './studio.js';
 
-export function audioDock(player, go) {
+export function audioDock(player, go, onRecording) {
   const dock = $('#dock'),
     audio = player.audio;
   dock.innerHTML = `<div id="compare" hidden></div><div class="wave-row"><time id="elapsed"></time>
@@ -16,7 +16,7 @@ export function audioDock(player, go) {
     <div class="inline"><button class="pill" id="shadow" title="每句结束后停顿 1.2 倍句长">跟读<span>1.2x</span></button>
     <button class="pill" id="ab" aria-label="A-B 复读">A-B<span>复读</span></button>
     <button class="pill" id="record" aria-label="录音对比">${icon('Mic', 16)}<span>录音对比</span></button></div></div>`;
-  const voice = recorder(player, $('#record'), $('#compare'));
+  const voice = recorder(player, $('#record'), $('#compare'), onRecording);
   const current = () => player.lines[player.index];
   let point, playing, lastTime;
   const seek = $('#seek'),

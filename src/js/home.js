@@ -1,7 +1,9 @@
 import { reviewCard } from './ui/review-deck.js';
 import { mountRadio } from './ui/commute-radio.js';
 import { catalog, formatTime, keyOf, lessonUrl } from './data/catalog.js';
-import { state, minutes } from './utils/study-state.js';
+import { currentPlan, nextLesson } from './utils/study-plan.js';
+import { agentModal } from './ui/agent-modal.js';
+import { state, minutes, dueItems } from './utils/study-state.js';
 import { mount, $, esc, books, icon } from './ui/studio.js';
 
 mount('index');
@@ -17,20 +19,54 @@ function relative(stamp) {
         ? Math.floor(elapsed / 60) + ' 小时前'
         : Math.floor(elapsed / 1440) + ' 天前';
 }
+function coachSummary(coachNote, nextAction) {
+  if (!coachNote && !nextAction) return '';
+  const label = '🧭 教练评语';
+  const message = `${esc(coachNote)}${nextAction ? `<p>${esc(nextAction)}</p>` : ''}`;
+  return coachNote.length + nextAction.length > 96
+    ? `<details class="coach-note"><summary>${label} · 展开查看</summary>${message}</details>`
+    : `<div class="coach-note"><strong>${label}</strong> ${message}</div>`;
+}
+function stageCard(plan, current) {
+  const { stageTitle, goal, lessonKeys, coachNote, nextAction } = plan;
+  const count = lessonKeys.filter((key) => state.completed_lessons[key]).length;
+  const due = dueItems().length;
+  const last = state.last_session;
+  const resuming =
+    last && keyOf(last) === keyOf(current) && !state.completed_lessons[keyOf(current)];
+  const idx = resuming ? last.sentenceIndex : state.progress[keyOf(current)]?.sentenceIndex;
+  const position =
+    resuming && due < 4
+      ? `<small>${relative(last.updatedAt)}在 ${esc(last.deviceLabel)} 学到第 ${idx + 1} 句</small>`
+      : '';
+  const target = due >= 4 ? 'saved.html?mode=review' : lessonUrl(current, idx);
+  const action =
+    due >= 4
+      ? `先清 ${due} 句到期复习 · 约 5 min`
+      : `${idx != null ? '继续' : '下一步'}：L${String(current.lessonId).padStart(2, '0')} ${esc(current.title)} · 约 15 min`;
+  return `<section class="resume stage-card surface" aria-label="当前阶段主线">
+    <div class="ring" style="--progress:${Math.min(100, minutes() * 4)}%"><div><small>今日</small><span><b>${minutes()}</b>/25</span><small>min</small></div></div>
+    <div class="resume-info"><div class="kicker">🧭 当前阶段</div>
+      <h1>${esc(stageTitle)}</h1><p>${esc(goal)}</p>
+      <div class="stage-progress"><progress max="${lessonKeys.length}" value="${count}" aria-label="阶段进度"></progress>已通关 ${count} / ${lessonKeys.length} 课</div>
+    </div>
+    <div class="stage-next"><a class="primary" href="${target}">${icon(due >= 4 ? 'RotateCw' : 'Play', 16)} <span>${action}</span></a>${position}</div>
+    ${coachSummary(coachNote, nextAction)}
+    <div class="agent-actions">
+      <button data-agent="export"><span>📤</span> 导出学情给 Agent</button>
+      <button data-agent="import"><span>📥</span> 导入 Agent 反馈</button>
+      <button data-agent="diagnose"><span>✨</span> 站内 AI 诊断</button>
+    </div>
+  </section>`;
+}
 function render() {
   if (!list) return;
-  const session = state.last_session;
-  const resume = list.find((l) => session && keyOf(l) === keyOf(session));
-  const current = resume || list.find((l) => l.book === 1 && l.lessonId === 49);
+  const plan = currentPlan(state);
+  const current = nextLesson(list, state, plan);
   const book = selected || current.book;
   const lessons = list.filter((l) => l.book === book);
   const count = lessons.filter((l) => state.completed_lessons[keyOf(l)]).length;
-  root.innerHTML = `<section class="resume surface">
-    <div class="ring" style="--progress:${Math.min(100, minutes() * 4)}%"><div><small>今日</small><span><b>${minutes()}</b>/25</span><small>min</small></div></div>
-    <div class="resume-info"><div class="kicker">BOOK ${current.book} · LESSON ${current.lessonId}</div>
-    <h1>${resume ? `${relative(session.updatedAt)}在 ${esc(session.deviceLabel)} 学到第 ${session.sentenceIndex + 1} 句` : '从一段日常对话开始'}</h1></div>
-    <a class="primary" href="${lessonUrl(current, session?.sentenceIndex || 0)}">${icon('Play', 16)} ${resume ? '继续' : '开始'} · L${current.lessonId} ${esc(current.title)}</a>
-    </section>
+  root.innerHTML = `${stageCard(plan, current)}
     ${reviewCard()}
     <div class="row directory">${books(book)}<small>已学完 ${count} / ${lessons.length} 课</small></div>
     <div class="lesson-grid">${lessons
@@ -58,6 +94,8 @@ function readBook() {
   render();
 }
 root.onclick = (e) => {
+  const action = e.target.closest('[data-agent]')?.dataset.agent;
+  if (action) return agentModal(list, nextLesson(list, state), action);
   const btn = e.target.closest('[data-book]');
   if (!btn) return;
   history.pushState(null, '', 'book.html?book=' + btn.dataset.book);

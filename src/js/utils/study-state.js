@@ -1,6 +1,7 @@
 import { Storage } from './storage.js';
 
 import { migrateQueue, validReview, validLine, schedule, rated } from './review.js';
+import { lamps, validLessonKey, planFields, currentPlan } from './study-plan.js';
 import { keyOf } from '../data/catalog.js';
 const KEY = 'nce.studio.v1';
 const defaults = { theme: 'light', languageMode: 'both', speed: 1, playMode: 'normal' };
@@ -26,6 +27,9 @@ function blank() {
     progress: {},
     challenges: {},
     reviewQueue: {},
+    mastery: {},
+    plan: null,
+    customNotes: {},
   };
 }
 // All three persistence boundaries use the same study-only schema.
@@ -34,7 +38,7 @@ export function studySnapshot(data = state) {
   const picked = Object.fromEntries(fields.map((key) => [key, data[key]]));
   return JSON.parse(
     JSON.stringify(picked, (key, val) =>
-      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|access_token|secret|input_audio|wavBase64|audio|clip|blob|objectURL)$/i.test(
+      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|(?:access|refresh|id)?[_-]?token|nce\.supabase|secret|input_audio|wavBase64|audio|clip|blob|objectURL)$/i.test(
         key
       )
         ? undefined
@@ -80,12 +84,14 @@ export const minutes = () => Math.floor((state.daily_study_logs[today()] || 0) /
 export const starred = (id) => state.saved_sentences.some((x) => x.id === id);
 function save(reason = 'change') {
   document.documentElement.dataset.theme = state.preferences.theme;
-  if (!Storage.set(KEY, studySnapshot())) window.dispatchEvent(new Event('storage-full'));
+  const saved = Storage.set(KEY, studySnapshot());
+  if (!saved) window.dispatchEvent(new Event('storage-full'));
   window.dispatchEvent(new CustomEvent('study-change', { detail: reason }));
+  return saved;
 }
 function change(reason) {
   state.updated_at = now();
-  save(reason);
+  return save(reason);
 }
 export function prefer(patch) {
   Object.assign(state.preferences, patch);
@@ -108,6 +114,45 @@ export function challengeProgress(key, index, total) {
   state.challenges[key] = { index, total, updatedAt: now() };
   change('challenge');
 }
+function cleared(record) {
+  return lamps.every((lamp) => record[lamp]);
+}
+export function markMastery(key, lamp) {
+  if (!validLessonKey(key) || !lamps.includes(lamp) || state.mastery[key]?.[lamp])
+    return { allCleared: false };
+  const record = (state.mastery[key] ||= {});
+  record[lamp] = true;
+  record.updatedAt = Date.now();
+  const allCleared = cleared(record);
+  if (allCleared && !state.completed_lessons[key]) complete(key);
+  else change('mastery');
+  return { allCleared };
+}
+
+export function applyFeedback({ plan, coachNote, notes, focusSentences }, source) {
+  const updatedAt = Date.now();
+  if (plan || coachNote) {
+    const base = plan || currentPlan(state);
+    state.plan = {
+      ...base,
+      coachNote: coachNote || '',
+      source: !plan && base.source === 'builtin' ? 'coach' : source,
+      updatedAt,
+    };
+  }
+  for (const [key, markdown] of Object.entries(notes))
+    state.customNotes[key] = { markdown, source, updatedAt };
+  const stamp = new Date(updatedAt).toISOString();
+  for (const line of focusSentences) {
+    const existing = state.reviewQueue[line.id];
+    state.reviewQueue[line.id] =
+      existing && !existing.removedAt
+        ? { ...existing, nextReviewAt: stamp, updatedAt: stamp }
+        : schedule(line, stamp);
+  }
+  return change('agent');
+}
+
 export function complete(key, done = true) {
   if (done) state.completed_lessons[key] = { completedAt: now() };
   else {
@@ -164,6 +209,38 @@ function union(a, b, field) {
   }
   return result;
 }
+function mergeLearning(result, src) {
+  const validStamp = (item) =>
+    Number.isSafeInteger(item?.updatedAt) &&
+    item.updatedAt >= 0 &&
+    item.updatedAt <= 8640000000000000;
+  const source = (item) => (typeof item.source === 'string' ? item.source : 'agent');
+  for (const [key, record] of Object.entries(src.mastery || {})) {
+    if (!validLessonKey(key) || !validStamp(record)) continue;
+    const target = (result.mastery[key] ||= { updatedAt: 0 });
+    for (const lamp of lamps) if (record[lamp] === true) target[lamp] = true;
+    target.updatedAt = Math.max(target.updatedAt, record.updatedAt);
+  }
+  const plan = src.plan;
+  if (validStamp(plan) && plan.updatedAt > (result.plan?.updatedAt ?? -1)) {
+    result.plan = {
+      ...planFields(plan),
+      coachNote: typeof plan.coachNote === 'string' ? plan.coachNote : '',
+      source: source(plan),
+      updatedAt: plan.updatedAt,
+    };
+  }
+  for (const [key, note] of Object.entries(src.customNotes || {})) {
+    if (!validLessonKey(key) || !validStamp(note) || typeof note.markdown !== 'string') continue;
+    if (note.updatedAt > (result.customNotes[key]?.updatedAt ?? -1))
+      result.customNotes[key] = {
+        markdown: note.markdown,
+        source: source(note),
+        updatedAt: note.updatedAt,
+      };
+  }
+}
+
 // A removal beats older copies even when a second device reconnects later.
 export function merge(local, remote) {
   if (remote == null) return local;
@@ -200,6 +277,7 @@ export function merge(local, remote) {
   for (const field of ['progress', 'challenges'])
     result[field] = union(local[field], remote[field], 'updatedAt');
   for (const src of [local, remote]) {
+    mergeLearning(result, src);
     for (const [id, stamp] of Object.entries(src.removed || {})) {
       if (/^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(id) && stamp > (result.removed[id] || ''))
         result.removed[id] = stamp;
@@ -218,6 +296,12 @@ export function merge(local, remote) {
   const done = union(local.completed_lessons, remote.completed_lessons, 'completedAt');
   for (const [key, item] of Object.entries(done)) {
     if (item?.completedAt > (result.removed[key] || '')) result.completed_lessons[key] = item;
+  }
+  // Two devices may have lit different lamps while offline. Respect later manual undo.
+  for (const [key, record] of Object.entries(result.mastery)) {
+    if (!cleared(record) || result.completed_lessons[key]) continue;
+    const completedAt = new Date(record.updatedAt).toISOString();
+    if (completedAt > (result.removed[key] || '')) result.completed_lessons[key] = { completedAt };
   }
   const asMap = (list) => Object.fromEntries(list.map((item) => [item.id, item]));
   result.saved_sentences = Object.values(

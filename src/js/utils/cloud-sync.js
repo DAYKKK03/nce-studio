@@ -117,6 +117,7 @@ export async function initSync() {
 }
 window.addEventListener('study-change', (e) => {
   if (!user || ['remote', 'tab'].includes(e.detail)) return;
+  if (e.detail === 'agent') return syncNow();
   if (e.detail === 'time' && timer) return;
   clearTimeout(timer);
   timer = setTimeout(

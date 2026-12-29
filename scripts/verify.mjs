@@ -1,4 +1,7 @@
 // Run against a live Vite server, using local Chrome with synthetic microphone input.
+/* global player */ // Named <audio id="player"> in the page.waitForFunction callbacks.
+import { log } from 'node:console';
+import process from 'node:process';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
@@ -75,6 +78,13 @@ async function verify(mobile) {
   await el('.resume').waitFor();
   assert.equal(await el('html').getAttribute('data-theme'), 'dark');
   await click('#theme');
+  // V3 starts at L01 and resumes an unfinished lesson across visits.
+  assert.match(await el('.resume .primary').innerText(), /L01/);
+  await click('.lesson-link[href$="lesson=49"]');
+  await el('.active .copy').waitFor();
+  await goto('');
+  await el('.resume').waitFor();
+  assert.match(await el('.resume .primary').innerText(), /继续.*L49/);
   await click('.resume .primary');
   await el('.active .copy').waitFor();
   await wait(() => document.querySelector('#player').readyState >= 1);
@@ -90,7 +100,7 @@ async function verify(mobile) {
     assert.equal(await el('#rail-list a').count(), 96);
     await click('[data-book="1"]');
   }
-  console.log(width, 'L49', await audio());
+  log(width, 'L49', await audio());
   assert(Math.abs((await audio()).d - 82.312) < 0.3);
   await shot('lesson');
   await click('[data-language="en"]');
@@ -141,7 +151,7 @@ async function verify(mobile) {
   await wait(() => !player.paused && player.currentTime >= 20.64);
   const elapsed = Date.now() - gap;
   assert(Math.abs(elapsed - 5916) < 450, 'shadow gap ' + elapsed);
-  console.log(width, 'AB repeat + single repeat + gap', elapsed);
+  log(width, 'AB repeat + single repeat + gap', elapsed);
   await click('#shadow');
   await click('#play');
   await click('#record');
@@ -236,7 +246,8 @@ async function verify(mobile) {
   await el('#replay-0').waitFor();
   await goto('');
   await el('.resume').waitFor();
-  assert.match(await el('.resume .primary').innerText(), /继续/);
+  assert.match(await el('.resume .primary').innerText(), /L01/);
+  assert.equal(await el('.lesson-link[href*="lesson=49"] .done').count(), 1);
   await shot('resume');
   await goto(lesson + '&sentence=5');
   await el('[data-index="5"].active').waitFor();
@@ -298,15 +309,15 @@ async function verify(mobile) {
     await click('#play');
     await wait(() => !player.paused && player.currentTime > 15.8);
     await context.setOffline(false);
-    console.log(width, 'cached offline reload and playback OK');
+    log(width, 'cached offline reload and playback OK');
   }
-  console.log(width, 'passed');
+  log(width, 'passed');
   await context.close();
 }
 try {
   await Promise.all([verify(false), verify(true)]);
   assert.deepEqual(errors, []);
-  console.log('PASS, no console errors, page exceptions or HTTP errors');
+  log('PASS, no console errors, page exceptions or HTTP errors');
 } finally {
   if (errors.length) console.error(errors);
   await browser.close();

@@ -166,7 +166,7 @@ async function copyPrompt(text) {
   }
 }
 
-export function aiCoach(root, lesson, lines) {
+export function aiCoach(root, lesson, lines, onFeedback) {
   const { examples, prompts } = lessonContext(lesson, lines);
   const opening = examples.find((l) => /\?/.test(l.en)) || examples[0];
   const turns = [];
@@ -311,6 +311,7 @@ export function aiCoach(root, lesson, lines) {
         id: keyOf(lesson) + ':ai-' + (crypto.randomUUID?.() || Date.now()),
       };
     }
+    onFeedback();
     render(true);
     if (scene && autoRead) speak(reply.reply);
   }

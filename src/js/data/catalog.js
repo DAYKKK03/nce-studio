@@ -43,8 +43,8 @@ export function requestedLesson(all) {
   );
 }
 
-export async function readLesson(lesson) {
-  const response = await fetch(mediaUrl(lesson, 'lrc'));
+export async function readLesson(lesson, signal) {
+  const response = await fetch(mediaUrl(lesson, 'lrc'), { signal });
   if (!response.ok) throw new Error('暂时无法加载课文，请检查网络或媒体路径。');
   const { items } = LRCParser.parse(await response.text());
   if (!items.length) throw new Error('这课还没有可用的字幕。');

@@ -9,10 +9,11 @@ import {
   keyOf,
   lessonUrl,
 } from './data/catalog.js';
-import { state, complete, prefer, visit, star, starred } from './utils/study-state.js';
+import { state, complete, markMastery, prefer, visit, star, starred } from './utils/study-state.js';
 import { StudioPlayer } from './core/studio-player.js';
 import {
   mount,
+  toast,
   $,
   esc,
   icon,
@@ -56,7 +57,7 @@ async function init() {
   const player = new StudioPlayer($('#player'));
   player.lines = sentences;
   player.load(lesson, sentences[start].start);
-  const notes = new LessonNotes(`NCE${book}/${filename}`);
+  const notes = new LessonNotes(lesson, all);
   const words = new LessonWords(
     'NCE' + book,
     filename
@@ -89,7 +90,7 @@ async function init() {
       <section id="read" class="column">
         <div class="row headline"><div><div class="kicker">BOOK ${book} · LESSON ${lessonId}</div>
           <h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><button class="pill" id="complete"></button></div>
-        <details id="intro"><summary>开场与问题</summary>${intro.map((l, i) => `<button data-intro="${i}"><span class="en">${esc(l.en)}</span><span class="cn">${esc(l.cn)}</span></button>`).join('')}</details>
+        <div class="lesson-extra"><details id="intro"><summary>开场与问题</summary>${intro.map((l, i) => `<button data-intro="${i}"><span class="en">${esc(l.en)}</span><span class="cn">${esc(l.cn)}</span></button>`).join('')}</details><button id="lesson-export">📤 导出本课</button></div>
         <div id="stream">${sentences
           .map(
             (line, i) => `<article class="sentence" data-index="${i}">
@@ -116,7 +117,29 @@ async function init() {
       ${tabs('index')}
     </div>`;
   const rows = [...document.querySelectorAll('.sentence')];
-  const dock = audioDock(player, go);
+  $('.headline').after($('#mastery-template').content.cloneNode(true));
+  const lampButtons = document.querySelectorAll('[data-lamp]');
+  function light(lamp) {
+    if (markMastery(key, lamp).allCleared) toast('🎉 三灯全亮！本课已达标通关，可以进入下一课了');
+  }
+  for (const btn of lampButtons)
+    btn.onclick = () => {
+      if (btn.dataset.target === 'read') focusRow(player.index);
+      else switchMode(btn.dataset.target);
+    };
+  const spoken = () => light('spoken');
+  const dock = audioDock(player, go, spoken);
+  const checkListening = () => {
+    const audio = player.audio;
+    if (mode !== 'read' || audio.paused || audio.seeking || player.slice) return;
+    if (
+      audio.currentTime >= 0.8 * (audio.duration || lesson.duration) ||
+      audio.currentTime >= sentences.at(-1).start
+    )
+      light('listened');
+  };
+  for (const event of ['playing', 'timeupdate'])
+    player.audio.addEventListener(event, checkListening);
   function renderRail(scroll = false) {
     $('#rail-books').innerHTML = books(railBook);
     $('#rail-list').innerHTML = all
@@ -133,6 +156,8 @@ async function init() {
     }
   }
   function labels() {
+    for (const btn of lampButtons)
+      btn.setAttribute('aria-pressed', !!state.mastery[key]?.[btn.dataset.lamp]);
     const done = !!state.completed_lessons[key];
     $('#complete').innerHTML = icon('Check', 16) + (done ? '已学完' : '标记学完');
     $('#complete').classList.toggle('done', done);
@@ -189,23 +214,24 @@ async function init() {
     $('#dock').hidden = next !== 'read';
     $('.reader').dataset.view = next;
     window.scrollTo(0, 0);
-    if (next === 'ai') dispose = aiCoach($('#ai'), lesson, sentences);
+    if (next === 'ai') dispose = aiCoach($('#ai'), lesson, sentences, spoken);
     if (next === 'challenge')
       dispose = challenge($('#challenge'), sentences, {
         key,
         replay: (l) => player.replay(l),
         stop: () => player.pause(),
         exit: () => switchMode('read'),
-        finish: () => complete(key),
+        finish: () => light('challenged'),
         visit: (i) => visit(lesson, i),
       });
     if (next === 'read') {
       player.seek(sentences[player.index].start);
       focusRow(player.index, false);
     }
-    if (next === 'notes' && !notes.isLoaded()) notes.loadNotes();
+    if (next === 'notes') notes.loadNotes();
     if (next === 'words' && !words.isLoaded()) words.loadWords();
   }
+  $('#lesson-export').onclick = () => notes.open('export');
   $('#collapse').onclick = (e) => {
     const collapsed = main.classList.toggle('collapsed');
     e.currentTarget.setAttribute('aria-expanded', !collapsed);
@@ -256,6 +282,7 @@ async function init() {
     if (['visit', 'challenge'].includes(e.detail)) return;
     labels();
     if (!['stars', 'preferences'].includes(e.detail)) renderRail();
+    if (mode === 'notes') notes.loadNotes();
   });
   window.addEventListener('keydown', (e) => {
     if (
