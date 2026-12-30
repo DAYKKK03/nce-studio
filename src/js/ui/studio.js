@@ -168,7 +168,7 @@ function modal() {
         <div class="row"><button class="primary">登录并同步</button><button class="pill" value="signup">注册</button></div>
       </form>
       <div class="row" id="cloud-user"><button class="primary" id="sync-now">立即同步</button><button class="pill" id="logout">退出登录</button></div>
-      <div class="backup"><strong>本地备份</strong><p>导入后合并学习记录和难句，保留较新的偏好。</p>
+      <div class="backup"><strong>本地备份</strong>
       <div class="row"><button class="pill" id="export">导出 JSON</button><button class="pill" id="import">导入 JSON</button>
       <input id="backup" type="file" accept=".json,application/json" hidden></div></div>
     </dialog>`

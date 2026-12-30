@@ -16,7 +16,7 @@ export function reviewCard() {
   return `<a id="today-review" href="saved.html?mode=review" class="surface row ${due ? 'due' : total ? 'cleared' : ''}">
     <div class="inline"><span class="review-mark">${icon(total && !due ? 'CircleCheck' : 'RotateCw', 19)}</span>
     <div><strong>${total && !due ? '今日复习已清零' : '今日待复习'}</strong>
-    ${due ? `<b class="count">${due} 句</b>` : `<small>${total ? '共 ' + total + ' 句在库' : '课文中标星或闯关卡壳的句子会自动加入复习。'}</small>`}</div></div>
+    ${due ? `<b class="count">${due} 句</b>` : total ? `<small>共 ${total} 句在库</small>` : ''}</div></div>
     <span class="inline">${due ? '立即开刷' : ''}${icon('ArrowRight', 16)}</span></a>`;
 }
 
@@ -40,7 +40,7 @@ export function reviewDeck(root, { replay, stop, lookup, updateCounts }) {
       const total = reviewItems().length;
       root.innerHTML = `<section class="surface summary review-finished">${icon(total ? 'CircleCheck' : 'Star', 44)}
         <h2>${total ? '今日复习已清零' : '还没有待复习的句子'}</h2>
-        <p>${total ? `共 ${total} 句在库，下次到期会自动出现。` : '在课文里点星标，或在闯关中使用提示，就能在这里复习。'}</p>
+        ${total ? `<p>共 ${total} 句在库</p>` : ''}
         ${attempts.size ? `<button id="retry-fuzzy" class="pill">${icon('RotateCcw', 16)} 再练模糊句 · ${attempts.size}</button>` : ''}
         <a href="index.html" class="primary">返回学习</a></section>`;
       const again = $('#retry-fuzzy', root);
@@ -58,14 +58,14 @@ export function reviewDeck(root, { replay, stop, lookup, updateCounts }) {
     root.innerHTML = `<div class="review-info row"><span class="kicker">BOOK ${line.book} · L${line.lessonId} · ${esc(title)}</span>
       <span>${due.length ? '剩余 ' + due.length + ' 句' : '再练 · ' + retry.length + ' 句'}</span></div>
       <section class="surface review-prompt">
-        <small>${line.source === 'ai' ? 'AI 例句 · ' : ''}先试着用英语说出来</small>
+        ${line.source === 'ai' ? '<small>AI 例句</small>' : ''}
         <h2>${esc(line.cn || '听一遍，再复述这句话')}</h2>
         <button id="review-audio" class="pill">${icon('Volume2', 16)} ${line.source === 'ai' ? '朗读例句' : '听原音切片'}</button>
         ${revealed ? `<p lang="en" id="answer-text">${esc(line.en)}</p>` : ''}
       </section>
       ${
         revealed
-          ? `<p class="review-label">这次记得怎么样？</p><div class="ratings">
+          ? `<div class="ratings">
         ${ratings
           .map(
             ([

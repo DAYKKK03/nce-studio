@@ -27,7 +27,6 @@ export function focusChallenge(root, sentences, guide, actions) {
     actions.finish();
     stage.innerHTML = `<section class="summary surface focus-done">
       ${icon('CircleCheck', 44)}<h2>重点词 ${words.length}/${words.length} + 核心句 ${lines.length}/${lines.length} 全部攻克！</h2>
-      <p>下一步，用本课句型说一句真话。</p>
       <button class="primary" id="focus-coach">去 AI 开口实战 →</button>
       <div class="inline"><button class="pill" id="again">再练一次</button>
       <button class="pill" id="leave">返回精听</button></div></section>`;
@@ -43,7 +42,7 @@ export function focusChallenge(root, sentences, guide, actions) {
     disposeStage?.();
     disposeStage = null;
     window.scrollTo(0, 0);
-    $('.focus-head h2', root).textContent = full ? '全篇逐句' : '🎯 本课重点闯关';
+    $('.focus-head h2', root).textContent = full ? '全篇逐句' : '🎯 重点闯关';
     $('#toggle-full', root).textContent = full
       ? '回到重点闯关'
       : `切回全篇逐句 (${sentences.length} 句)`;
@@ -105,7 +104,7 @@ function recognition(root, guide, index, actions, advance) {
       ${target.phonetic ? '<button class="pill" id="phonetic" aria-pressed="false">音标提示</button>' : ''}</div>
     </div>
     <div class="word-options">${bank.map((word, i) => `<button lang="en" data-choice="${i}">${esc(word)}</button>`).join('')}</div>
-    <div role="status" id="word-status">选出对应的英文，或直接读出来</div>
+    <div role="status" id="word-status"></div>
     <button id="read-word" class="primary" aria-pressed="false">${icon('Mic')} 读出来判过</button>
   </section>`;
   const status = $('#word-status', root);
@@ -176,7 +175,6 @@ function recognition(root, guide, index, actions, advance) {
   );
   $('#listen-word', root).onclick = () => {
     cancel();
-    status.textContent = '听清发音，再选一选。';
     actions.pronounce(target);
   };
   async function speakAI() {

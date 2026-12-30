@@ -61,16 +61,10 @@ export class LessonNotes {
     const content = $('#notesContent');
     const placeholder = !__NOTES__.includes(this.file);
     content.innerHTML = `<div class="note-tools">
-      ${
-        custom
-          ? '<strong>✨ Agent 专属讲义</strong>'
-          : placeholder
-            ? '<p>还没有本课专属讲义？点此一键复制本课给 ChatGPT / Gemini，把回复粘贴回来即可写入这里并同步到手机。</p>'
-            : '<strong>📖 本课讲解</strong>'
-      }
+      <strong>${custom ? '✨ Agent 专属讲义' : '📖 本课讲解'}</strong>
       <div class="inline">
-        <button class="pill" id="note-export">${custom ? '📤 导出本课更新讲义' : '📤 复制本课给 Agent'}</button>
-        <button class="pill" id="note-import">${custom ? '📥 导入新讲义' : '📥 粘贴回写讲义'}</button>
+        <button class="pill" id="note-export">${custom ? '📤 更新讲义' : '📤 复制给 Agent'}</button>
+        <button class="pill" id="note-import">📥 导入讲义</button>
       </div></div><div class="note-body"></div>`;
     $('#note-export').onclick = () => this.open(custom ? 'export' : 'copy');
     $('#note-import').onclick = () => this.open('import');

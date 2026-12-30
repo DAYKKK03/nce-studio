@@ -105,7 +105,7 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
               `<button data-return="${i}" class="chip ${clean(bank[n]) === clean(words[i] || '') ? 'right' : 'wrong'}">${esc(bank[n])}</button>`
           )
           .join('') +
-        (ok ? '' : `<span class="empty-slot">${tray.length ? '' : '点选下方单词'}</span>`);
+        (ok ? '' : '<span class="empty-slot"></span>');
       $('#bank', root).innerHTML = bank
         .map(
           (w, i) =>
@@ -196,14 +196,14 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
           if (ctrl.signal.aborted) return;
           stopRec = stopFn;
           setSpeakBtn(true, '停止并判过');
-          $('#feedback', root).textContent = '正在录音，说完点一下按钮让 AI 听音判过…';
+          $('#feedback', root).textContent = '录音中…';
         },
         onStop() {
           stopRec = null;
           if (!ctrl.signal.aborted) {
             judging = true;
             setSpeakBtn(false, 'AI 判过中…', true);
-            $('#feedback', root).textContent = '✨ AI 正在听你的原声评判…';
+            $('#feedback', root).textContent = 'AI 评判中…';
           }
         },
       });
@@ -317,7 +317,6 @@ export function challenge(root, lines, { key, replay, stop, exit, finish, visit,
       <div class="answer ${typing ? 'typing' : ''}"><div id="tray"></div>
       ${typing ? '<input id="type" aria-label="逐词输入英文" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' : '<div id="bank"></div>'}</div>
       <div id="feedback" role="status"></div>
-      ${typing ? '<p class="hints"><kbd>Tab</kbd> 提示下一个字母　<kbd>Enter</kbd> 提交</p>' : ''}
       <div class="challenge-tools row">${tool('reset', '重新拼句', 'RotateCcw')}
       <button id="speak" aria-pressed="false"><i>${icon('Mic', 23)}</i>${hasAI() ? 'AI 听音直说' : '语音直说'}</button>
       ${tool('submit', '提交并继续', 'Check')}</div></div>`;

@@ -84,7 +84,7 @@ export function guideCard(root, rows, sentences, { pause, switchMode, refine }) 
     const summary =
       note && renderMarkdown(note).textContent.replace(/\s+/g, ' ').trim().slice(0, 100);
     root.dataset.source = source;
-    root.innerHTML = `<summary><span class="row"><strong>📌 本课拿走这 3 样就够了</strong>
+    root.innerHTML = `<summary><span class="row"><strong>📌 本课重点</strong>
       <span class="fold">${icon('ChevronRight', 14)}</span></span>
       <span class="guide-goal">${esc(goal)}</span></summary>
       ${summary ? `<button id="guide-note"><strong>专属讲义 →</strong> ${esc(summary)}</button>` : ''}
@@ -102,7 +102,7 @@ export function guideCard(root, rows, sentences, { pause, switchMode, refine }) 
             .join('')}</div>
         </section>
         <section class="guide-section">
-          <h3><span class="guide-step">02</span>必认必读重点词<span class="guide-hint">点击听原音</span></h3>
+          <h3><span class="guide-step">02</span>必认必读重点词</h3>
           <div class="guide-words">${keyWords
             .map(
               (w, i) => `<button data-word="${i}">
@@ -114,8 +114,8 @@ export function guideCard(root, rows, sentences, { pause, switchMode, refine }) 
         </section>
         <div class="pitfall"><div class="pitfall-head"><span class="guide-step">03</span><strong>避坑提醒</strong></div><p>${esc(pitfall)}</p></div>
         ${source === 'fallback' ? '<button id="refine-guide">✨ 用 AI 提炼本课重点</button>' : ''}
-        <div class="row guide-actions"><button id="to-dialogue">看懂了，去听正文 ↓</button>
-          <button id="to-focus" class="pill">直接去重点闯关 →</button></div>
+        <div class="row guide-actions"><button id="to-dialogue">去听正文 ↓</button>
+          <button id="to-focus" class="pill">去重点闯关 →</button></div>
       </div>`;
     rows.forEach((row, i) => {
       const core = keySentenceIndexes.includes(i);

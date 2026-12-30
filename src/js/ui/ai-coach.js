@@ -11,7 +11,6 @@ export function configure(done) {
   modal.className = 'studio ai-config';
   modal.setAttribute('aria-label', 'AI 外教配置');
   modal.innerHTML = `<div class="row"><h2>AI 外教配置</h2>${tool('close-ai', '关闭', 'X')}</div>
-    <p>密钥仅存本机浏览器。提交时，录音或文字与密钥会发给所选服务商。直接听音建议选用 Google Gemini。</p>
     <label>服务商<select id="provider">${Object.keys(presets)
       .map((p) => `<option>${p}</option>`)
       .join('')}</select></label>
@@ -332,16 +331,15 @@ export function aiCoach(root, lesson, lines, onFeedback, guide, nextStep) {
       ${
         configured
           ? ''
-          : `<aside class="ai-banner">可先在本机录音回听，或用文字复制给 ChatGPT。开启听音点评建议使用 Google Gemini。
-        <button id="configure-ai">配置 AI Key →</button></aside>`
+          : `<aside class="ai-banner">未配置 AI Key<button id="configure-ai">去配置 →</button></aside>`
       }
       ${
         scene
           ? chat()
-          : `<section class="surface ai-examples"><h3>用本课句型说一句真话</h3>
+          : `<section class="surface ai-examples"><h3>真话造句</h3>
         <ol><li class="featured-prompt">${esc(prompts[0])}</li></ol>
         <div class="pattern-chips">${guide.points.map((p) => `<span>${esc(p.title)}</span>`).join('')}</div>
-        <details><summary>查看原句和更多话题</summary>
+        <details><summary>原句与更多话题</summary>
           ${core.map((l) => `<p lang="en">${esc(l.en)}</p>`).join('')}
           <ol start="2">${prompts
             .slice(1)

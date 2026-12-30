@@ -21,12 +21,11 @@ export function voiceComposer(
   root.innerHTML = `<fieldset class="surface composer">
     <div class="voice-panel">
       <div id="voice-controls"></div>
-      <p class="voice-help">直接录原声发给外教听音纠音（不经浏览器转文字）</p>
       <label class="voice-switch"><input type="checkbox" id="auto-send">录完自动发送</label>
     </div>
     <p id="ai-status" role="status"></p>
     <details class="text-mode" ${draft.expanded ? 'open' : ''}>
-      <summary>${icon('Keyboard', 16)} 不方便说话？切换文字输入 ${icon('ChevronRight', 14)}</summary>
+      <summary>${icon('Keyboard', 16)} 文字输入 ${icon('ChevronRight', 14)}</summary>
       <textarea id="ai-draft" aria-label="英语练习" maxlength="900" placeholder="${scene ? '用英语回复对方…' : '写一句自己的英语真话…'}" rows="3"></textarea>
       <div class="row"><button id="copy-prompt">${icon('Copy', 14)} 复制给 ChatGPT 点评</button>
       <button class="primary" id="ask-ai" ${configured ? '' : 'disabled'}>${scene ? icon('Send', 16) + ' 发送回复' : icon('Sparkles', 16) + ' AI 外教点评'}</button></div>

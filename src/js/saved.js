@@ -61,7 +61,7 @@ function render() {
       <button class="copy"><span class="en">${esc(l.en)}</span><span class="cn">${esc(l.cn)}</span></button></article>`
         )
         .join('') ||
-      `<div class="surface summary">${icon('Star', 36)}<h2>还没有收藏难句</h2><p>点读时轻点星标，把想多练几遍的句子留在这里。</p><a class="pill" href="index.html">去学习</a></div>`
+      `<div class="surface summary">${icon('Star', 36)}<h2>还没有收藏难句</h2><a class="pill" href="index.html">去学习</a></div>`
     }
     </div>`;
   $('#blind').onclick = () => {
