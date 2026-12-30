@@ -89,25 +89,30 @@ export function guideCard(root, rows, sentences, { pause, switchMode, refine }) 
       <span class="guide-goal">${esc(goal)}</span></summary>
       ${summary ? `<button id="guide-note"><strong>专属讲义 →</strong> ${esc(summary)}</button>` : ''}
       <div class="guide-body">
-        <h3>核心句型</h3>
-        <div class="patterns">${points
-          .map(
-            ({ title, explain, example }, i) => `<article>
-          <h4>${esc(title)}</h4><p>${esc(explain)}</p>
-          <button data-example="${i}" aria-label="朗读例句 ${i + 1}">${icon('Volume2', 15)}<em lang="en">${esc(example)}</em></button>
-        </article>`
-          )
-          .join('')}</div>
-        <h3>必认必读重点词</h3>
-        <div class="guide-words">${keyWords
-          .map(
-            (w, i) => `<button data-word="${i}">
-          <strong lang="en">${esc(w.word)}</strong>${icon('Volume2', 15)}
-          <span>${esc(phonetic(w))}</span><span>${esc(w.meaning)}</span>
-        </button>`
-          )
-          .join('')}</div>
-        <div class="pitfall"><strong>💡 避坑提醒</strong> ${esc(pitfall)}</div>
+        <section class="guide-section">
+          <h3><span class="guide-step">01</span>核心句型</h3>
+          <div class="patterns">${points
+            .map(
+              ({ title, explain, example }, i) => `<article>
+            <div class="pattern-head"><span class="pattern-num">${i + 1}</span><h4>${esc(title)}</h4></div>
+            <p class="pattern-desc">${esc(explain)}</p>
+            <button class="pattern-example" data-example="${i}" aria-label="朗读例句 ${i + 1}">${icon('Volume2', 14)}<em lang="en">${esc(example)}</em></button>
+          </article>`
+            )
+            .join('')}</div>
+        </section>
+        <section class="guide-section">
+          <h3><span class="guide-step">02</span>必认必读重点词<span class="guide-hint">点击听原音</span></h3>
+          <div class="guide-words">${keyWords
+            .map(
+              (w, i) => `<button data-word="${i}">
+            <strong lang="en">${esc(w.word)}</strong>${icon('Volume2', 14)}
+            <span class="word-phonetic">${esc(phonetic(w))}</span><span class="word-cn">${esc(w.meaning)}</span>
+          </button>`
+            )
+            .join('')}</div>
+        </section>
+        <div class="pitfall"><div class="pitfall-head"><span class="guide-step">03</span><strong>避坑提醒</strong></div><p>${esc(pitfall)}</p></div>
         ${source === 'fallback' ? '<button id="refine-guide">✨ 用 AI 提炼本课重点</button>' : ''}
         <div class="row guide-actions"><button id="to-dialogue">看懂了，去听正文 ↓</button>
           <button id="to-focus" class="pill">直接去重点闯关 →</button></div>
