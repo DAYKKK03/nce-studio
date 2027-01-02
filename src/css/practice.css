@@ -81,6 +81,33 @@
 .practice .vocab-layout > * {
   min-width: 0;
 }
+.practice .config-preview,
+.practice .guide-section .guide-goal {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+}
+.practice .quick-select .btn {
+  white-space: nowrap;
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.practice .vocab-functions {
+  grid-template-rows: auto 1fr;
+}
+.practice .vocab-functions .function-card:nth-child(1) {
+  height: auto;
+  align-self: start;
+}
+.practice .vocab-functions .function-card:nth-child(1) .function-actions {
+  margin-top: 4px;
+  padding-top: 0;
+}
+.practice .vocab-functions .function-card:nth-child(2) {
+  height: auto;
+  align-self: start;
+}
 @media (max-width: 767px) {
   .practice .studio-header ~ .container {
     padding-bottom: calc(80px + var(--safe));

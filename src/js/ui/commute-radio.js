@@ -2,6 +2,7 @@ import { formatTime, keyOf, readLesson, mediaUrl } from '../data/catalog.js';
 import { bindMediaSession, mediaState } from '../core/media-session.js';
 import { WakeLockManager } from '../utils/wake-lock-manager.js';
 import { state, dueItems, trackStudy } from '../utils/study-state.js';
+import { nextLesson } from '../utils/study-plan.js';
 import { $, icon, tool } from './studio.js';
 
 export function mountRadio(all, { current, stop, restore } = {}) {
@@ -131,7 +132,8 @@ export function mountRadio(all, { current, stop, restore } = {}) {
       const start =
         current?.() ||
         byKey.get(state.last_session && keyOf(state.last_session)) ||
-        byKey.get('1:49');
+        nextLesson(all, state) ||
+        all[0];
       list = all.filter((l) => l.book === start.book && l.lessonId >= start.lessonId);
     }
     if (!list.length) {

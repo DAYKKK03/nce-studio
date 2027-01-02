@@ -14,6 +14,7 @@ import { StudioPlayer } from './core/studio-player.js';
 import {
   mount,
   toast,
+  hideToast,
   $,
   esc,
   icon,
@@ -70,7 +71,7 @@ async function init() {
   const player = new StudioPlayer($('#player'));
   player.lines = sentences;
   player.load(lesson, sentences[start].start);
-  const notes = new LessonNotes(lesson, all);
+  const notes = new LessonNotes(lesson, all, () => guide, sentences);
   const words = new LessonWords(
     'NCE' + book,
     filename
@@ -256,6 +257,7 @@ async function init() {
     if (mode === next) return;
     dispose?.();
     dispose = null;
+    hideToast();
     player.pause();
     card.stop();
     dock.voice.close();

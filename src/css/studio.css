@@ -299,7 +299,7 @@
 }
 .studio-toast {
   position: fixed;
-  bottom: calc(190px + var(--safe));
+  top: calc(74px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   padding: 11px 18px;
@@ -312,6 +312,16 @@
   width: max-content;
   box-shadow: var(--shadow);
   pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .lesson:not(:has(.workspace.collapsed)) .studio-toast {
+    left: calc(50% + var(--rail) / 2);
+  }
+}
+@media (max-width: 767px) {
+  .lesson .studio-toast {
+    top: calc(114px + env(safe-area-inset-top, 0px));
+  }
 }
 #sync-modal {
   width: min(420px, 93vw);

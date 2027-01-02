@@ -99,6 +99,11 @@ export function icon(name, size = 18) {
 export const tool = (id, label, name, extra = '') =>
   `<button class="tool" id="${id}" aria-label="${label}" title="${label}" ${extra}>${icon(name)}</button>`;
 let toastTimer;
+export function hideToast() {
+  clearTimeout(toastTimer);
+  const el = $('.studio-toast');
+  if (el) el.hidden = true;
+}
 export function toast(msg) {
   let el = $('.studio-toast');
   if (!el) {

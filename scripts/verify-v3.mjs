@@ -287,7 +287,7 @@ async function verify(width) {
       await shot('cleared-' + id);
     }
     await click('[data-mode=notes]');
-    await a.waitForSelector('.note-body:has-text("制作中")');
+    await a.waitForSelector('.note-body:has-text("核心句型")');
     await a.waitForSelector('.studio-toast', { state: 'hidden' });
     await shot('notes-default');
     await click('#note-export');
