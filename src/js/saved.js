@@ -1,6 +1,6 @@
 import { mountRadio } from './ui/commute-radio.js';
 import { reviewDeck } from './ui/review-deck.js';
-import { readAloud } from './utils/speech.js';
+import { readAloud, stopSpeech } from './utils/speech.js';
 import { catalog, formatTime, keyOf, lessonUrl } from './data/catalog.js';
 import {
   state,
@@ -31,7 +31,7 @@ function stop() {
   playback++;
   wordPlayer.pause();
   player.pause();
-  window.speechSynthesis?.cancel();
+  stopSpeech();
 }
 function pronounce(item) {
   stop();

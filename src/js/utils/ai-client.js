@@ -1,4 +1,5 @@
 import { Storage } from './storage.js';
+import { monoWave } from './wav.js';
 
 const KEY = 'nce.studio.ai.v1';
 export const presets = {
@@ -11,13 +12,101 @@ export const presets = {
   OpenRouter: ['https://openrouter.ai/api/v1', 'openai/gpt-4o-mini'],
   '自定义 OpenAI 兼容接口': ['', ''],
 };
-export const aiConfig = () =>
-  Storage.get(KEY) || {
+export const aiConfig = () => ({
+  ttsEnabled: true,
+  ttsVoice: 'female',
+  ...(Storage.get(KEY) || {
     provider: 'Google Gemini',
     baseUrl: presets['Google Gemini'][0],
     model: presets['Google Gemini'][1],
     apiKey: '',
-  };
+  }),
+});
+
+const geminiHost = 'generativelanguage.googleapis.com';
+const speechUrl = `https://${geminiHost}/v1beta/models/gemini-3.8-flash-lite-tts:generateContent`;
+const clips = new Map();
+
+export function isGeminiConfig(config) {
+  // A Gemini preset can be edited to point to a proxy with an unrelated key.
+  try {
+    const url = new URL(config.baseUrl);
+    return (
+      (!config.provider || config.provider === 'Google Gemini') &&
+      url.protocol === 'https:' &&
+      url.hostname === geminiHost
+    );
+  } catch {
+    return false;
+  }
+}
+
+function clearSpeechCache() {
+  for (const url of clips.values()) URL.revokeObjectURL(url);
+  clips.clear();
+}
+globalThis.addEventListener?.('pagehide', clearSpeechCache);
+
+function speechBlob({ data, mimeType } = {}) {
+  if (!data || !mimeType) throw new Error('Missing speech');
+  const type = mimeType.split(';')[0].trim().toLowerCase();
+  const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+  if (['audio/l16', 'audio/pcm', 'audio/raw', 'audio/x-pcm'].includes(type)) {
+    if (!bytes.length || bytes.length % 2) throw new Error('Invalid PCM');
+    const wav = monoWave(bytes.length / 2, 24000);
+    wav.set(bytes, 44);
+    return new Blob([wav], { type: 'audio/wav' });
+  }
+  if (!['audio/wav', 'audio/x-wav', 'audio/mpeg', 'audio/mp3'].includes(type))
+    throw new Error('Unsupported speech format');
+  return new Blob([bytes], { type });
+}
+
+export async function synthesizeBritishSpeech(text, signal, config = aiConfig()) {
+  if (!config.apiKey || config.ttsEnabled === false || !isGeminiConfig(config)) return null;
+  if (!text.trim() || text.includes(config.apiKey)) throw new Error('Invalid speech text');
+  signal?.throwIfAborted();
+  const voiceName = config.ttsVoice === 'male' ? 'Puck' : 'Kore';
+  const key = `${voiceName}|${text}`;
+  if (clips.has(key)) {
+    const url = clips.get(key);
+    clips.delete(key);
+    clips.set(key, url);
+    return url;
+  }
+  const prompt =
+    'Speak naturally in a warm British English (London RP) conversational accent at a clear, relaxed pace. Read ONLY the text after the colon without adding any words: ' +
+    text;
+  const timeout = AbortSignal.timeout(15000);
+  const response = await fetch(speechUrl, {
+    method: 'POST',
+    credentials: 'omit',
+    redirect: 'error',
+    cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': config.apiKey },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseModalities: ['AUDIO'],
+        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } },
+      },
+    }),
+  });
+  if (!response.ok) throw new Error('Speech unavailable');
+  const data = await response.json();
+  signal?.throwIfAborted();
+  const blob = speechBlob(data?.candidates?.[0]?.content?.parts?.[0]?.inlineData);
+  if (clips.has(key)) return clips.get(key);
+  const url = URL.createObjectURL(blob);
+  clips.set(key, url);
+  if (clips.size > 40) {
+    const oldest = clips.keys().next().value;
+    URL.revokeObjectURL(clips.get(oldest));
+    clips.delete(oldest);
+  }
+  return url;
+}
 
 function endpoint(config) {
   let url;
@@ -42,6 +131,7 @@ function endpoint(config) {
 }
 export function saveAI(config) {
   if (!config) {
+    clearSpeechCache();
     Storage.remove(KEY);
     return;
   }

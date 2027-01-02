@@ -177,6 +177,12 @@ async function verify(mobile) {
       route.fulfill({ status: 200, json, headers: { 'Access-Control-Allow-Origin': '*' } });
     await p.route('https://generativelanguage.googleapis.com/**', (route) => {
       const req = route.request();
+      // A text-only Gemini response must still reach the browser speech fallback.
+      if (req.url().endsWith('/v1beta/models/gemini-3.8-flash-lite-tts:generateContent')) {
+        assert.equal(req.headers()['x-goog-api-key'], marker);
+        isolated(req.postData());
+        return respond(route, { choices: [{ message: { content: 'No audio' } }] });
+      }
       assert.equal(
         req.url(),
         'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
@@ -320,7 +326,7 @@ async function verify(mobile) {
       document.querySelector('#sync-note').innerText.includes('已同步')
     );
   }
-  async function media() {
+  async function media(lessonId = 49) {
     const result = await a.evaluate(() => {
       const m = navigator.mediaSession.metadata;
       return {
@@ -335,18 +341,18 @@ async function verify(mobile) {
     });
     assert.equal(result.artist, 'NCE Studio');
     assert.equal(result.album, 'Book 1');
-    assert.match(result.title, /L49/);
+    assert(result.title.startsWith(`L${lessonId} ·`), result.title);
     assert(result.handlers);
     assert.deepEqual(result.urls, [base + 'studio-192.png', base + 'studio-512.png']);
   }
   await go('');
   await el('#today-review').waitFor();
-  assert.match(await el('#today-review').innerText(), /标星/);
+  assert.equal(await el('#today-review:not(.due):not(.cleared)').innerText(), '今日待复习');
   assert.equal(await a.evaluate(async () => (await navigator.serviceWorker.ready).scope), base);
   await wait(() => !!navigator.serviceWorker.controller);
   await click('#radio');
   await el('#radio-play:enabled').waitFor();
-  await media();
+  await media(1);
   await click('#close-radio');
   await go(lesson);
   await el('#star').waitFor();
@@ -489,6 +495,7 @@ async function verify(mobile) {
   await el('.ai-feedback').waitFor();
   assert.equal(await el('.ai-feedback h3').count(), 3);
   await click('[data-listen="0"]');
+  await wait(() => window.spoken === 'I really love beef.');
   assert.equal(await a.evaluate(() => window.spoken), 'I really love beef.');
   await el('.studio-toast').waitFor({ state: 'hidden' });
   await shot('text');
@@ -506,6 +513,7 @@ async function verify(mobile) {
   );
   assert.equal(await el('.heard').innerText(), 'I like beef, but my wife likes lamb.');
   await click('[data-listen="0"]');
+  await wait(() => window.spoken === 'I prefer beef, but my wife likes lamb.');
   assert.equal(await a.evaluate(() => window.spoken), 'I prefer beef, but my wife likes lamb.');
   await replay('#compare-voice');
   await click('#save-native');
@@ -531,6 +539,7 @@ async function verify(mobile) {
     await record();
     await el(`[data-listen="${i + 1}"]`).waitFor();
     assert.equal(await el('.mine p').last().innerText(), spoken[i]);
+    if (i !== 1) await wait(() => !!window.spoken);
     assert.equal(await a.evaluate(() => window.spoken), i === 1 ? '' : replies[i]);
     await replay('#my-voice-' + i);
     if (i === 0) await shot('dialogue');

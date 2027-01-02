@@ -1,5 +1,5 @@
 import { $, esc, icon, toast } from './studio.js';
-import { readAloud } from '../utils/speech.js';
+import { readAloud, stopSpeech } from '../utils/speech.js';
 import { aiConfig } from '../utils/ai-client.js';
 import { configure } from './ai-coach.js';
 import { renderMarkdown } from './lesson-notes.js';
@@ -38,7 +38,7 @@ export function guideCard(root, rows, sentences, { pause, switchMode, refine }) 
   function stop() {
     generation++;
     audio.pause();
-    window.speechSynthesis?.cancel();
+    stopSpeech();
   }
   function pronounce(item, explain = false) {
     pause();
