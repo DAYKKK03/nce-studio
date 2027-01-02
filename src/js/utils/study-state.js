@@ -1,10 +1,12 @@
 import { Storage } from './storage.js';
 import { guideContent } from '../data/guide-schema.js';
 
-import { migrateQueue, validReview, validLine, schedule, rated } from './review.js';
+import { migrateQueue, validReview, validLine, schedule, rated, wordMistakeId } from './review.js';
 import { lamps, validLessonKey, planFields, currentPlan } from './study-plan.js';
 import { keyOf } from '../data/catalog.js';
 const KEY = 'nce.studio.v1';
+const studyId = /^\d+:\d+(?::(?:-?\d+|(?:ai|word)-[a-z0-9-]+))?$/;
+export { wordMistakeId };
 const defaults = { theme: 'light', languageMode: 'both', speed: 1, playMode: 'normal' };
 const now = () => new Date().toISOString();
 const deviceId =
@@ -20,6 +22,7 @@ function blank() {
     last_session: null,
     completed_lessons: {},
     saved_sentences: [],
+    wrong_words: {},
     daily_study_logs: {},
     devices: {},
     preferences: { ...defaults },
@@ -36,16 +39,31 @@ function blank() {
 }
 // All three persistence boundaries use the same study-only schema.
 const fields = Object.keys(blank());
+const wordFields = new Set(
+  (
+    'id book lessonId lessonTitle word phonetic pos meaning audioUrl wrongCount lastWrongAt ' +
+    'source en cn stage intervalDays reps lapses nextReviewAt lastReviewedAt updatedAt removedAt'
+  ).split(' ')
+);
 export function studySnapshot(data = state) {
   const picked = Object.fromEntries(fields.map((key) => [key, data[key]]));
   return JSON.parse(
-    JSON.stringify(picked, (key, val) =>
-      /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|(?:access|refresh|id)?[_-]?token|nce\.supabase|secret|input_audio|wavBase64|audio|clip|blob|objectURL)$/i.test(
-        key
+    JSON.stringify(picked, function (key, val) {
+      if (
+        /^(?:nce\.studio\.ai\.v1|ai|aiConfig|credentials|api[_-]?key|authorization|password|(?:access|refresh|id)?[_-]?token|nce\.supabase|secret|input_audio|wavBase64|audio|clip|blob|objectURL)$/i.test(
+          key
+        ) ||
+        (typeof val === 'string' && /data:audio\/|UklGR[A-Za-z0-9+/]{32}|^blob:/i.test(val))
       )
-        ? undefined
-        : val
-    )
+        return undefined;
+      // Only study fields from imported word records can travel to other devices.
+      if (
+        val &&
+        (this === data.wrong_words || (this === data.reviewQueue && val.source === 'word'))
+      )
+        return Object.fromEntries(Object.entries(val).filter(([field]) => wordFields.has(field)));
+      return val;
+    })
   );
 }
 const stored = Storage.get(KEY);
@@ -64,6 +82,8 @@ export function enqueueReview(line, fromChallenge = false) {
     stamp = now();
   if (!item || item.removedAt) {
     state.reviewQueue[line.id] = schedule(line, stamp, state.progress[keyOf(line)]?.lessonTitle);
+  } else if (fromChallenge && line.source === 'word') {
+    state.reviewQueue[line.id] = { ...item, ...line, nextReviewAt: stamp, updatedAt: stamp };
   } else if (fromChallenge && Date.parse(item.nextReviewAt) > Date.now()) {
     state.reviewQueue[line.id] = { ...item, nextReviewAt: stamp, updatedAt: stamp };
   } else return false;
@@ -80,6 +100,87 @@ export function removeReview(id, stamp = now()) {
   if (!state.reviewQueue[id]) return;
   state.reviewQueue[id] = { ...state.reviewQueue[id], removedAt: stamp, updatedAt: stamp };
   change('review');
+}
+export function wrongWords() {
+  return Object.values(state.wrong_words)
+    .filter((item) => !item.removedAt)
+    .sort((a, b) => b.lastWrongAt.localeCompare(a.lastWrongAt));
+}
+
+function wordReviewLine(item) {
+  return {
+    id: item.id,
+    book: item.book,
+    lessonId: item.lessonId,
+    lessonTitle: item.lessonTitle,
+    source: 'word',
+    en: item.word,
+    cn: item.meaning,
+    phonetic: item.phonetic,
+    pos: item.pos,
+    audioUrl: item.audioUrl,
+  };
+}
+
+function validMistake([id, item]) {
+  return (
+    item &&
+    id === item.id &&
+    validLessonKey(keyOf(item)) &&
+    validLine(wordReviewLine(item)) &&
+    typeof item.lessonTitle === 'string' &&
+    Number.isSafeInteger(item.wrongCount) &&
+    item.wrongCount > 0 &&
+    [item.lastWrongAt, item.updatedAt, item.removedAt ?? item.updatedAt].every(
+      (s) => typeof s === 'string' && Number.isFinite(Date.parse(s))
+    )
+  );
+}
+
+export function recordWrongWord(item, lesson) {
+  const { book, lessonId } = lesson;
+  const { word, meaning, phonetic = '', pos = '', audioUrl = null } = item;
+  const id = wordMistakeId(book, lessonId, word);
+  const previous = state.wrong_words[id];
+  const stamp = new Date(
+    Math.max(Date.now(), (Date.parse(state.removed[id]) || 0) + 1)
+  ).toISOString();
+  const entry = {
+    id,
+    book,
+    lessonId,
+    lessonTitle: lesson.title || lesson.lessonTitle || `Lesson ${lessonId}`,
+    word,
+    phonetic,
+    pos,
+    meaning,
+    audioUrl,
+    wrongCount: (previous?.wrongCount || 0) + 1,
+    lastWrongAt: stamp,
+    updatedAt: stamp,
+  };
+  if (!validMistake([id, entry])) return;
+  state.wrong_words[id] = entry;
+  enqueueReview(wordReviewLine(entry), true);
+  change('words');
+}
+
+export function removeWrongWord(id) {
+  removeWrongWords([id]);
+}
+
+export function removeWrongWords(ids) {
+  const active = ids.map((id) => state.wrong_words[id]).filter((item) => item && !item.removedAt);
+  if (!active.length) return;
+  const stamp = now();
+  for (const item of active) {
+    const { id } = item;
+    state.removed[id] = stamp;
+    state.wrong_words[id] = { ...item, removedAt: stamp, updatedAt: stamp };
+    if (state.reviewQueue[id])
+      state.reviewQueue[id] = { ...state.reviewQueue[id], removedAt: stamp, updatedAt: stamp };
+  }
+  change('words');
 }
 export const today = () => new Date().toLocaleDateString('sv-SE');
 export const minutes = () => Math.floor((state.daily_study_logs[today()] || 0) / 60);
@@ -112,8 +213,14 @@ export function visit({ book, lessonId, title }, sentenceIndex) {
   state.progress[keyOf(state.last_session)] = state.last_session;
   change('visit');
 }
-export function challengeProgress(key, index, total, outline) {
-  state.challenges[key] = { index, total, ...(outline && { outline }), updatedAt: now() };
+export function challengeProgress(key, index, total, outline, queues) {
+  state.challenges[key] = {
+    index,
+    total,
+    ...(outline && { outline }),
+    ...queues,
+    updatedAt: now(),
+  };
   change('challenge');
 }
 export function saveGuide(key, content) {
@@ -178,7 +285,7 @@ export function star(line) {
         updatedAt: stamp,
       };
   } else {
-    if (!validLine(line)) return;
+    if (!validLine(line) || line.source === 'word') return;
     state.saved_sentences.unshift({ ...line, createdAt: now() });
     enqueueReview(line);
   }
@@ -211,7 +318,7 @@ function union(a, b, field, challenges = false) {
   const result = { ...a };
   for (const [key, value] of Object.entries(b || {})) {
     if (
-      /^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(key) ||
+      studyId.test(key) ||
       (challenges && key.endsWith(':focus') && validLessonKey(key.slice(0, -6)))
     )
       result[key] = latest(a[key], value, field);
@@ -274,7 +381,13 @@ export function merge(local, remote) {
   if (
     remote.version !== 1 ||
     !Array.isArray(remote.saved_sentences) ||
-    !remote.saved_sentences.every((l) => validLine(l) && typeof l.createdAt === 'string') ||
+    !remote.saved_sentences.every(
+      (l) => validLine(l) && l.source !== 'word' && typeof l.createdAt === 'string'
+    ) ||
+    (remote.wrong_words != null &&
+      (typeof remote.wrong_words !== 'object' ||
+        Array.isArray(remote.wrong_words) ||
+        !Object.entries(remote.wrong_words).every(validMistake))) ||
     !Object.entries(remote.reviewQueue || {}).every(validReview) ||
     !['light', 'dark'].includes(remote.preferences?.theme) ||
     !['en', 'cn', 'both'].includes(remote.preferences.languageMode) ||
@@ -298,8 +411,7 @@ export function merge(local, remote) {
   for (const src of [local, remote]) {
     mergeLearning(result, src);
     for (const [id, stamp] of Object.entries(src.removed || {})) {
-      if (/^\d+:\d+(?::(?:-?\d+|ai-[a-z0-9-]+))?$/.test(id) && stamp > (result.removed[id] || ''))
-        result.removed[id] = stamp;
+      if (studyId.test(id) && stamp > (result.removed[id] || '')) result.removed[id] = stamp;
     }
     // Per-device high-water marks avoid doubling time on repeated imports.
     for (const [date, counts] of Object.entries(src.devices || {})) {
@@ -328,10 +440,27 @@ export function merge(local, remote) {
   )
     .filter((item) => item?.createdAt > (result.removed[item.id] || ''))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const words = union(local.wrong_words || {}, remote.wrong_words, 'lastWrongAt');
+  for (const [id, item] of Object.entries(words)) {
+    const a = local.wrong_words?.[id],
+      b = remote.wrong_words?.[id];
+    const wrongCount = Math.max(a?.wrongCount || 0, b?.wrongCount || 0);
+    const removed = [result.removed[id], a?.removedAt, b?.removedAt].filter(Boolean).sort().pop();
+    if (removed) result.removed[id] = removed;
+    result.wrong_words[id] =
+      removed >= item.lastWrongAt
+        ? { ...item, wrongCount, removedAt: removed, updatedAt: removed }
+        : { ...item, wrongCount };
+  }
   result.reviewQueue = union(local.reviewQueue, migrateQueue(remote), 'updatedAt');
   for (const [id, item] of Object.entries(result.reviewQueue)) {
     const removed = result.removed[id];
-    if (removed && removed > item.updatedAt)
+    if (
+      removed &&
+      (item.source === 'word'
+        ? result.wrong_words[id]?.removedAt || !result.wrong_words[id]
+        : removed > item.updatedAt)
+    )
       result.reviewQueue[id] = { ...item, updatedAt: removed, removedAt: removed };
   }
   return result;

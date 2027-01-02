@@ -54,7 +54,7 @@
   vertical-align: 2px;
 }
 .review-tabs {
-  max-width: 376px;
+  max-width: 520px;
   margin: 0 auto 30px;
 }
 .review-tabs a {
@@ -85,6 +85,49 @@
 #saved-body {
   max-width: 680px;
   margin: auto;
+}
+.mistake-word,
+.review-prompt {
+  overflow-wrap: anywhere;
+}
+.mistake-word .wrong-count {
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+.mistake-word .inline > button:not(.tool) {
+  padding: 9px 0 9px 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.mistake-word .word-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+.word-heading h2 {
+  font: 550 30px/1.2 var(--serif);
+}
+.word-heading .tool {
+  background: var(--sidebar-bg);
+  color: var(--accent);
+}
+.word-heading span,
+.review-phonetic {
+  color: var(--text-secondary);
+}
+.mistake-word p {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.mistake-word small {
+  margin-right: 4px;
+}
+.review-phonetic {
+  font-size: 16px;
+  margin-top: 5px;
 }
 .review-info {
   margin: 0 2px 12px;
@@ -168,6 +211,7 @@
   padding: 8px 0;
 }
 .review-more button:last-child {
+  margin-left: auto;
   color: var(--muted);
 }
 #verify-line {
@@ -641,7 +685,21 @@ dialog:is(.ai-config, .radio-sheet, #agent-modal) :is(select, input) {
     margin-bottom: 22px;
   }
   .review-tabs a {
+    flex: 1 1 auto;
+    gap: 5px;
     font-size: 13px;
+  }
+  .review-tabs a svg {
+    display: none;
+  }
+  .review-tabs b {
+    font-size: 12px;
+  }
+  .mistake-word .word-heading {
+    margin: 3px 0;
+  }
+  .mistake-word p {
+    margin-bottom: 2px;
   }
   .review-prompt {
     padding: 32px 16px;
@@ -1432,6 +1490,8 @@ html:has(.lesson #read:not([hidden])) {
   content: '✓ ';
 }
 .word-options button.wrong {
+  opacity: 1;
+  background: var(--accent-soft);
   color: var(--accent-2);
   border-color: var(--accent);
 }

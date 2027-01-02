@@ -125,7 +125,9 @@ export function mountRadio(all, { current, stop, restore } = {}) {
     $('#station').textContent = $('#radio-title').textContent = $('#radio-line').textContent = '';
     if (source.value === 'saved') {
       const set = new Map([...dueItems(), ...state.saved_sentences].map((l) => [l.id, l]));
-      list = [...set.values()].filter((l) => l.source !== 'ai' && byKey.has(keyOf(l)));
+      list = [...set.values()].filter(
+        (l) => l.source !== 'ai' && l.source !== 'word' && byKey.has(keyOf(l))
+      );
     } else if (source.value === 'completed')
       list = all.filter((l) => state.completed_lessons[keyOf(l)]);
     else {

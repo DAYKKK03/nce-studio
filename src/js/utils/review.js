@@ -2,19 +2,34 @@ import { keyOf } from '../data/catalog.js';
 
 export const LADDER = [1, 3, 7, 15, 30];
 const day = 86400000;
+export function wordMistakeId(book, lessonId, word) {
+  const slug = word
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${book}:${lessonId}:word-${slug}`;
+}
+
 export function validLine(line) {
   if (
     !line ||
-    ![line.book, line.lessonId, line.sentenceIndex].every(Number.isSafeInteger) ||
+    ![line.book, line.lessonId].every(Number.isSafeInteger) ||
     line.book < 1 ||
     line.book > 4 ||
     line.lessonId < 1 ||
-    line.sentenceIndex < 0 ||
     typeof line.id !== 'string' ||
     typeof line.en !== 'string' ||
     typeof line.cn !== 'string'
   )
     return false;
+  if (line.source === 'word')
+    return (
+      /^\d+:\d+:word-[a-z0-9-]+$/.test(line.id) &&
+      line.id === wordMistakeId(line.book, line.lessonId, line.en) &&
+      [line.phonetic, line.pos, line.audioUrl].every((s) => s == null || typeof s === 'string') &&
+      (!line.audioUrl || !/^\s*(?:blob|data):/i.test(line.audioUrl))
+    );
+  if (!Number.isSafeInteger(line.sentenceIndex) || line.sentenceIndex < 0) return false;
   if (line.source === 'ai')
     return line.id.startsWith(keyOf(line) + ':ai-') && /^(\d+:){2}ai-[a-z0-9-]+$/.test(line.id);
   return (
@@ -39,6 +54,7 @@ export function schedule(line, at, lessonTitle) {
     start,
     end,
     source,
+    ...(source === 'word' && { phonetic: line.phonetic, pos: line.pos, audioUrl: line.audioUrl }),
     stage: 0,
     intervalDays: 1,
     reps: 0,

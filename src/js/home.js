@@ -1,4 +1,4 @@
-import { reviewCard } from './ui/review-deck.js';
+import { reviewCard, reviewCount } from './ui/review-deck.js';
 import { mountRadio } from './ui/commute-radio.js';
 import { catalog, formatTime, keyOf, lessonUrl } from './data/catalog.js';
 import { currentPlan, nextLesson } from './utils/study-plan.js';
@@ -30,7 +30,8 @@ function coachSummary(coachNote, nextAction) {
 function stageCard(plan, current) {
   const { stageTitle, goal, lessonKeys, coachNote, nextAction } = plan;
   const count = lessonKeys.filter((key) => state.completed_lessons[key]).length;
-  const due = dueItems().length;
+  const pending = dueItems(),
+    due = pending.length;
   const last = state.last_session;
   const resuming =
     last && keyOf(last) === keyOf(current) && !state.completed_lessons[keyOf(current)];
@@ -42,7 +43,7 @@ function stageCard(plan, current) {
   const target = due >= 4 ? 'saved.html?mode=review' : lessonUrl(current, idx);
   const action =
     due >= 4
-      ? `先清 ${due} 句到期复习 · 约 5 min`
+      ? `先清 ${reviewCount(pending)}到期复习 · 约 5 min`
       : `${idx != null ? '继续' : '下一步'}：L${String(current.lessonId).padStart(2, '0')} ${esc(current.title)} · 约 15 min`;
   return `<section class="resume stage-card surface" aria-label="当前阶段主线">
     <div class="ring" style="--progress:${Math.min(100, minutes() * 4)}%"><div><small>今日</small><span><b>${minutes()}</b>/25</span><small>min</small></div></div>

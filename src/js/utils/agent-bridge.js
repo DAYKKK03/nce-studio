@@ -1,5 +1,5 @@
 import { keyOf, readLesson } from '../data/catalog.js';
-import { state, reviewItems } from './study-state.js';
+import { state, reviewItems, wrongWords } from './study-state.js';
 import { currentPlan, lamps, planFields, validLessonKey } from './study-plan.js';
 import { aiConfig } from './ai-client.js';
 
@@ -50,7 +50,7 @@ function weakLines(scope, key) {
   const starred = new Set(state.saved_sentences.map((line) => line.id));
   const all = new Map([...state.saved_sentences, ...reviewItems()].map((l) => [l.id, l]));
   const lines = [...all.values()]
-    .filter((l) => scope !== 'lesson' || keyOf(l) === key)
+    .filter((l) => l.source !== 'word' && (scope !== 'lesson' || keyOf(l) === key))
     .map(({ id, book, lessonId, sentenceIndex, en, cn, lapses = 0 }) => ({
       book,
       lessonId,
@@ -99,6 +99,18 @@ export async function buildAgentPacket(list, current, scope, task, signal) {
         .map((k) => [k, lamps.filter((lamp) => state.mastery[k]?.[lamp])])
     ),
     weakSentences: weakLines(scope, key),
+    wrongWords: wrongWords()
+      .filter((item) => scope !== 'lesson' || keyOf(item) === key)
+      .map(({ book, lessonId, word, phonetic, pos, meaning, wrongCount, lastWrongAt }) => ({
+        book,
+        lessonId,
+        word,
+        phonetic,
+        pos,
+        meaning,
+        wrongCount,
+        lastWrongAt,
+      })),
     lessons,
     protocol,
   };
@@ -117,6 +129,7 @@ export function buildAgentMarkdown(packet) {
     studyMinutes7d,
     mastery,
     weakSentences,
+    wrongWords,
     lessons,
     protocol,
   } = packet;
@@ -140,6 +153,10 @@ export function buildAgentMarkdown(packet) {
     '## 收藏与薄弱难句（按遗忘次数排序）',
     weakSentences
       .map((l) => `- ${keyOf(l)} ${line(l)} · 遗忘 ${l.lapses} 次${l.starred ? ' ⭐' : ''}`)
+      .join('\n') || '暂无',
+    '## 错词本',
+    wrongWords
+      .map((w) => `- ${keyOf(w)} ${w.word} | ${w.meaning} · 错 ${w.wrongCount} 次`)
       .join('\n') || '暂无',
     ...lessons.map((l) => `## ${l.key} ${l.title}\n${l.sentences.map(line).join('\n')}`),
     '## 回写协议',

@@ -274,6 +274,7 @@ async function init() {
     if (next === 'challenge')
       dispose = focusChallenge($('#challenge'), sentences, guide, {
         key,
+        lesson,
         replay: (l) => player.replay(l),
         stop: () => {
           player.pause();

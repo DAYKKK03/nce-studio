@@ -1,5 +1,11 @@
 import { challenge, recordAndJudge, shuffled } from './sentence-challenge.js';
-import { state, practice, endPractice, challengeProgress } from '../utils/study-state.js';
+import {
+  state,
+  practice,
+  endPractice,
+  challengeProgress,
+  recordWrongWord,
+} from '../utils/study-state.js';
 import { aiConfig } from '../utils/ai-client.js';
 import { $, esc, icon } from './studio.js';
 
@@ -11,13 +17,15 @@ export function focusChallenge(root, sentences, guide, actions) {
   const key = actions.key + ':focus';
   const outline = JSON.stringify([words.map((w) => w.word), guide.keySentenceIndexes]);
   const total = words.length + lines.length;
-  const saved = state.challenges[key];
-  let progress = saved?.outline === outline && saved.index < total ? saved.index : 0;
+  let saved = state.challenges[key];
+  if (saved?.outline !== outline || saved.index >= total) saved = null;
+  let progress = saved?.index || 0;
   let full = false,
     disposeStage;
-  const save = (n) => {
+  const save = (n, queues) => {
     progress = n;
-    challengeProgress(key, n, total, outline);
+    challengeProgress(key, n, total, outline, queues);
+    saved = state.challenges[key];
   };
   root.innerHTML = `<div class="focus-head row"><h2></h2><button id="toggle-full"></button></div>
     <div id="challenge-stage"></div>`;
@@ -52,9 +60,12 @@ export function focusChallenge(root, sentences, guide, actions) {
     }
     if (progress === total) return summary();
     if (progress < words.length) {
-      disposeStage = recognition(stage, guide, progress, actions, () => {
-        save(progress + 1);
-        show();
+      disposeStage = wordDrill(stage, words, {
+        ...actions,
+        distractors: guide.distractors,
+        saved,
+        save,
+        finish: show,
       });
       return;
     }
@@ -78,26 +89,110 @@ export function focusChallenge(root, sentences, guide, actions) {
   };
 }
 
-function recognition(root, guide, index, actions, advance) {
-  const target = guide.keyWords[index];
-  const choices = shuffled(guide.distractors.filter((w) => clean(w) !== clean(target.word))).slice(
-    0,
-    3
-  );
-  const bank = shuffled([target.word, ...choices]);
+const commonWords = [
+  'apple',
+  'window',
+  'book',
+  'water',
+  'street',
+  'house',
+  'come',
+  'listen',
+  'green',
+  'small',
+];
+
+function optionsFor(word, pool, previous) {
+  const seen = new Set([clean(word)]);
+  const bank = [word];
+  for (const candidate of [...shuffled(pool), ...shuffled(commonWords)]) {
+    const key = clean(candidate);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    bank.push(candidate);
+    if (bank.length === 4) break;
+  }
+  const choices = shuffled(bank);
+  if (previous && choices.every((w, i) => w === previous[i])) choices.push(choices.shift());
+  return choices;
+}
+
+// Persist only unanswered indexes. A reload during the reveal must keep the missed word pending.
+export function wordDrill(root, words, actions) {
+  const { saved, distractors = words.map((w) => w.word) } = actions;
+  const previous = new Map();
+  let queue = words.map((_, i) => i).slice(saved?.index || 0);
+  let retryQueue = [],
+    isRetryPass = false,
+    dispose;
+  if (Array.isArray(saved?.queue) && Array.isArray(saved.retryQueue)) {
+    const pending = [...saved.queue, ...saved.retryQueue];
+    if (
+      saved.queue.length &&
+      pending.length === queue.length &&
+      new Set(pending).size === pending.length &&
+      pending.every((i) => Number.isSafeInteger(i) && i >= 0 && i < words.length)
+    ) {
+      queue = [...saved.queue];
+      retryQueue = [...saved.retryQueue];
+      isRetryPass = saved.isRetryPass === true;
+    }
+  }
+  function answer(pass) {
+    const index = queue.shift();
+    if (!pass && !retryQueue.includes(index)) retryQueue.push(index);
+    if (!queue.length && retryQueue.length) {
+      queue = retryQueue;
+      retryQueue = [];
+      isRetryPass = true;
+    }
+    if (!pass) recordWrongWord(words[index], actions.lesson || words[index]);
+    actions.save?.(words.length - queue.length - retryQueue.length, {
+      queue: [...queue],
+      retryQueue: [...retryQueue],
+      isRetryPass,
+    });
+  }
+  function next() {
+    dispose?.();
+    dispose = null;
+    if (!queue.length) return actions.finish();
+    window.scrollTo(0, 0);
+    const index = queue[0],
+      target = words[index];
+    const bank = optionsFor(target.word, distractors, previous.get(index));
+    previous.set(index, bank);
+    const remaining = queue.length + retryQueue.length;
+    const round = {
+      index,
+      bank,
+      target,
+      phase: isRetryPass ? '错词返场' : actions.lesson ? '重点词认读' : '错词认读',
+      count: isRetryPass ? `还剩 ${remaining} 词` : `WORD ${index + 1} / ${words.length}`,
+      percent: (100 * (isRetryPass ? words.length - remaining : index + 1)) / words.length,
+    };
+    dispose = recognition(root, round, actions, answer, next);
+  }
+  next();
+  return () => dispose?.();
+}
+
+function recognition(
+  root,
+  { index, target, bank, phase, count, percent },
+  actions,
+  answer,
+  advance
+) {
   const correct = bank.indexOf(target.word);
   const events = new AbortController();
   const opts = { signal: events.signal };
-  let request,
-    rec,
-    stopRecording,
-    timer,
-    misses = 0;
+  let request, rec, stopRecording, timer;
   practice();
   root.innerHTML = `<section class="word-round" data-word-index="${index}">
-    <div class="row"><p class="phase-label">第一关 · 重点词认读</p>
-      <span class="kicker">WORD ${index + 1} / ${guide.keyWords.length}</span></div>
-    <div class="strip"><i style="width:${(100 * (index + 1)) / guide.keyWords.length}%"></i></div>
+    <div class="row"><p class="phase-label">${actions.lesson ? '第一关 · ' : ''}${phase}</p>
+      <span class="kicker">${count}</span></div>
+    <div class="strip"><i style="width:${percent}%"></i></div>
     <div class="surface prompt">
       <h2>${esc(target.meaning)}${target.pos ? ' · ' + esc(target.pos) : ''}</h2>
       <div class="inline"><button class="pill" id="listen-word">${icon('Volume2', 17)} 听单词发音</button>
@@ -131,30 +226,23 @@ function recognition(root, guide, index, actions, advance) {
     active?.abort();
     if (!timer) label('读出来判过');
   }
-  function result(pass, tip = '') {
+  function result(pass) {
     if (timer || events.signal.aborted) return;
     cancel();
+    root.querySelectorAll('button').forEach((b) => (b.disabled = true));
     practice();
     options[correct].classList.add(pass ? 'right' : 'answer-hint');
     status.className = pass ? 'match' : 'miss';
-    status.textContent = pass
-      ? `✓ ${target.word} · ${tip || '认读通过'}`
-      : `${target.word} · ${tip || '听一遍，再试一次'}`;
+    status.textContent = pass ? `✓ ${target.word}` : `✗ ${target.word} · 已记入错词本，稍后返场`;
     actions.pronounce(target);
-    if (!pass) {
-      if (++misses >= 2) {
-        options.forEach((button, i) => {
-          button.disabled = i !== correct;
-        });
-        status.textContent = `点一下 ${target.word}，跟着原音再读一遍。`;
-      }
-      return;
-    }
-    root.querySelectorAll('button').forEach((b) => (b.disabled = true));
-    timer = setTimeout(() => {
-      timer = null;
-      advance();
-    }, 850);
+    answer(pass);
+    timer = setTimeout(
+      () => {
+        timer = null;
+        advance();
+      },
+      pass ? 850 : 1200
+    );
   }
   options.forEach(
     (button, i) =>
@@ -194,7 +282,7 @@ function recognition(root, guide, index, actions, advance) {
           status.textContent = '正在听你的录音…';
         },
       });
-      if (!ctrl.signal.aborted) result(verdict.pass, verdict.tip);
+      if (!ctrl.signal.aborted) result(verdict.pass);
     } catch (error) {
       if (ctrl.signal.aborted) return;
       cancel();
